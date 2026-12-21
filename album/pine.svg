@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 246 350" fill="none">
+<defs>
+<g id="spray" stroke-linecap="round">
+ <path stroke="#bc9859" stroke-width="1.6" d="M0 0Q22 38 91 86"/>
+ <path stroke="#779977" stroke-width="1.8" d="M9 14 6 38M13 19 12 50M17 23 20 52M22 28 24 59M26 32 33 60M32 37 41 68M39 43 48 68M44 48 57 73M49 52 63 77M54 56 72 81M60 61 80 83M65 65 88 89M73 71 97 91M83 80 106 94"/>
+ <path stroke="#578368" stroke-width="2" d="M9 13 36 21M13 18 47 25M17 22 50 31M22 27 59 36M29 33 68 41M34 38 68 47M40 44 77 51M47 50 85 58M54 56 91 64M59 60 98 70M67 67 100 77M76 73 107 83M84 79 110 90"/>
+</g>
+<g id="berries"><circle r="7" fill="#bb3937"/><circle cx="-11" cy="10" r="7" fill="#973738"/><circle cx="3" cy="14" r="7" fill="#d54d3b"/><path d="M-2-4h2M-14 7h2M0 10h2" stroke="#ecb587" stroke-width="2"/></g>
+<path id="star" fill="#dcb667" d="M0-13Q1 0 10 0 1 0 0 13-1 0-10 0-1 0 0-13"/>
+</defs>
+<g opacity=".85">
+<path d="M-12-20Q55 45 165 48M-5 4Q7 146 43 203" stroke="#ac915d" stroke-width="2"/>
+<use href="#spray" transform="translate(-35,-10) rotate(38) scale(1.4)"/>
+<use href="#spray" transform="translate(-8,-12) rotate(-30) scale(1.6)"/>
+<use href="#spray" transform="translate(45,23) rotate(-9) scale(.93)"/>
+<use href="#spray" transform="translate(7,86) rotate(20) scale(1.12)"/>
+<use href="#spray" transform="translate(17,110) rotate(49) scale(1.24)"/>
+<use href="#spray" transform="translate(-16,-23) rotate(9) scale(1.23)"/>
+<use href="#berries" x="68" y="46"/><use href="#berries" x="35" y="144"/>
+</g>
+<use href="#star" x="163" y="107"/><use href="#star" x="69" y="260"/>
+<use href="#star" transform="translate(208,55) scale(.6)"/><use href="#star" transform="translate(97,190) scale(.55)"/>
+<g fill="#d3b474"><circle cx="151" cy="131" r="2"/><circle cx="76" cy="226" r="2"/><circle cx="36" cy="308" r="2.5"/><circle cx="221" cy="35" r="2"/></g>
+</svg>

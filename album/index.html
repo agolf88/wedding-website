@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>Friends &amp; family · SABateman</title>
+<link rel="stylesheet" href="album.css">
+<link rel="icon" href="sprig.svg">
+<script defer src="album.js"></script>
+</head>
+<body id="top">
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="envelope" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></symbol>
+  <symbol id="cross" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6-7 7M4 14v6h6m-6 0 7-7"/></symbol>
+  <symbol id="save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+</svg>
+<a hidden id="skip" class="skip" href="#album">Skip to photos</a>
+<header class="wrap">
+ <a class="wordmark" href="https://sabateman.com/"><img src="sprig.svg" width="38" height="38" alt="">SABateman</a>
+ <nav hidden id="nav" aria-label="Album"><button id="lock">Lock album</button><a href="#album">Photos</a><a href="#more">Explore</a>
+ <a class="note" aria-label="Send a note" href="#memory"><svg aria-hidden="true"><use href="#envelope"/></svg>Send a note</a></nav>
+ <a class="return" href="https://sabateman.com/plans/" id="social">Bateman Social ↗</a>
+</header>
+<main>
+<section class="cover gate" id="gate" aria-labelledby="invite">
+ <div class="card">
+  <img src="bow.svg" class="bow" width="150" height="66" alt="">
+  <p class="label">Friends &amp; family</p>
+  <h1 id="invite">A little holiday cheer</h1>
+  <p>Andy shared a photo album with you. Paste the key from your message to open it.</p>
+  <form id="unlock" autocomplete="off">
+   <label for="key">Album key</label>
+   <div class="entry"><input type="password" id="key" required maxlength="128" spellcheck="false" autocapitalize="none" autocomplete="off" autocorrect="off" placeholder="Paste your key"><button type="button" id="show">Show</button></div>
+   <button class="button" id="open">Open album <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+   <p role="status" id="message"></p>
+  </form>
+  <noscript>Turn on JavaScript to open this album.</noscript>
+  <a class="help" href="mailto:andy@sabateman.com?subject=Family%20album%20key">Need a key? Email Andy</a>
+ </div>
+</section>
+<div id="unlocked" hidden>
+<section class="cover" aria-labelledby="title">
+ <div class="wrap spread">
+  <div class="intro">
+   <img class="bow" alt="" width="150" height="66" src="bow.svg">
+   <p class="label">Celebrating</p>
+   <h1 id="title" tabindex="-1"><span id="first"></span> <em>&amp;</em> <span id="second"></span></h1>
+   <p class="story" id="intro"></p>
+   <div class="actions">
+    <button id="highlights"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3.5v17L20 12Z" fill="currentColor"/></svg>Play highlights</button>
+    <a id="all" href="#album"><span id="allText">All photos</span> <svg class="down" aria-hidden="true"><use href="#arrow"/></svg></a>
+   </div>
+  </div>
+  <figure class="print">
+   <button class="featured" aria-label="Open cover photo" id="feature">
+    <img id="cover" width="1500" height="2000" alt=""><span id="coverFail" hidden>Open photo</span>
+    <span class="expand"><svg aria-hidden="true"><use href="#expand"/></svg></span>
+   </button>
+   <figcaption>
+    <button aria-label="Previous cover photo" id="back"><svg class="left" aria-hidden="true"><use href="#arrow"/></svg></button>
+    <span aria-live="polite" id="legend"></span>
+    <button aria-label="Next cover photo" id="forward"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+   </figcaption>
+  </figure>
+ </div>
+</section>
+<section id="album" class="wrap" aria-labelledby="heading">
+ <div class="headline">
+  <h2 id="heading">The evening <i>in photos</i></h2>
+  <label class="search">
+   <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+   <input id="search" type="search" aria-label="Search photos" placeholder="Try “tree” or “candlelight”" maxlength="80" autocomplete="off">
+  </label>
+ </div>
+ <div class="tools">
+  <div id="filters" role="group" aria-label="Filter photos"></div>
+  <span id="count" role="status"></span>
+ </div>
+
+ <div class="grid" id="grid"></div>
+ <div id="empty" hidden><p>We couldn’t find that shot. Try “plaid,” “roses” or “dinner.”</p><button id="clear">Show all photos</button></div>
+ <a href="#album" id="again">Back to photos <svg class="up" aria-hidden="true"><use href="#arrow"/></svg></a>
+</section>
+<section id="memory">
+ <img src="sprig.svg" width="60" height="60" alt="">
+ <h2>What did I miss?</h2>
+ <p>What got everyone laughing at your end of the table? Send me the story, a favorite photo or a suggestion for the album.</p>
+ <a class="button" id="feedback"><svg aria-hidden="true"><use href="#envelope"/></svg>Email Andy</a>
+ <small>Opens a draft to Andy in your email app.</small>
+ <span>andy@sabateman.com</span>
+</section>
+</div>
+<section class="wrap" id="more" aria-labelledby="explore">
+ <h2 id="explore">More from <i>SABateman</i></h2>
+ <div class="links">
+  <a href="https://sabateman.com/plans/"><strong>Let’s get together</strong><span>Tell us what sounds fun for the next gathering.</span></a>
+  <a href="https://sabateman.com/ai-helper/"><strong>What I’m building</strong><span>See why a 3D print costs cookies in our house.</span></a>
+  <a href="https://sabateman.com/lfa/"><strong>Back on the Quad</strong><span>Take a walk through my old school, stop by stop.</span></a>
+ </div>
+</section>
+</main>
+<footer class="wrap"><a href="https://sabateman.com/">SABateman</a><a href="#top">Back to top ↑</a></footer>
+<dialog id="viewer" aria-label="Photo viewer">
+ <div class="stage">
+  <div class="bar"><span id="progress" aria-live="polite"></span><button id="play"></button>
+   <button id="close" aria-label="Close viewer" autofocus><svg aria-hidden="true"><use href="#cross"/></svg></button>
+  </div>
+  <div class="screen" id="screen"><span id="loading" hidden>Opening photo…</span><img id="full" hidden alt=""><span id="failure" role="alert" hidden>Couldn’t load the photo. <button id="retry">Try again</button></span></div>
+  <div class="controls">
+    <button id="prev" aria-label="Previous photo"><svg class="left" aria-hidden="true"><use href="#arrow"/></svg></button>
+    <div id="caption"></div>
+    <button id="next" aria-label="Next photo"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+  </div>
+  <div class="bar bottom">
+   <a id="download" download><svg aria-hidden="true"><use href="#save"/></svg>Save photo</a>
+   <a id="comment"><svg aria-hidden="true"><use href="#envelope"/></svg>Send a note</a>
+  </div>
+ </div>
+</dialog>
+</body>
+</html>
