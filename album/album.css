@@ -80,7 +80,8 @@ h2 i{color:var(--wine)}
 #memory small{margin-top:16px}
 #memory span{font-weight:600}
 .button:hover,#clear:hover{background:#73202b}
-.links{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:28px}
+#more h2{text-align:center}
+.links{max-width:460px;margin:28px auto 0}
 .links a{display:block;border-top:1px solid var(--rule);padding:22px 0}
 .links strong{display:flex;justify-content:space-between;font:normal 25px var(--serif);margin-bottom:7px}
 .links strong:after{content:"↗";color:var(--wine)}
@@ -122,7 +123,6 @@ dialog::backdrop{background:#0b1814}
  #filters{gap:6px}#filters button{font-size:14px;padding:0 14px}
  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 10px}
  .tile{font-size:17px}
- .links{grid-template-columns:1fr;gap:0}
 }
 @media(max-width:560px){
  nav a:not(.note){display:none}
