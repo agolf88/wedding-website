@@ -32,15 +32,18 @@
   <img src="bow.svg" class="bow" width="150" height="66" alt="">
   <p class="label">Friends &amp; family</p>
   <h1 id="invite">A little holiday cheer</h1>
-  <p>Andy shared a photo album with you. Paste the key from your message to open it.</p>
+  <p id="lede">Andy shared a photo album with you. Tap the link in his message to open it.</p>
+  <p class="until">Open through Sunday, December 27</p>
+  <details id="manual"><summary>Link not working?</summary>
   <form id="unlock" autocomplete="off">
-   <label for="key">Album key</label>
-   <div class="entry"><input type="password" id="key" required maxlength="128" spellcheck="false" autocapitalize="none" autocomplete="off" autocorrect="off" placeholder="Paste your key"><button type="button" id="show">Show</button></div>
+   <label for="key">Paste the whole link from Andy’s message</label>
+   <div class="entry"><input type="password" id="key" required maxlength="300" spellcheck="false" autocapitalize="none" autocomplete="off" autocorrect="off" placeholder="https://sabateman.com/album/…"><button type="button" id="show">Show</button></div>
    <button class="button" id="open">Open album <svg aria-hidden="true"><use href="#arrow"/></svg></button>
-   <p role="status" id="message"></p>
   </form>
+  </details>
+  <p role="status" id="message"></p>
   <noscript>Turn on JavaScript to open this album.</noscript>
-  <a class="help" href="mailto:andy@sabateman.com?subject=Family%20album%20key">Need a key? Email Andy</a>
+  <a class="help" href="mailto:andy@sabateman.com?subject=Family%20album%20link">Need the link? Email Andy</a>
  </div>
 </section>
 <div id="unlocked" hidden>

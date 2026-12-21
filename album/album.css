@@ -185,3 +185,7 @@ dialog::backdrop{background:#0b1814}
  .return{font-size:12px}
  #all svg{display:none}
 }
+.card .until{font-size:14px;font-weight:600;color:var(--wine);margin-top:12px}
+#manual{margin:18px auto 4px;max-width:360px}
+#manual summary{cursor:pointer;font-size:15px;font-weight:600;padding:12px 0}
+#manual form{margin-top:8px}
