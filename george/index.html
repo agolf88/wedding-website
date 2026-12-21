@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#092e3b">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>George takes the plunge!</title>
+<meta property="og:title" content="George takes the plunge!">
+<meta property="og:description" content="A little extra splash in Lake Michigan.">
+<meta property="og:type" content="video.other">
+<meta property="og:url" content="https://sabateman.com/george/">
+<meta property="og:image" content="https://sabateman.com/george/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="George leaps toward Lake Michigan alongside two runners.">
+<meta property="og:video" content="https://sabateman.com/george/george.mp4">
+<meta property="og:video:type" content="video/mp4">
+<meta property="og:video:width" content="1080">
+<meta property="og:video:height" content="1920">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+*{box-sizing:border-box}
+html{background:#092e3b;color:#fffbef;font:16px system-ui,-apple-system,sans-serif}
+body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:clamp(1rem,4vmin,3rem);background:radial-gradient(ellipse at 78% 47%,#195365,transparent 62%)}
+main{display:flex;align-items:center;gap:clamp(2rem,7vw,7rem);max-width:100%}
+section{width:min(38vw,27rem)}
+.place{display:flex;align-items:center;gap:.7em;font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:#9fdfdf}
+svg{flex:none;width:1.22em;height:1.22em;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.8}
+.place svg{width:2.4em;height:2em}
+h1{font:700 clamp(3rem,6.2vw,6.7rem)/.96 Georgia,serif;letter-spacing:-.055em;margin:.3em 0 .5em}
+em{font-weight:inherit;color:#ffca69}
+video{display:block;width:min(43vw,48svh,29rem);aspect-ratio:9/16;background:#071a24;box-shadow:0 16px 50px #03192170;border-radius:1.35rem}
+nav{display:flex;gap:.7rem;flex-wrap:wrap}
+a,button{color:inherit;font:600 .94rem system-ui,sans-serif;text-decoration:none;border:1px solid #88b8c1;border-radius:3rem;display:inline-flex;align-items:center;gap:.5em;justify-content:center;min-height:46px;padding:.7em 1.25em;background:transparent;cursor:pointer}
+button{color:#092e3b;background:#ffca69;border-color:transparent}
+button:hover{background:#ffdc97}a:hover{background:#ffffff19}
+:focus-visible{outline:3px solid white;outline-offset:4px}
+[hidden]{display:none}
+@media(max-width:740px) and (orientation:portrait){
+ body{padding:1rem .75rem}
+ main{display:grid;gap:1rem;justify-items:center}
+ section{display:contents}
+ h1{font-size:clamp(1.6rem,7.6vw,2.7rem);margin:0;text-align:center}
+ .place{font-size:.64rem;margin-bottom:-.6rem}
+ video{width:min(93vw,calc((100svh - 11rem)*.5625));min-width:14rem;max-width:28rem;border-radius:1rem}
+ nav{grid-row:4;justify-content:center}
+}
+@media(max-height:500px) and (orientation:landscape){h1{font-size:2.55rem}nav{gap:.4rem}a,button{font-size:.8rem;padding:.65em .9em}section{width:48vw}}
+</style>
+</head>
+<body>
+<main>
+<section>
+<div class="place"><svg aria-hidden="true" viewBox="0 0 30 24"><path d="M2 11q3-4 6 0t6 0 6 0 7 0M2 17q3-4 6 0t6 0 6 0 7 0"/></svg>Lake Michigan</div>
+<h1>George takes <em>the plunge!</em></h1>
+<nav aria-label="Video actions">
+<button id="share" type="button" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 15V2m-5 5 5-5 5 5M6 10H4v11h16V10h-2"/></svg><span aria-live="polite">Share</span></button>
+<a href="george.mp4" download="George-takes-the-plunge.mp4"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Download</a>
+</nav>
+</section>
+<video controls playsinline preload="metadata" poster="poster.jpg" width="1080" style="height:auto" aria-label="George jumps into Lake Michigan with two polar plungers and swims alongside them. AI-assisted family video edit.">
+<source src="george.mp4" type="video/mp4">
+<a href="george.mp4">Watch George take the plunge</a>
+</video>
+</main>
+<script>
+const button=document.querySelector('#share'),label=button.querySelector('span')
+button.hidden=!(navigator.share || navigator.clipboard)
+button.addEventListener('click',async()=>{
+  const url=location.origin+location.pathname
+  try{
+    if(navigator.share) return await navigator.share({title:document.title,url})
+    await navigator.clipboard.writeText(url)
+    label.textContent='Link copied'
+    setTimeout(()=>label.textContent='Share',2200)
+  }catch(error){if(error.name!=='AbortError')window.prompt('Copy this link',url)}
+})
+</script>
+</body>
+</html>
