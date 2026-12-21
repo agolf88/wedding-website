@@ -5,48 +5,52 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; form-action 'none'; object-src 'none'; base-uri 'none'">
-<title>Bateman Social · Invitations and RSVPs</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; form-action 'none'; object-src 'none'; base-uri 'none'">
+<title>Bateman Social · Let’s explore Indy</title>
 <link rel="stylesheet" href="social.css">
+<link rel="stylesheet" href="outings.css">
 <link rel="icon" href="park.svg">
-<script src="request.js" defer></script>
+<script type="module" src="request.js"></script>
 </head>
 <body>
-<header><a class="brand" href="./"><span class="stamp">B</span> Bateman Social</a><a class="minor" href="/">SA Bateman ↗</a></header>
+<header><a class="brand" href="./"><span class="stamp">B</span> Bateman Social</a>
+<a class="minor" href="rsvp/">Open an invite ↗</a>
+</header>
 <main>
-<section class="hero">
-<div><div class="label">A note from the Batemans</div>
-<h1>Let’s get<br> <em>together.</em></h1>
-<p>Pick a tee time, get a game going or bring the family over. Tell us what sounds fun and we’ll find a day that works.</p>
-<div class="actions">
-<a class="btn" href="#invite">Request an invite <span>↓</span></a>
-<a class="reply" href="rsvp/">Have an invite? RSVP →</a>
-</div>
-</div><img src="park.svg" alt="A red flag on a putting green beside a little house at sunset" width="640" height="450">
+<section class="welcome">
+<div><div class="label">Indianapolis &nbsp; / &nbsp; With the Batemans</div>
+<h1>Let’s explore<br><em>Indy together.</em></h1>
+<p>Skates, sneakers or dinner plans? Pick a few things you’d love to do with us. We’ll find a day that works.</p>
+<a class="btn" href="#ideas">Find a plan <span>↓</span></a>
+</div><img src="indy.svg" alt="A sunny bike ride past a river bridge and colorful Indianapolis storefronts" width="660" height="396">
 </section>
-<section id="invite" class="paper split">
-<div><div class="label">01 &nbsp; / &nbsp; Your invitation</div><h2>Count me in for…</h2>
-<p>Choose as many as you like. We review each request and follow up privately with dates.</p>
-<p class="fine">An adult should reply for the household. Please leave children’s names and contact details out.</p></div>
-<form id="request">
-<fieldset><legend>What sounds fun?</legend>
-<div class="grid">
-<label><input type="checkbox" name="group" value="Golf">Simulator golf</label>
-<label><input type="checkbox" name="group" value="Friends">Friends &amp; sports</label>
-<label><input type="checkbox" name="group" value="Neighbors">Neighborhood play</label>
-<label><input type="checkbox" name="group" value="Family">Family gatherings</label>
-</div></fieldset>
-<label>Your name<input name="adult" autocomplete="name" placeholder="Adult’s first and last name" maxlength="60" required pattern=".*\S.*"></label>
-<button class="btn">Prepare my request <span>→</span></button>
-<p class="fine">You’ll review the email before sending. Nothing is saved here.</p>
-</form>
-<div id="review" hidden><h3>Ready to send?</h3>
-<p>Send this from your personal email to <strong>andy@sabateman.com</strong>. You can also copy the note into your usual email app.</p>
-<pre id="note"></pre>
-<div class="actions"><a class="btn" id="mail">Open email ↗</a><button id="copy">Copy note</button><button id="edit" class="link">Edit</button></div>
-<p id="status" role="status"></p></div>
-<noscript>Email andy@sabateman.com with your name and interests to request an invitation.</noscript>
+<section id="ideas" aria-labelledby="question">
+<div class="row"><h2 id="question">What sounds fun?</h2><p id="count" aria-live="polite">Choose as many as you like.</p></div>
+<div class="actions" id="filters" role="group" aria-label="Filter ideas"></div>
+<div id="cards"></div>
+<noscript>Send your outing ideas to andy@sabateman.com or <a href="rsvp/">open an invitation</a>.</noscript>
+<p class="fine">A pick tells us you’re interested. We’ll confirm dates and any tickets or guest access with you privately.</p>
 </section>
+<div class="bar" id="bar" hidden><div><strong id="picked"></strong><small id="recap"></small></div><button id="next">Continue →</button></div>
 </main>
-<footer><span>Bateman Social</span><span>Dates and guest lists stay private.</span></footer>
+<dialog id="sheet" aria-labelledby="headline">
+<div class="row"><div class="label">Your picks</div><button class="link" id="close" aria-label="Close">×</button></div>
+<h2 id="headline">Count me in.</h2>
+<form id="request">
+<div class="actions" id="chips"></div>
+<label>Your name<input name="adult" autocomplete="name" placeholder="Adult’s first and last name" maxlength="60" required pattern=".*\S.*"></label>
+<fieldset><legend>When usually works? <span class="optional">Optional</span></legend>
+<div class="grid" id="times"></div></fieldset>
+<label id="noteLabel">Have a spot or another idea in mind? <span class="optional" id="optional">Optional</span>
+<input name="suggestion" maxlength="100" placeholder="A restaurant, park or activity"></label>
+<p class="fine">One adult per household, please. Leave out children’s names and contact details.</p>
+<button id="submit" class="btn">Prepare email →</button>
+<p class="fine" id="how">Review your note, then send it from your email app.</p>
+</form>
+<div id="review" hidden><p>Send this to <strong>andy@sabateman.com</strong> from your personal email.</p>
+<pre id="note"></pre>
+<div class="actions"><a class="btn" id="mail">Open email ↗</a><button id="copy">Copy note</button><button id="edit" class="link">Edit</button></div></div>
+<p id="status" role="status"></p>
+</dialog>
+<footer><a href="/">SA Bateman ↗</a><a href="rsvp/">Have an invitation or scorecard? Open it here →</a></footer>
 </body></html>
