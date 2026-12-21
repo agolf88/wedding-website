@@ -26,6 +26,7 @@ nav a:hover,footer a:hover,#again:hover,.bottom a:hover{text-decoration:underlin
 .cover:after{inset:auto 0 0 auto;transform:rotate(180deg)}
 .spread{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6%;padding:clamp(44px,4.5vw,74px) 0}
 .intro{text-align:center}
+#activity-notice{font-size:14px;line-height:1.45;max-width:48ch;margin:16px auto 0;color:#e3e6d8}
 .bow{display:block;margin:0 auto 10px}
 .label{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.26em;color:var(--gold);display:flex;align-items:center;justify-content:center;gap:16px}
 .label:before,.label:after{content:"";width:40px;height:1px;background:currentColor;opacity:.6}

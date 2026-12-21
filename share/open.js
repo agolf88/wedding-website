@@ -23,10 +23,11 @@ async function open() {
   }
   if (!KEY.test(token)) return;
   say('One moment…', 'Opening the page Andy shared.');
-  let story;
+  let story, reporting = false;
   try {
     const response = await fetch('page.bin', {credentials:'same-origin', redirect:'error'});
     if (!response.ok) throw Error('Unavailable');
+    reporting = response.headers.get('X-Guest-Activity') === 'v1';
     const data = new Uint8Array(await response.arrayBuffer());
     const key = await crypto.subtle.importKey('raw', bytes(token.replace(/-/g,'+').replace(/_/g,'/')), 'AES-GCM', false, ['decrypt']);
     story = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt(
@@ -49,6 +50,14 @@ async function open() {
   document.open();
   document.write(html);
   document.close();
+  if (reporting && ['lfa','ai-helper'].includes(page)) {
+    const notice = document.createElement('aside');
+    notice.textContent = 'Andy can see your Google email and when you open this page. These records expire after 30 days.';
+    notice.style.cssText = 'padding:10px 18px;background:#f6f4ec;color:#233e36;text-align:center;font:14px/1.45 system-ui';
+    document.body.prepend(notice);
+    fetch('/' + page + '/_activity', {method:'POST', credentials:'same-origin', redirect:'error',
+      referrerPolicy:'no-referrer', keepalive:true, headers:{'X-Guest-Event':'open'}}).catch(() => {});
+  }
   const reloadWhenClosed = () => {
     if (Date.now() >= CLOSES) location.reload();
   };

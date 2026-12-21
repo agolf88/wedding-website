@@ -5,11 +5,19 @@ const encoder = new TextEncoder();
 const CLOSES = Date.parse('2026-12-28T05:00:00Z');
 const KEY = /^[A-Za-z0-9_-]{22}$/;
 
+let reporting = false;
+function activity(event) {
+  if (!reporting) return;
+  fetch('/album/_activity', {method:'POST', credentials:'same-origin', redirect:'error',
+    referrerPolicy:'no-referrer', keepalive:true, headers:{'X-Guest-Event':event}}).catch(() => {});
+}
+
 // A fresh IV prefixes each ciphertext and its tag. Authenticate the filename too.
 async function read(key, name) {
   if (!/^(album|p[0-9]{2}(-s|-m)?)\.bin$/.test(name)) throw Error('Invalid file');
   const response = await fetch('media/' + name, {credentials:'same-origin', redirect:'error'});
   if (!response.ok) throw Error('Unavailable');
+  if (name === 'album.bin') reporting = response.headers.get('X-Guest-Activity') === 'v1';
   const bytes = new Uint8Array(await response.arrayBuffer());
   return crypto.subtle.decrypt({
     name:'AES-GCM', iv:bytes.subarray(0,12), additionalData:encoder.encode(name)
@@ -125,6 +133,10 @@ function start(story, key) {
   $('feedback').href = mail('a memory from dinner');
   $('gate').hidden = $('social').hidden = true;
   $('nav').hidden = $('skip').hidden = $('unlocked').hidden = false;
+  if (reporting) {
+    $('activity-notice').hidden = false;
+    activity('open');
+  }
   $('title').focus({preventScroll:true});
   window.scrollTo(0,0);
 
@@ -287,7 +299,11 @@ function start(story, key) {
     if (!playing && index === reel.length-1) show(0);
     setPlaying(!playing);
   };
-  for (const id of ['comment','download']) $(id).onclick = () => setPlaying(false);
+  $('comment').onclick = () => setPlaying(false);
+  $('download').onclick = () => {
+    setPlaying(false);
+    if ($('download').hasAttribute('href')) activity('save:' + reel[index].file);
+  };
   $('close').onclick = () => viewer.close();
   viewer.onclose = () => {
     ++revision;
