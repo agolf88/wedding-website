@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'; frame-src 'none'">
+<title>RSVP · Bateman Social</title>
+<link rel="stylesheet" href="../social.css">
+<link rel="stylesheet" href="rsvp.css">
+<link rel="icon" href="../park.svg">
+<script src="rsvp.js" defer></script>
+</head>
+<body>
+<header><a class="brand" href="../"><span class="stamp">B</span> Bateman Social</a><a class="minor" href="../#invite">Request an invite</a></header>
+<main>
+<aside>
+<div id="kicker" class="label">Your invitation</div>
+<h1 id="title">See you <em>soon?</em></h1>
+<p id="intro">Use your email to open an invitation or view a Nineteen scorecard.</p>
+<img src="../park.svg" width="640" height="450" alt="">
+</aside>
+<div class="paper">
+<noscript>Enable JavaScript or reply directly to your invitation email.</noscript>
+<form id="unlock" autocomplete="off">
+<h2>Open your invite</h2>
+<label id="paste">Invitation link or full invitation email
+<textarea id="link" rows="3" maxlength="5000" spellcheck="false" placeholder="Paste the note you received from your host"></textarea></label>
+<p id="found" class="fine" hidden>Invitation link received. Paste the code from the same email.</p>
+<label>Invitation code
+<input id="code" type="text" required autocapitalize="none" spellcheck="false" maxlength="64" placeholder="Paste your code"></label>
+<p role="alert" id="problem" hidden></p>
+<button class="btn">View invitation <span>→</span></button>
+<p class="fine">Only use invitations from a host you know. Your browser opens the details locally. Keep the link and code private.</p>
+</form>
+<section id="card" hidden>
+<div class="row"><span class="label">Final scores</span><button type="button" id="done" class="link">Close</button></div>
+<div id="scores"></div>
+</section>
+<section id="details" hidden>
+<div class="row"><span class="label" id="format"></span><button type="button" class="link" id="close">Close invite</button></div>
+<h2 id="prompt"></h2>
+<p id="timezone">All times are Eastern (Indianapolis).</p>
+<form id="poll">
+<div id="options"></div>
+<label id="party">How many people, including children?
+<input type="number" id="count" inputmode="numeric" value="1" min="1" required></label>
+<button class="btn">Review my reply <span>→</span></button>
+</form>
+<div id="review" hidden>
+<pre id="note"></pre>
+<p>Send this to <strong>andy@sabateman.com</strong> from the address that received the invitation. Your host will confirm your spots.</p>
+<div class="actions"><a class="btn" id="send">Open email ↗</a><button id="copy">Copy reply</button><button class="link" id="edit">Edit</button></div>
+<p id="status" role="status"></p>
+</div>
+<button id="calendar" hidden>Add to calendar ↓</button>
+</section>
+</div>
+</main>
+<footer><a href="../">← Bateman Social</a><span>One reply per household</span></footer>
+</body>
+</html>

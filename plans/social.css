@@ -53,3 +53,5 @@ header{padding:14px 0}.minor{font-size:13px}
 }
 @media(max-width:510px){.grid{grid-template-columns:1fr}.grid label{padding:11px}.hero h1{font-size:clamp(51px,14vw,70px)}.paper{border-radius:19px}.hero{gap:14px}header{gap:6px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+.reply{font-weight:650;font-size:15px;padding:11px 0}.hero .actions{gap:8px 20px}
