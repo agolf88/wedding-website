@@ -202,3 +202,6 @@ footer p { margin: 0; }
 
   section h3, li { break-inside: avoid; }
 }
+
+@media screen { .social-link { margin-left: 1rem; display: inline-block; } }
+@media print { .social-link { display: none; } }

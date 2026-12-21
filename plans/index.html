@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; form-action 'none'; object-src 'none'; base-uri 'none'">
+<title>Bateman Social · Get an invitation</title>
+<link rel="stylesheet" href="social.css">
+<link rel="icon" href="park.svg">
+<script src="request.js" defer></script>
+</head>
+<body>
+<header><a class="brand" href="./"><span class="stamp">B</span> Bateman Social</a><a class="minor" href="/">SA Bateman ↗</a></header>
+<main>
+<section class="hero">
+<div><div class="label">A note from the Batemans</div>
+<h1>Let’s get<br><em>together.</em></h1>
+<p>Pick a tee time, get a game going or bring the family over. Tell us what sounds fun and we’ll find a day that works.</p>
+<a class="btn" href="#invite">Request an invite <span>↓</span></a>
+</div><img src="park.svg" alt="A red flag on a putting green beside a little house at sunset" width="640" height="450">
+</section>
+<section id="invite" class="paper split">
+<div><div class="label">01 &nbsp; / &nbsp; Your invitation</div><h2>Count me in for…</h2>
+<p>Choose as many as you like. We review each request and follow up privately with dates.</p>
+<p class="fine">An adult should reply for the household. Please leave children’s names and contact details out.</p></div>
+<form id="request">
+<fieldset><legend>What sounds fun?</legend>
+<div class="grid">
+<label><input type="checkbox" name="group" value="Golf">Simulator golf</label>
+<label><input type="checkbox" name="group" value="Friends">Friends &amp; sports</label>
+<label><input type="checkbox" name="group" value="Neighbors">Neighborhood play</label>
+<label><input type="checkbox" name="group" value="Family">Family gatherings</label>
+</div></fieldset>
+<label>Your name<input name="adult" autocomplete="name" placeholder="Adult’s first and last name" maxlength="60" required pattern=".*\S.*"></label>
+<button class="btn">Prepare my request <span>→</span></button>
+<p class="fine">You’ll review the email before sending. Nothing is saved here.</p>
+</form>
+<div id="review" hidden><h3>Ready to send?</h3>
+<p>Send this from your personal email to <strong>andy@sabateman.com</strong>. You can also copy the note into your usual email app.</p>
+<pre id="note"></pre>
+<div class="actions"><a class="btn" id="mail">Open email ↗</a><button id="copy">Copy note</button><button id="edit" class="link">Edit</button></div>
+<p id="status" role="status"></p></div>
+<noscript>Email andy@sabateman.com with your name and interests to request an invitation.</noscript>
+</section>
+</main>
+<footer><span>Bateman Social</span><span>Dates and guest lists stay private.</span></footer>
+</body></html>
