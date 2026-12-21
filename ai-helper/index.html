@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>Your AI helper at home</title>
-<meta name="description" content="A plain-language guide to running AI assistants on your own computer with T3 Code and using them from your phone. Free to set up, no coding needed.">
-<meta property="og:title" content="Your AI helper at home">
-<meta property="og:description" content="Run AI assistants on your own computer and use them from your phone. Free to set up, no coding needed.">
+<title>How I use AI at home · Andy Bateman</title>
+<meta name="description" content="From a 3D print menu that measures time in cookies to a map for my classmates, here’s what I make with AI and how to get started with T3 Code.">
+<meta property="og:title" content="How I use AI at home · Andy Bateman">
+<meta property="og:description" content="A 3D print menu for one kid, a campus walk for old friends and a golf scoreboard. Why I build them, and how to try it yourself with T3 Code.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://sabateman.com/ai-helper/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -39,18 +39,57 @@ button{font:700 15px/1.2 "Schibsted Grotesk",system-ui,sans-serif;cursor:pointer
 .skip{position:absolute;left:16px;top:-80px;z-index:9;background:var(--bg);padding:12px 16px;border-radius:0 0 10px 10px}
 .skip:focus{top:0}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-/* hero */
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,4vw,56px);align-items:center}
-.hero p{font-size:20px;line-height:1.5;color:var(--soft);max-width:38ch}
-.hero p.price{font-size:16px;margin:18px 0 0}
+/* One small working example from the print workshop */
+.intro{padding-block:clamp(32px,5vw,72px)}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,72px);align-items:center}
+.hero p,.lead{font-size:clamp(17px,1.45vw,20px);color:var(--soft)}
+.hero .byline{display:flex;align-items:center;gap:10px;font-size:15px;margin-bottom:22px;font-weight:700;color:var(--ink)}
+.byline span{font-size:32px;color:var(--link);line-height:1}
+h1{font-size:clamp(38px,4.7vw,65px);letter-spacing:-.045em}
+h1 em{color:var(--link);font-style:normal;display:inline-block}
 .go{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;border:2px solid var(--field);background:var(--field);color:#fff;text-decoration:none;font-weight:700;font-size:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border-radius:999px;border:2px solid var(--field);background:var(--field);color:#fff;text-decoration:none;font-weight:700;font-size:16px}
 .btn.alt{background:transparent;color:var(--ink);border-color:var(--line)}
 .btn:hover{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-.pic{background:var(--field);border-radius:22px;padding:clamp(12px,2vw,24px)}
-.pic svg{width:100%;height:auto;display:block}
-.pic text{font-family:"Schibsted Grotesk",system-ui,sans-serif;font-weight:800;text-anchor:middle}
-@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+.workshop{margin:0 5px 5px 0;border:2px solid #14271e;box-shadow:5px 6px #14271e;border-radius:26px;color:#14271e;
+ background-color:#ffdfeb;background-image:linear-gradient(#d587a326 1px,transparent 1px),linear-gradient(90deg,#d587a326 1px,transparent 1px);background-size:24px 24px;
+ padding:clamp(20px,2.6vw,34px) clamp(12px,2vw,28px) 20px;text-align:center}
+.demo-heading{font-weight:800;font-size:clamp(21px,2.2vw,30px);letter-spacing:-.035em;margin-bottom:14px}
+.choices{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px}
+.choices input{position:absolute;opacity:0;width:1px;height:1px}
+.choices label{cursor:pointer;font-size:clamp(14px,1.25vw,17px);font-weight:700;display:flex;align-items:center;min-height:44px;border-radius:30px;border:2px solid #14271e;padding:0 clamp(9px,1.45vw,18px);background:white}
+.choices label:hover{background:#c4ffde}
+.choices input:checked+label{color:white;background:#00673f}
+.choices input:focus-visible+label{outline:3px solid #14271e;outline-offset:2px}
+.plate{display:none;width:100%}
+#cards:checked~.plate:nth-of-type(1),#flake:checked~.plate:nth-of-type(2),#coins:checked~.plate:nth-of-type(3){display:block}
+.plate img{width:100%;height:auto;display:block;margin:14px auto 18px}
+.estimate{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:center;background:#fff;border:2px solid #14271e;border-radius:16px;padding:12px;font-weight:800;font-size:clamp(16px,1.4vw,19px)}
+.cookies{--size:clamp(24px,2.5vw,32px);height:var(--size);width:calc(var(--size) * var(--n));background:url(cookie.svg) left center/var(--size) var(--size) repeat-x}
+.key{font-size:14px;margin-top:10px;font-weight:500}
+@media(max-width:900px){.hero{grid-template-columns:1fr;max-width:650px}.workshop{width:min(100% - 5px,540px);justify-self:center}}
+@media(max-width:500px){.estimate{flex-direction:column}.go{gap:8px}.btn{font-size:14px;padding:0 12px}.choices{gap:4px}.choices label{padding:0 8px}}
+@media(max-width:360px){.choices label{font-size:13px;padding:0 6px}.go .btn{flex-grow:1}}
+.stories{display:grid;grid-template-columns:1fr 1fr;gap:32px 6%;margin-top:38px}
+.stories article{border-top:2px solid var(--line);padding-top:26px;display:flex;gap:clamp(14px,1.6vw,22px)}
+.stories svg{fill:none;width:46px;height:46px;flex:none;stroke:#14271e;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.stories p{font-size:17px;margin-bottom:.7em}
+.stories p:last-child{margin:0}
+.stories a{display:inline-flex;align-items:center;min-height:44px;gap:8px}
+.stories h3{font-size:clamp(21px,2vw,25px);letter-spacing:-.02em}
+@media(max-width:800px){.stories{grid-template-columns:1fr;gap:24px}.stories svg{width:36px;height:36px}}
+@media(max-width:500px){.stories article{display:block}.stories svg{margin-bottom:8px}}
+.plunge{background:var(--pink);color:var(--pinkInk);padding:clamp(20px,3vw,38px);margin-top:36px;border-radius:18px;display:flex;align-items:center;gap:16px 5%;justify-content:space-between}
+.plunge p{margin:0}
+.plunge a{color:inherit;flex:none;display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:760px){.plunge{display:block}.plunge a{margin-top:10px}}
+.why .lead{color:inherit}
+.why h2{max-width:30ch}
+@media(max-width:500px){.intro{padding-top:20px}.hero .byline{margin-bottom:16px}.hero p{line-height:1.45}.hero{gap:24px}.go{margin-top:18px}}
+.boundary{border-top:1px solid #ffffff80;margin:32px 0 0;padding-top:20px;max-width:88ch}
+.example{border-left:5px solid var(--mark);padding:0 0 0 20px;margin:26px 0 48px}
+.example blockquote{font-size:clamp(19px,1.8vw,24px);font-weight:500;max-width:58ch;margin:0 0 18px;line-height:1.45}
+.example p{margin:14px 0 0}
 /* section links */
 .bar{position:sticky;top:0;z-index:5;background:var(--bg);border-block:2px solid var(--line);padding-left:max(5vw - 12px,4px);padding-right:max(5vw - 12px,4px)}
 .bar nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-block:8px}
@@ -145,66 +184,120 @@ details.way[open]>summary::after{transform:rotate(225deg);margin:6px 6px 0 0}
 .gloss dd{margin:0;color:var(--soft);font-size:16px}
 footer{border-top:2px solid var(--line);color:var(--soft);font-size:15px}
 footer p{margin:0;max-width:80ch}
-@media(prefers-reduced-motion:no-preference){.dash{animation:flow 1.6s linear infinite}@keyframes flow{to{stroke-dashoffset:-28}}}
 </style>
 </head>
 <body>
-<a class="skip" href="#main">Skip to the guide</a>
+<a class="skip" href="#main">Skip to the projects</a>
 
-<header class="band">
+<header class="band intro">
  <div class="wrap hero">
   <div>
-   <h1>Your computer does the work. Your phone gives the orders.</h1>
-   <p>T3 Code runs AI assistants on a computer you own, and you talk to them from your phone. Ask in plain words, and they organize files, keep plans and notes current, do research, and remember what matters to you.</p>
-   <div class="go"><a class="btn" href="#setup">Start the setup</a><a class="btn alt" href="#ask">Let an AI walk me through it</a></div>
-   <p class="price">Free to set up. No coding needed.</p>
+   <p class="byline"><span aria-hidden="true">✳</span> Andy Bateman &nbsp; / &nbsp; How I use AI</p>
+   <h1>I use AI to build the stuff <em>I’d usually skip.</em></h1>
+   <p>I made my son a menu for our 3D printer. He picks what to make and sees how long he’ll have to wait, measured in chocolate chip cookies.</p>
+   <p>I write software for a living. What I love about AI and T3 Code is that now it makes sense to build something for one kid, for one afternoon.</p>
+   <div class="go"><a class="btn" href="#projects">See what I’ve made ↓</a><a class="btn alt" href="#ask">Try it yourself</a></div>
   </div>
-  <div class="pic">
-   <svg viewBox="0 0 520 420" role="img" aria-labelledby="pt">
-    <title id="pt">A phone sends a request over a private link to a computer at home, which keeps your files and uses AI providers such as Codex, Claude and Kiro.</title>
-    <g fill="none" stroke="#fff" stroke-width="3"><path d="M232 72V104Q232 118 246 118H365V136"/><path d="M365 72V136"/><path d="M468 72V104Q468 118 454 118H365"/></g>
-    <g font-size="21"><rect x="180" y="26" width="104" height="46" rx="23" fill="#fff"/><text x="232" y="56" fill="#0b0b0b">Codex</text>
-    <rect x="294" y="26" width="112" height="46" rx="23" fill="#fff"/><text x="350" y="56" fill="#0b0b0b">Claude</text>
-    <rect x="416" y="26" width="90" height="46" rx="23" fill="#fff"/><text x="461" y="56" fill="#0b0b0b">Kiro</text></g>
-    <path class="dash" d="M138 246H238" stroke="#ffd6e0" stroke-width="7" stroke-dasharray="14 14" stroke-linecap="round"/>
-    <rect x="14" y="136" width="126" height="222" rx="24" fill="#0b0b0b"/><rect x="22" y="144" width="110" height="206" rx="17" fill="#fff"/><rect x="58" y="151" width="38" height="10" rx="5" fill="#0b0b0b"/>
-    <rect x="46" y="176" width="78" height="34" rx="12" fill="#00a86b"/><rect x="56" y="189" width="56" height="8" rx="4" fill="#fff"/>
-    <rect x="30" y="222" width="82" height="50" rx="12" fill="#ffd6e0"/><rect x="40" y="234" width="60" height="8" rx="4" fill="#3b0f1c"/><rect x="40" y="250" width="42" height="8" rx="4" fill="#3b0f1c"/>
-    <rect x="30" y="318" width="94" height="20" rx="10" fill="#e3e9e5"/>
-    <rect x="244" y="136" width="242" height="172" rx="14" fill="#0b0b0b"/><rect x="255" y="147" width="220" height="150" rx="6" fill="#fff"/>
-    <rect x="255" y="147" width="66" height="150" rx="6" fill="#e3e9e5"/>
-    <g fill="#00a86b"><path d="M268 164h12l4 5h20v18h-36z"/><path d="M268 200h12l4 5h20v18h-36z"/><path d="M268 236h12l4 5h20v18h-36z"/></g>
-    <rect x="378" y="162" width="84" height="26" rx="10" fill="#00a86b"/><rect x="335" y="200" width="104" height="60" rx="10" fill="#ffd6e0"/><rect x="346" y="213" width="80" height="8" rx="4" fill="#3b0f1c"/><rect x="346" y="228" width="66" height="8" rx="4" fill="#3b0f1c"/><rect x="346" y="243" width="74" height="8" rx="4" fill="#3b0f1c"/><rect x="335" y="272" width="127" height="14" rx="7" fill="#e3e9e5"/>
-    <path d="M226 308H504L514 326Q515 332 508 332H222Q215 332 216 326Z" fill="#0b0b0b"/>
-    <circle cx="190" cy="246" r="25" fill="#ffd6e0"/><rect x="179" y="243" width="22" height="17" rx="4" fill="#3b0f1c"/><path d="M183 243v-6a7 7 0 0 1 14 0v6" fill="none" stroke="#3b0f1c" stroke-width="4"/>
-    <g fill="#fff" font-size="22"><text x="77" y="392">Your phone</text><text x="365" y="368">Your computer</text></g><text x="365" y="395" fill="#fff" font-size="20" style="font-weight:500">keeps your files at home</text>
-   </svg>
-  </div>
+  <fieldset class="workshop">
+   <legend class="sr">Pick a 3D print to see its estimated wait</legend>
+   <div class="demo-heading">What should we print?</div>
+   <div class="choices">
+    <input type="radio" name="plate" id="cards" checked><label for="cards">Starter set<span class="sr">, 4 pieces, about 35 minutes</span></label>
+    <input type="radio" name="plate" id="flake"><label for="flake">Snowflake<span class="sr">, 1 piece, about 10 minutes</span></label>
+    <input type="radio" name="plate" id="coins"><label for="coins">Coins<span class="sr">, 9 pieces, about 45 minutes</span></label>
+    <div class="plate">
+     <img src="starter.svg" width="480" height="224" alt="An ace of spades, a seven of hearts, a math tile and a coin with sunglasses">
+     <div class="estimate"><span>4 pieces · ~35 min</span><span class="cookies" style="--n:3.5" aria-label="Three and a half cookies" role="img"></span></div>
+    </div>
+    <div class="plate">
+     <img src="snowflake.svg" width="480" height="224" alt="A blue ornament with a white snowflake">
+     <div class="estimate"><span>1 piece · ~10 min</span><span class="cookies" style="--n:1" aria-label="One cookie" role="img"></span></div>
+    </div>
+    <div class="plate">
+     <img src="coins.svg" width="480" height="224" alt="Nine colorful tokens featuring faces, a rocket, a lightning bolt and more">
+     <div class="estimate"><span>9 pieces · ~45 min</span><span class="cookies" style="--n:4.5" aria-label="Four and a half cookies" role="img"></span></div>
+    </div>
+   </div>
+   <div class="key">One cookie is 10 minutes of printing.</div>
+  </fieldset>
  </div>
 </header>
 
 <div class="bar"><nav class="wrap" aria-label="Sections">
- <a href="#why">Why bother</a><a href="#ask">Let AI guide you</a><a href="#need">What you need</a><a href="#setup">Setup</a><a href="#providers">Pick your AI</a><a href="#daily">Day to day</a><a href="#safe">Stay safe</a><a href="#words">Words to know</a>
+ <a href="#projects">Projects</a><a href="#why">Why T3</a><a href="#ask">Try it</a><a href="#need">What you need</a><a href="#setup">Setup</a><a href="#providers">Pick your AI</a><a href="#daily">Day to day</a><a href="#safe">Stay safe</a><a href="#words">Glossary</a>
 </nav></div>
 
 <main id="main">
+<section id="projects" class="band">
+ <div class="wrap">
+  <h2>What else is worth making?</h2>
+  <p class="lead">I used to ask whether I’d use something enough to justify a weekend of building it. Now I ask who would get a kick out of it, even once.</p>
+  <div class="stories">
+   <article>
+    <svg viewBox="0 0 48 48" aria-hidden="true"><path d="m4 10 13-5 14 5 13-5v33l-13 5-14-5-13 5Z" fill="#b4f1cd"/><path d="M17 5v33m14-28v33"/><path d="M9 33q2-12 11-9t12 3" stroke-dasharray="2 5"/><path d="M32 28C19 15 25 8 32 8s13 7 0 20Z" fill="#ff91ae"/><circle cx="32" cy="15" r="2"/></svg>
+    <div><h3>A walk for my old classmates</h3>
+     <p>Back at my high school, I kept noticing which buildings were new and which looked exactly as I remembered. I wanted friends from the class of ’07 to walk it with me.</p>
+     <p>AI helped put 13 photos on a map with a switch for what’s changed since we graduated. The uploaded photos had no GPS tags, so the route is an estimate based on landmarks.</p>
+     <a href="/lfa/">Walk the campus <span aria-hidden="true">↗</span></a>
+    </div>
+   </article>
+   <article>
+    <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="20" width="34" height="23" rx="2" fill="#ffadbf"/><rect x="4" y="13" width="40" height="10" rx="2" fill="#ffd6e0"/><path d="M20 13h8v30h-8zM24 13C10 15 8 4 15 4c5 0 9 9 9 9s4-9 9-9c7 0 5 11-9 9Z" fill="#ffdb70"/></svg>
+    <div><h3>Gifts ranked by closet space</h3>
+     <p>My sister’s kids love science. They also have plenty of stuff. That made a science museum membership and a rock tumbler very different kinds of gifts.</p>
+     <p>I asked for fewer than ten ideas. Then I had AI take the prices out and turn the list into a page I could text. You can filter all eight by age or by how little you have to store.</p>
+     <a href="/gifts/">Browse the gift ideas <span aria-hidden="true">↗</span></a>
+    </div>
+   </article>
+   <article>
+    <svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="33" rx="21" ry="10" fill="#b4f1cd"/><ellipse cx="20" cy="33" rx="5" ry="2" fill="#16291e"/><path d="M20 33V4l18 7-18 6" fill="#ff99ac"/><circle cx="36" cy="32" r="4" fill="white"/></svg>
+    <div><h3>A clubhouse for the golf simulator</h3>
+     <p>After a round, the fun question is usually something like “Where did I lose that hole?” A final score leaves out the good part.</p>
+     <p>I used AI to build a scoreboard that pulls together the simulator’s shot data, swing clips and side games. We can go back to the hole in question and see exactly where things went sideways.</p>
+    </div>
+   </article>
+   <article>
+    <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="6" width="40" height="36" rx="5" fill="#ffdf89"/><path d="M11 15h26M11 24h16M11 33h7" stroke-width="5"/><path d="m32 29 4 4-4 4"/></svg>
+    <div><h3>A way to peek inside an AI model</h3>
+     <p>I was curious how a language model picks what comes next. I asked AI to help me build a little lab around a model called MiniMind that I can run at home.</p>
+     <p>I can type half a sentence, see five likely continuations and deliberately pick the weird one. Then I get to see how that one choice changes the next five guesses.</p>
+    </div>
+   </article>
+  </div>
+  <aside class="plunge">
+   <div><h3>And sometimes it’s just an 11-second joke.</h3>
+    <p>I wanted George the dog to jump into Lake Michigan with the polar plungers. In one AI edit, two Georges showed up. We had to narrow the area where the AI could put him until there was only room for one dog.</p>
+   </div>
+   <a href="/george/">Watch the AI edit →</a>
+  </aside>
+ </div>
+</section>
+
 <section id="why" class="band why">
  <div class="wrap">
-  <h2>An assistant that remembers your life and gets things done</h2>
-  <p>Most AI chat apps answer a question and move on. An AI agent goes further: it works with real files on your computer, keeps notes it reads next time, sorts documents, drafts plans, and builds a small tool when you need one. T3 Code is the control room for these agents, and it lives on your own machine.</p>
+  <h2>Why I keep T3 Code on my phone</h2>
+  <p class="lead">Most of these ideas come to me away from my desk. T3 Code is the app I use to work with AI assistants like Codex and Claude. From my phone I can ask one to change actual files on my computer at home, then review what changed.</p>
   <div class="four">
-   <div><h3>It keeps your context</h3><p>Each area of your life gets a folder with notes about you and how you like things. The AI reads them, so you don't start from scratch.</p></div>
-   <div><h3>Ask from anywhere</h3><p>Start a task from your phone, put it in your pocket, and check back later. The computer keeps working.</p></div>
-   <div><h3>Free to run</h3><p>Everything here works with free AI options. If you already pay for one, plug it in too and switch between them.</p></div>
-   <div><h3>Your files stay home</h3><p>Folders live on your computer. The AI you pick only sees what it reads to do the job.</p></div>
+   <div><h3>I talk it through</h3><p>For the print menu, I knew who it was for and what he should be able to do. I could say that out loud and leave the first pass at the code to the assistant.</p></div>
+   <div><h3>I let it build</h3><p>The assistant can read the existing print designs, write the page and run tests. As long as the computer stays awake and T3 is running, I can put my phone away.</p></div>
+   <div><h3>I try it myself</h3><p>Can a kid tell which print will finish first? Is it easy to tap? I can open the result, spot what’s awkward and ask for one change in the same conversation.</p></div>
+   <div><h3>I can come back</h3><p>Each project has its own files and conversations. I can go work on the golf scoreboard, then pick up the print menu again without explaining the printer all over.</p></div>
   </div>
+  <p class="boundary">I decide what to share. The print menu above is a small demo. The full workshop and golf data stay private. A cloud AI can receive the text and files it reads, so I’m careful about what I give it.</p>
  </div>
 </section>
 
 <section id="ask" class="band ask">
  <div class="wrap">
-  <h2>Use AI as your setup guide, then make it yours</h2>
-  <p>Open any AI chat you already use, such as ChatGPT, Claude or Gemini. Paste in one of these messages and let it take you through one step at a time. If your screen looks different or an error appears, send it a screenshot and ask what to do.</p>
+  <h2>Try it with one person in mind</h2>
+  <p>Think of the last time you sent someone a bunch of links and then a long text explaining them. That’s a good first project. Start in a chat you already use, or paste this into a new T3 Code project.</p>
+  <div class="example">
+   <blockquote>I’m helping [person] choose [something]. They care most about [one thing]. Ask me for my shortlist, then make a single HTML page I can open on my phone. Put the most important difference first. Flag anything you’re unsure about. Show me a preview and keep it private until I say otherwise.</blockquote>
+   <button type="button" class="copy">Copy this idea</button>
+   <p>Open it on your phone. Can you make the choice without zooming or scrolling past a long introduction? Tell the AI exactly where you got stuck and ask it to change just that part.</p>
+  </div>
+  <h2>Set up T3 Code at home</h2>
+  <p>Use the <a href="#need">step-by-step guide</a> below or copy a message into an AI chat to get help along the way. Remove personal details from any screenshots you share.</p>
   <div class="asks">
    <article><h3>Walk me through setup</h3><blockquote>I'm not technical. Guide me, one step at a time, through installing T3 Code (t3.codes) on my computer, connecting one free AI provider, and using it from my phone with T3 Connect. My computer is a [Mac / Windows PC / Linux PC] and my phone is an [iPhone / Android]. Check the current T3 Code docs first. Explain each command before I run it, and wait for me to say "done" before the next step.</blockquote><button type="button" class="copy">Copy message</button></article>
    <article><h3>Fix what I'm stuck on</h3><blockquote>I'm setting up T3 Code and got stuck. Here's the step I was on and exactly what I see on screen (pasted or screenshot below). What does it mean, and what should I do next? Keep it simple.</blockquote><button type="button" class="copy">Copy message</button></article>
@@ -240,7 +333,7 @@ footer p{margin:0;max-width:80ch}
 
 <section id="setup" class="band" style="padding-top:0">
  <div class="wrap">
-  <h2>Setup takes about half an hour, once</h2>
+  <h2>Set up your computer and phone</h2>
   <p>Mark each step as you finish. This page remembers your place in this browser.</p>
   <div class="prog"><div class="track" aria-hidden="true"><i id="fill"></i></div><span id="count" role="status">0 of 4 done</span></div>
 
@@ -250,10 +343,10 @@ footer p{margin:0;max-width:80ch}
     <ol class="do">
      <li>Download it from <a href="https://t3.codes/download">t3.codes/download</a>, install it and open it. A Welcome page appears.</li>
      <li>If it offers a T3 Connect sign-in, go ahead. That's the easiest way to link your phone in step 3.</li>
-     <li>To keep T3 Code running after you close its window, open Terminal and run:</li>
+     <li>To keep T3 Code running after you close its window, run the command below in Terminal.</li>
     </ol>
     <div class="cmd"><pre tabindex="0"><code>t3 up</code></pre><button type="button">Copy</button></div>
-    <p>Answer its questions about access. Check on it any time with:</p>
+    <p>Answer its questions about access. Use this command to check whether it’s running.</p>
     <div class="cmd"><pre tabindex="0"><code>t3 status</code></pre><button type="button">Copy</button></div>
     <div class="note"><b>If Terminal says it can't find t3</b><p>In T3 Code, open <b style="display:inline">Settings → About → t3 command</b>, choose Add to PATH, then open a new Terminal window. On an older Mac with an Intel chip, skip the command and leave the T3 Code window open instead.</p></div>
    </div>
@@ -278,7 +371,7 @@ footer p{margin:0;max-width:80ch}
    <div>
     <div class="way">
      <h4>The easy way: T3 Connect</h4>
-     <p>Free for up to three computers, and the way T3 recommends.</p>
+     <p>The <a href="https://github.com/pingdotgg/t3code/blob/main/docs/user/remote-access.md">T3 Connect guide</a> covers up to three computers on a free account.</p>
      <ol class="do">
       <li>On the computer, open <b>Settings → Sharing &amp; access</b>, sign in, and turn on <b>T3 Connect</b>.</li>
       <li>Open the T3 Code app on your phone and sign in to <b>the same account</b>. Your computer appears by itself.</li>
@@ -292,7 +385,7 @@ footer p{margin:0;max-width:80ch}
      <ol class="do">
       <li>Install Tailscale on the computer from <a href="https://tailscale.com/download">tailscale.com/download</a> and on the phone from its app store. Sign in to <b>the same account</b> on both.</li>
       <li>On Tailscale's website, open the <b>DNS</b> page and turn on <b>MagicDNS</b> and <b>HTTPS Certificates</b>.</li>
-      <li>On the computer, run this. It prints a QR code:</li>
+      <li>Run this command on the computer to display a QR code.</li>
      </ol>
      <div class="cmd"><pre tabindex="0"><code>t3 pair --tailscale --label "My phone" --ttl 15m</code></pre><button type="button">Copy</button></div>
      <ol class="do" start="4"><li>In the T3 Code app, add an environment and scan the code.</li></ol>
@@ -306,10 +399,10 @@ footer p{margin:0;max-width:80ch}
    <div>
     <ol class="do">
      <li>On the computer, make a new empty folder called <b>Home</b> and add it to T3 Code as a project.</li>
-     <li>On the phone, open that project, start a new thread, and send this:</li>
+     <li>On the phone, open that project and start a new thread. Choose <b>Supervised</b> in the permissions menu to review changes. Send this message and approve the new file when prompted.</li>
     </ol>
-    <div class="cmd"><pre tabindex="0" style="white-space:pre-wrap"><code>Ask me five short questions about my household, then save what you learn in a file called notes.md.</code></pre><button type="button">Copy</button></div>
-    <p>If <code>notes.md</code> shows up in the folder on your computer, everything works.</p>
+    <div class="cmd"><pre tabindex="0" style="white-space:pre-wrap"><code>Make a file called ideas.md with three ideas for a tiny project I could build for a friend. Leave room for my own idea.</code></pre><button type="button">Copy</button></div>
+    <p>If <code>ideas.md</code> appears on your computer, open it. Pick a favorite and reply in the same thread with what you want to try.</p>
    </div>
   </div>
  </div>
@@ -317,7 +410,7 @@ footer p{margin:0;max-width:80ch}
 
 <section id="providers" class="band prov">
  <div class="wrap">
-  <h2>Pick your AI: you can do all of this for free</h2>
+  <h2>Pick an AI assistant</h2>
   <p>Start with one free option and add others when you hit a limit. Plans change often, so check each provider's own site. These were checked in December 2026.</p>
 
   <h3>Free to start</h3>
@@ -325,34 +418,34 @@ footer p{margin:0;max-width:80ch}
    <li><b>Codex</b><span class="cost">Free with a ChatGPT account</span><span class="how">OpenAI's agent. The free plan is a limited trial; paid ChatGPT plans include much more. T3 Code installs it for you.</span></li>
    <li><b>Antigravity</b><span class="cost">Free with a Google account</span><span class="how">Google's agent, using Gemini models. The free allowance refills weekly. T3 Code installs it for you.</span></li>
    <li><b>Kiro</b><span class="cost">Free: 50 credits a month</span><span class="how">Amazon's agent. Install its <a href="https://kiro.dev/docs/cli/">command-line app</a>, run <code>kiro-cli login</code>, and sign in with Google, GitHub or an AWS Builder ID.</span></li>
-   <li><b>Ollama</b><span class="cost">Free, runs at home</span><span class="how">Runs AI models on your own computer: private and unlimited, but slower and less capable. Needs a powerful machine. T3 Code reaches it through another free agent, OpenCode or Pi, so ask your AI guide to connect them.</span></li>
+   <li><b>Ollama</b><span class="cost">Free, runs at home</span><span class="how">Can run models locally. Speed and model choice depend on your computer. T3 Code reaches it through another free agent, OpenCode or Pi, so ask your AI guide to connect them.</span></li>
    <li><b>Pi</b><span class="cost">Free app, bring an account</span><span class="how">A flexible agent for tinkerers. Works with a GitHub Copilot account, a Gemini key or Ollama.</span></li>
   </ul>
 
   <h3>Worth plugging in if you already pay</h3>
   <ul class="plist">
    <li><b>Claude</b><span class="cost">Claude Pro or Max plan</span><span class="how">Anthropic's agent, Claude Code. Strong at long, detailed work and writing. T3 Code installs it for you.</span></li>
-   <li><b>Grok Build</b><span class="cost">Paid Grok Build plan</span><span class="how">Formerly Cursor. It has a free plan of its own, but T3 Code needs a paid one.</span></li>
+   <li><b>Grok Build</b><span class="cost">Paid Grok Build plan</span><span class="how">Check which plans support connecting to T3 Code before you subscribe.</span></li>
    <li><b>Muse Code</b><span class="cost">Paid Meta plan</span><span class="how">Meta's agent. Skip it unless you already subscribe.</span></li>
   </ul>
 
   <div class="three">
    <div><h3>Easiest free setup</h3><p>Codex or Antigravity first, since T3 Code handles the install. Add Kiro when you want more free room.</p></div>
    <div><h3>Already paying for AI?</h3><p>Plug in your ChatGPT or Claude plan and save the free ones for small chores.</p></div>
-   <div><h3>Most private</h3><p>Ollama with a model that runs on your computer, for health, money and family records. Avoid models marked "cloud", which run elsewhere.</p></div>
+   <div><h3>Prefer a local model?</h3><p>Try a local model in Ollama. Check which tools and services your agent connects to before sharing sensitive files.</p></div>
   </div>
  </div>
 </section>
 
 <section id="daily" class="band">
  <div class="wrap">
-  <h2>Hand one area of your life to your AI, start to finish</h2>
-  <p>Good places to start: household paperwork and bills, meal plans and grocery lists, a trip itinerary, a job search tracker, research for a big purchase, or years of photos to sort.</p>
+  <h2>How I start a new project</h2>
+  <p>I start with a small example I can check by hand. For a trip, that might be one afternoon’s walk. For a scoreboard, it’s one hole.</p>
   <ol class="flow">
-   <li><b>Make a folder</b><p>One per area of life (Home, Health, Travel, Money), added as a project in T3 Code.</p></li>
-   <li><b>Give it context</b><p>Add a short notes file: who you are, what this covers, how you like things done.</p></li>
+   <li><b>Make a folder</b><p>Add a fresh folder to T3 Code. Put copies of just the files you need in it.</p></li>
+   <li><b>Give it context</b><p>Write down who will use it, what matters to them and what to leave out.</p></li>
    <li><b>Start a thread</b><p>One conversation per task. On the phone, tap the microphone to talk instead of type.</p></li>
-   <li><b>Say what you want</b><p>"Sort these receipts by month and total them." Say what done looks like.</p></li>
+   <li><b>Say what you want</b><p>“Show me a walk I can finish in an hour. Put the stops on a map.”</p></li>
    <li><b>Check its work</b><p>Open the result and reply with what to change. Small steps beat one giant request.</p></li>
   </ol>
   <div class="two">
@@ -369,7 +462,7 @@ footer p{margin:0;max-width:80ch}
    <div id="safe">
     <h3>Stay safe</h3>
     <ul class="tick warn">
-     <li><b>Decide how much it can do alone.</b> New threads start with Full access, so the AI acts without asking. Switch to <b>Supervised</b> under the message box, or change the default in <b>Settings → Threads</b>.</li>
+     <li><b>Decide how much it can do alone.</b> Check the <a href="https://github.com/pingdotgg/t3code/blob/main/docs/user/permission-modes.md">permission mode</a> first. Full access can allow changes without asking. Switch to <b>Supervised</b> under the message box, or change the default in <b>Settings → Threads</b>.</li>
      <li><b>Back up your folders first.</b> An agent can change and delete real files.</li>
      <li><b>Mind what a cloud AI reads.</b> It's sent to that company. Keep passwords, ID numbers and very private records out of its folders.</li>
      <li><b>Treat pairing codes like a house key.</b> Never post or share one. Remove old devices in <b>Settings → Sharing &amp; access</b>.</li>
@@ -399,7 +492,7 @@ footer p{margin:0;max-width:80ch}
 </main>
 
 <footer class="band" style="padding-block:28px">
- <div class="wrap"><p>Updated December 21, 2026 for T3 Code 0.1. Menus may move in later versions; the <a href="https://github.com/pingdotgg/t3code/blob/main/docs/user/install.md">official docs</a> have the latest. This is an unofficial guide, not affiliated with T3 Tools.</p></div>
+ <div class="wrap"><p>Updated December 21, 2026 for T3 Code 0.1. Menus may change. Check the <a href="https://github.com/pingdotgg/t3code/blob/main/docs/user/install.md">official docs</a> for updates. This is my personal guide. I’m independent of T3 Tools. <a href="#projects">Back to projects ↑</a></p></div>
 </footer>
 <div id="live" class="sr" role="status"></div>
 
