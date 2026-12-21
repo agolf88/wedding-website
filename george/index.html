@@ -6,8 +6,9 @@
 <meta name="theme-color" content="#092e3b">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <title>George takes the plunge!</title>
+<meta name="description" content="George was at home for the polar plunge. He was missed, so AI brought him to the lake.">
 <meta property="og:title" content="George takes the plunge!">
-<meta property="og:description" content="A little extra splash in Lake Michigan.">
+<meta property="og:description" content="George was at home for the polar plunge. He was missed, so AI brought him to the lake.">
 <meta property="og:type" content="video.other">
 <meta property="og:url" content="https://sabateman.com/george/">
 <meta property="og:image" content="https://sabateman.com/george/share.jpg">
@@ -28,13 +29,18 @@ section{width:min(38vw,27rem)}
 .place{display:flex;align-items:center;gap:.7em;font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:#9fdfdf}
 svg{flex:none;width:1.22em;height:1.22em;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.8}
 .place svg{width:2.4em;height:2em}
-h1{font:700 clamp(3rem,6.2vw,6.7rem)/.96 Georgia,serif;letter-spacing:-.055em;margin:.3em 0 .5em}
+h1{font:700 clamp(3rem,6.2vw,6.7rem)/.96 Georgia,serif;letter-spacing:-.055em;margin:.3em 0 .35em}
 em{font-weight:inherit;color:#ffca69}
 video{display:block;width:min(43vw,48svh,29rem);aspect-ratio:9/16;background:#071a24;box-shadow:0 16px 50px #03192170;border-radius:1.35rem}
 nav{display:flex;gap:.7rem;flex-wrap:wrap}
-a,button{color:inherit;font:600 .94rem system-ui,sans-serif;text-decoration:none;border:1px solid #88b8c1;border-radius:3rem;display:inline-flex;align-items:center;gap:.5em;justify-content:center;min-height:46px;padding:.7em 1.25em;background:transparent;cursor:pointer}
+.lede{font-size:clamp(1.1rem,1.5vw,1.35rem);line-height:1.45;margin:0 0 1.5em;text-wrap:pretty}
+.story{margin-top:2rem;line-height:1.55;color:#cfe3e6}
+.story h2{font:700 1.2rem/1.3 Georgia,serif;color:#fffbef;margin:0 0 .5em}
+.story p{margin:0 0 .7em;text-wrap:pretty}
+.more{display:inline-block;padding:.6em 0;color:#ffca69;text-decoration:underline;text-underline-offset:.2em}
+nav a,button{color:inherit;font:600 .94rem system-ui,sans-serif;text-decoration:none;border:1px solid #88b8c1;border-radius:3rem;display:inline-flex;align-items:center;gap:.5em;justify-content:center;min-height:46px;padding:.7em 1.25em;background:transparent;cursor:pointer}
 button{color:#092e3b;background:#ffca69;border-color:transparent}
-button:hover{background:#ffdc97}a:hover{background:#ffffff19}
+button:hover{background:#ffdc97}nav a:hover{background:#ffffff19}
 :focus-visible{outline:3px solid white;outline-offset:4px}
 [hidden]{display:none}
 @media(max-width:740px) and (orientation:portrait){
@@ -43,10 +49,12 @@ button:hover{background:#ffdc97}a:hover{background:#ffffff19}
  section{display:contents}
  h1{font-size:clamp(1.6rem,7.6vw,2.7rem);margin:0;text-align:center}
  .place{font-size:.64rem;margin-bottom:-.6rem}
- video{width:min(93vw,calc((100svh - 11rem)*.5625));min-width:14rem;max-width:28rem;border-radius:1rem}
- nav{grid-row:4;justify-content:center}
+ video{width:min(93vw,calc((100svh - 14.5rem)*.5625));min-width:14rem;max-width:28rem;border-radius:1rem}
+ .lede{font-size:1rem;margin:-.4rem 0 0;text-align:center;max-width:25rem}
+ nav{grid-row:5;justify-content:center}
+ .story{grid-row:6;max-width:28rem;margin-top:.75rem;padding:0 .25rem 1rem}
 }
-@media(max-height:500px) and (orientation:landscape){h1{font-size:2.55rem}nav{gap:.4rem}a,button{font-size:.8rem;padding:.65em .9em}section{width:48vw}}
+@media(max-height:500px) and (orientation:landscape){h1{font-size:2.55rem}nav{gap:.4rem}nav a,button{font-size:.8rem;padding:.65em .9em}section{width:48vw}}
 </style>
 </head>
 <body>
@@ -54,10 +62,17 @@ button:hover{background:#ffdc97}a:hover{background:#ffffff19}
 <section>
 <div class="place"><svg aria-hidden="true" viewBox="0 0 30 24"><path d="M2 11q3-4 6 0t6 0 6 0 7 0M2 17q3-4 6 0t6 0 6 0 7 0"/></svg>Lake Michigan</div>
 <h1>George takes <em>the plunge!</em></h1>
+<p class="lede">George was at home for this one. He was missed, so AI brought him to the lake.</p>
 <nav aria-label="Video actions">
 <button id="share" type="button" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 15V2m-5 5 5-5 5 5M6 10H4v11h16V10h-2"/></svg><span aria-live="polite">Share</span></button>
 <a href="george.mp4" download="George-takes-the-plunge.mp4"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Download</a>
 </nav>
+<div class="story">
+<h2>What’s real, and what’s George</h2>
+<p>The two plungers, the beach, the lake and the sound are all from the original phone video. George’s gallop, leap and dog paddle are AI, starting from a real picture of him. So are his shadow and his splash.</p>
+<p>The real George stayed warm and dry the whole time.</p>
+<p><a class="more" href="/ai-helper/#george">How I use AI at home</a></p>
+</div>
 </section>
 <video controls playsinline preload="metadata" poster="poster.jpg" width="1080" style="height:auto" aria-label="George jumps into Lake Michigan with two polar plungers and swims alongside them. AI-assisted family video edit.">
 <source src="george.mp4" type="video/mp4">

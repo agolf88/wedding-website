@@ -80,7 +80,7 @@ h1 em{color:var(--link);font-style:normal;display:inline-block}
 @media(max-width:800px){.stories{grid-template-columns:1fr;gap:24px}.stories svg{width:36px;height:36px}}
 @media(max-width:500px){.stories article{display:block}.stories svg{margin-bottom:8px}}
 .plunge{background:var(--pink);color:var(--pinkInk);padding:clamp(20px,3vw,38px);margin-top:36px;border-radius:18px;display:flex;align-items:center;gap:16px 5%;justify-content:space-between}
-.plunge p{margin:0}
+.plunge p{margin:0}.plunge p+p{margin-top:.7em}
 .plunge a{color:inherit;flex:none;display:inline-flex;align-items:center;min-height:44px}
 @media(max-width:760px){.plunge{display:block}.plunge a{margin-top:10px}}
 .why .lead{color:inherit}
@@ -264,11 +264,12 @@ footer p{margin:0;max-width:80ch}
     </div>
    </article>
   </div>
-  <aside class="plunge">
-   <div><h3>And sometimes it’s just an 11-second joke.</h3>
-    <p>I wanted George the dog to jump into Lake Michigan with the polar plungers. In one AI edit, two Georges showed up. We had to narrow the area where the AI could put him until there was only room for one dog.</p>
+  <aside class="plunge" id="george">
+   <div><h3>And sometimes someone’s missing from the video.</h3>
+    <p>George the dog was at home when his family ran into Lake Michigan for a polar plunge. He was missed, so I used AI to bring him to the beach.</p>
+    <p>The people, the lake and the sound are from the real video. George’s run, leap and swim were made with AI, starting from a real picture of him. On one try, two Georges showed up in the water. I had to shrink the area where the AI could put him until there was only room for one.</p>
    </div>
-   <a href="/george/">Watch the AI edit →</a>
+   <a href="/george/">Watch George take the plunge →</a>
   </aside>
  </div>
 </section>
