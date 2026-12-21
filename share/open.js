@@ -25,7 +25,7 @@ async function open() {
   say('One moment…', 'Opening the page Andy shared.');
   let story;
   try {
-    const response = await fetch('page.bin', {credentials:'omit', redirect:'error'});
+    const response = await fetch('page.bin', {credentials:'same-origin', redirect:'error'});
     if (!response.ok) throw Error('Unavailable');
     const data = new Uint8Array(await response.arrayBuffer());
     const key = await crypto.subtle.importKey('raw', bytes(token.replace(/-/g,'+').replace(/_/g,'/')), 'AES-GCM', false, ['decrypt']);

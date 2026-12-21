@@ -8,7 +8,7 @@ const KEY = /^[A-Za-z0-9_-]{22}$/;
 // A fresh IV prefixes each ciphertext and its tag. Authenticate the filename too.
 async function read(key, name) {
   if (!/^(album|p[0-9]{2}(-s|-m)?)\.bin$/.test(name)) throw Error('Invalid file');
-  const response = await fetch('media/' + name, {credentials:'omit', redirect:'error'});
+  const response = await fetch('media/' + name, {credentials:'same-origin', redirect:'error'});
   if (!response.ok) throw Error('Unavailable');
   const bytes = new Uint8Array(await response.arrayBuffer());
   return crypto.subtle.decrypt({
