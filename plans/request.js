@@ -95,9 +95,15 @@ function open() {
   form.hidden = false;
   byId('status').textContent = '';
   drawSheet();
-  if (!sheet.open) sheet.showModal();
+  if (!sheet.open) {
+    sheet.showModal();
+    history.pushState({ sheet: true }, '');      // so a phone's Back closes the sheet, not the page
+  }
   form.elements.adult.focus();
 }
+
+addEventListener('popstate', () => { if (sheet.open) sheet.close(); });
+sheet.addEventListener('close', () => { if (history.state?.sheet) history.back(); });
 
 byId('next').addEventListener('click', open);
 byId('close').addEventListener('click', () => sheet.close());
@@ -124,6 +130,20 @@ byId('edit').addEventListener('click', () => {
   byId('status').textContent = '';
   form.hidden = false;
   form.elements.adult.focus();
+});
+
+// The phone's own share sheet: from the browser, or through the Android app when this page runs inside it.
+const app = globalThis.Capacitor?.isNativePlatform?.();
+const share = app ? text => globalThis.Capacitor.nativePromise('Share', 'share', { text, dialogTitle: 'Send to Andy' })
+  : navigator.share && (text => navigator.share({ text }));
+byId('share').hidden = !share;
+byId('share').addEventListener('click', async () => {
+  try {
+    await share(note.textContent);
+    byId('status').textContent = 'Handed to the app you picked. Check there that it was sent.';
+  } catch (e) {
+    byId('status').textContent = /cancel|abort/i.test(e.name + e.message) ? '' : 'Sharing didn’t work here. Copy the note instead.';
+  }
 });
 
 byId('copy').addEventListener('click', async () => {

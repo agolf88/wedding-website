@@ -10,6 +10,11 @@
 <link rel="stylesheet" href="social.css">
 <link rel="stylesheet" href="outings.css">
 <link rel="icon" href="park.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/touch.png">
+<meta name="apple-mobile-web-app-title" content="Bateman Social">
+<meta name="theme-color" content="#f8f5ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#112923" media="(prefers-color-scheme: dark)">
 <script type="module" src="request.js"></script>
 </head>
 <body>
@@ -29,7 +34,7 @@
 <div class="actions" id="filters" role="group" aria-label="Filter ideas"></div>
 <div id="cards"></div>
 <noscript>Send your outing ideas to andy@sabateman.com or <a href="rsvp/">open an invitation</a>.</noscript>
-<p class="fine">A pick tells us you’re interested. We’ll confirm dates and any tickets or guest access with you privately.</p>
+<p class="fine">A pick tells us you’re interested. We’ll confirm dates and any tickets or guest access with you privately. Want your details deleted later? Just ask. They clear from our backups in about five weeks.</p>
 </section>
 <div class="bar" id="bar" hidden><div><strong id="picked"></strong><small id="recap"></small></div><button id="next">Continue →</button></div>
 </main>
@@ -49,7 +54,7 @@
 </form>
 <div id="review" hidden><p>Send this to <strong>andy@sabateman.com</strong> from your personal email.</p>
 <pre id="note"></pre>
-<div class="actions"><a class="btn" id="mail">Open email ↗</a><button id="copy">Copy note</button><button id="edit" class="link">Edit</button></div></div>
+<div class="actions"><a class="btn" id="mail">Open email ↗</a><button id="share" hidden>Share…</button><button id="copy">Copy note</button><button id="edit" class="link">Edit</button></div></div>
 <p id="status" role="status"></p>
 </dialog>
 <footer><a href="/">SA Bateman ↗</a><a href="rsvp/">Have an invitation or scorecard? Open it here →</a></footer>
