@@ -32,6 +32,10 @@ export const ROCKS = {
     r('copper', 'Copper', 'cluster', '#d9743c', 'Copper is a metal from the ground. Old copper turns green.'),
     r('azurite', 'Azurite', 'cluster', '#2f62d6', 'Azurite is bright blue. Long ago, artists made paint from it.'),
     r('malachite', 'Malachite', 'boulder', '#1f9d63', 'Malachite is green because it has copper inside.')],
+  quick: [
+    r('spinel', 'Spinel', 'octa', '#f44768', 'A spinel crystal can look like two little pyramids stuck together.'),
+    r('sodalite', 'Sodalite', 'boulder', '#456bd1', 'Sodalite can be deep blue with white streaks like clouds in the sky.'),
+    r('beryl', 'Golden beryl', 'crystal', '#ffc533', 'Golden beryl and green emerald are two colors of the same mineral.')],
   frames: [
     r('quartz', 'Quartz', 'crystal', '#e6f2f5', 'Lots of clocks use a tiny piece of quartz to keep time.'),
     r('rose-quartz', 'Rose quartz', 'cluster', '#f5a3b5', 'Quartz comes in many colors. This one is pink.'),

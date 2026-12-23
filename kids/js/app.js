@@ -5,6 +5,8 @@ import { hands } from './hands.js';
 import { ALL, ROCKS, model, mole, rockPicture } from './rocks.js';
 import { AVATARS, head } from './avatars.js';
 import { count, patterns, shapes } from './games/little.js';
+import { quick } from './games/quick.js';
+import { combine, report } from './games/quick-facts.js';
 import { frames, sprint, tricks } from './games/math.js';
 import { lights, robot } from './games/tech.js';
 import taste from './games/taste.js';
@@ -12,14 +14,14 @@ import tictactoe from './games/tictactoe.js';
 import lastrock from './games/lastrock.js';
 import four from './games/four.js';
 
-const GAMES = [count, shapes, patterns, taste, tictactoe, lastrock, four, frames, tricks, sprint, robot, lights];
-const LAYER = {count: 'meadow', shapes: 'meadow', patterns: 'meadow', taste: 'kitchen', tictactoe: 'clay', lastrock: 'clay', four: 'clay', frames: 'stone', tricks: 'stone', sprint: 'stone', robot: 'core', lights: 'core'};
+const GAMES = [count, shapes, patterns, taste, tictactoe, lastrock, four, quick, frames, tricks, sprint, robot, lights];
+const LAYER = {count: 'meadow', shapes: 'meadow', patterns: 'meadow', taste: 'kitchen', tictactoe: 'clay', lastrock: 'clay', four: 'clay', quick: 'stone', frames: 'stone', tricks: 'stone', sprint: 'stone', robot: 'core', lights: 'core'};
 const $ = id => document.getElementById(id);
 const API = '/kids-club/api/';
 
 /* ---- who is playing, and what they have found ---- */
 const GUEST = 'guest';
-const empty = () => ({stars: {}, best: {}, tastes: {}, picks: {}, unsent: {}});
+const empty = () => ({stars: {}, best: {}, math: [], tastes: {}, picks: {}, unsent: {}});
 const read = id => ({...empty(), ...store.get('kids:v1:' + id)});
 let me = null;                                            // what the server says, or null when nobody is signed in
 let player, progress;
@@ -31,15 +33,18 @@ const total = stars => GAMES.reduce((n, g) => n + [1, 2, 4].filter(b => starsOf(
 function join(into, from) {                               // stars only ever add up
   for (const [g, v] of Object.entries(from.stars ?? {})) into.stars[g] = (into.stars[g] ?? 0) | v;
   for (const [g, v] of Object.entries(from.best ?? {})) into.best[g] = Math.max(into.best[g] ?? 0, v);
+  into.math = combine(into.math, from.math);
   return into;
 }
 function become(id, details) {
+  everything = false;
   player = {id, name: '', avatar: 'mole', band: 'big', ...details};
   progress = read(id);
 }
 function guest() { become(GUEST, store.get('kids:v1:guest-look') ?? {}); }
 
 async function ask(action, body) {
+  if (body && me && ['stars', 'tastes', 'profile', 'erase'].includes(action)) body = {...body, forPlayer: player.id};
   const response = await fetch(API + action, body === undefined ? {redirect: 'manual', cache: 'no-store'}
     : {method: 'POST', redirect: 'manual', headers: {'Content-Type': 'application/json', 'X-Kids': '1'}, body: JSON.stringify(body)});
   if (response.type === 'opaqueredirect') throw Object.assign(new Error('signed out'), {code: 'signed-out'});
@@ -54,19 +59,19 @@ async function load() {
   arrived = true;
   if (!me) { guest(); show(); return; }
   become(me.player.id, me.player);
-  const before = JSON.stringify([me.stars, me.best]);
+  const before = JSON.stringify([me.stars, me.best, me.math ?? []]);
   join(progress, me);
   // The server has the newest food answers, except for any this device couldn't send.
   progress.tastes = {...me.tastes, ...progress.unsent.tastes};
   progress.picks = {...me.picks, ...progress.unsent.picks};
   save();
   show();
-  if (JSON.stringify([progress.stars, progress.best]) !== before) sendStars();
+  if (JSON.stringify([progress.stars, progress.best, progress.math]) !== before) sendStars();
   sendFood();
 }
 async function sendStars() {
   if (!me) return;
-  try { await ask('stars', {stars: progress.stars, best: progress.best}); } catch { /* sent again on the next visit */ }
+  try { await ask('stars', {stars: progress.stars, best: progress.best, math: progress.math}); } catch { /* sent again on the next visit */ }
 }
 let later;
 async function sendFood() {
@@ -98,6 +103,7 @@ const food = {
 let everything = false;
 function show() {
   document.body.dataset.band = player.band;
+  $('fast-track').hidden = !(player.managed && player.band === 'big');
   document.body.classList.toggle('all', everything);
   const button = $('me');
   button.querySelector('.head').replaceChildren(head(player.avatar));
@@ -162,7 +168,7 @@ function begin(level) {
   $('levels').replaceChildren(...game.levels.map((name, i) => el('button', {'aria-pressed': String(i + 1 === level), 'data-say': `level ${['one', 'two', 'three'][i]}`, onclick: () => begin(i + 1)},
     el(`i${starsOf(progress.stars, game.id) & 1 << i ? '.on' : ''}`, {'aria-hidden': 'true'}), name)));
   Promise.resolve(game.start({
-    root, level, food, band: player.band, ears: ears.on,
+    root, level, food, math: progress.math, band: player.band, ears: ears.on,
     live: () => token.live,
     want: spec => { if (token.live) hands.want(spec && {...spec, live: () => token.live}); },
     wait: ms => new Promise(done => setTimeout(() => { if (token.live) done(); }, ms)),
@@ -174,7 +180,15 @@ function begin(level) {
       save();
       return old > 0;
     },
-    win() { if (token.live) { token.live = false; prize(game, level); } }
+    win(marks) {
+      if (!token.live) return;
+      token.live = false;
+      if (game === quick) {
+        const recent = combine(progress.math, read(player.id).math);
+        progress.math = combine(recent, [{n: (recent.at(-1)?.n ?? 0) + 1, marks}]);
+      }
+      prize(game, level);
+    }
   })).catch(error => { console.error(error); if (token.live) speak('Oops, that broke. Try again!'); });
 }
 const nextLevel = id => { const mask = starsOf(progress.stars, id); return player.band === 'little' ? (mask & 1 ? (mask & 2 ? 3 : 2) : 1) : [1, 2, 3].find(l => !(mask & 1 << l - 1)) ?? 3; };
@@ -230,7 +244,7 @@ function paint(change, from) {
 }
 let here = null;
 function route() {
-  if (location.hash === here) return;                     // a hash change arrives as two events
+  if (!arrived || location.hash === here) return;                     // a hash change arrives as two events
   here = location.hash;
   const [, id, level] = /^#\/play\/([a-z]+)(?:\/([123]))?$/.exec(location.hash) ?? [];
   const game = GAMES.find(g => g.id === id);
@@ -271,13 +285,14 @@ function route() {
       else document.querySelector(`.tile[data-game=${cameFrom.id}]`)?.scrollIntoView({block: 'center', behavior: 'instant'});
     }).then(() => document.querySelector(`.tile[data-game=${cameFrom.id}]`)?.focus({preventScroll: true})).then(() => { if (ears.on) tour(layers().findIndex(l => l.querySelector(`[data-game=${cameFrom.id}]`))); });
   }
-  if (location.hash === '#hello') { history.replaceState(null, '', location.pathname); here = ''; arrived ? people() : loading.then(people); }
+  if (location.hash === '#hello') { history.replaceState(null, '', location.pathname); here = ''; people(); }
 }
 function leave() { history.pushState(null, '', location.pathname); route(); }
 
 /* ---- choosing a player, signing in, and a grown-up playing as their child ---- */
 const TROUBLE = {
   wrong: 'That passcode isn’t right. Try again.', locked: 'Too many tries. Wait 15 minutes, then try again.', bad: 'Use 4 to 8 numbers.',
+  'player-changed': 'The player changed in another tab. Reload before playing.',
   'signed-out': 'You’re signed out. Close this and sign in again.', 'no-passcode': 'Set a passcode first.'
 };
 const trouble = e => TROUBLE[e.code] ?? 'That didn’t save. Check your internet and try again.';
@@ -341,7 +356,8 @@ function grownup() {
   };
   const section = el('section', {}, el('h3', {}, 'Your children'), el('div.kids-list', {}, me.children.map(kid => el('div.kid', {}, head(kid.avatar),
     el('div', {}, el('strong', {}, kid.name), `${total(kid.stars)} of ${ALL.length} rocks`),
-    el('button.quiet', {disabled: !me.hasPasscode, 'aria-label': `Play as ${kid.name}`, onclick: () => playAs(kid)}, 'Play')))));
+    el('button.quiet', {disabled: !me.hasPasscode, 'aria-label': `Play as ${kid.name}`, onclick: () => playAs(kid)}, 'Play'),
+    kid.band === 'big' || kid.math?.length ? el('p.math-note', {}, report(kid.math)) : null))));
   const tools = el('section', {}, spot, note, me.hasPasscode ? el('button.linkish', {onclick: () => passcode(true)}, 'Change the passcode') : null);
   if (!me.hasPasscode) { passcode(false); spot.prepend(el('p', {}, 'Set a passcode first. You’ll type it whenever you hand the game to a child.')); }
   return [section, tools, el('section', {}, el('h3', {}, 'Dinner'), el('p.small', {}, 'See what they like, plan the week and get a shopping list.'), el('div.row', {}, el('a.go', {href: '/kids-club/dinner/'}, 'Open the dinner plan')))];
@@ -349,7 +365,7 @@ function grownup() {
 function people() {
   const d = $('player'), parts = [];
   const looks = [el('section', {}, el('h3', {}, 'Pick your picture'), picker('heads', AVATARS.map(a => [a, a, head(a)]), player.avatar, avatar => look({avatar}))),
-    el('section', {}, el('h3', {}, 'How old are you?'), picker('bands', [['little', '2 to 4', '2 to 4'], ['big', '5 or older', '5 or older']], player.band, band => look({band})))];
+    !player.managed && el('section', {}, el('h3', {}, 'How old are you?'), picker('bands', [['little', '2 to 4', '2 to 4'], ['big', '5 or older', '5 or older']], player.band, band => look({band})))];
   const left = me ? read(GUEST) : null, waiting = left && total(left.stars);
   if (me?.switched) {
     const note = el('p.trouble', {role: 'alert'});
@@ -379,7 +395,7 @@ function people() {
 }
 
 /* ---- playing without a mouse: the mole listens ---- */
-const CALLED = {count: 'ladybugs', shapes: 'colors and shapes', patterns: 'patterns', taste: 'taste test', tictactoe: 'tic tac toe', lastrock: 'last rock', four: 'four in a row', frames: 'flash frames', tricks: 'math tricks', sprint: 'rocket sums', robot: 'digger bot', lights: 'secret lights'};
+const CALLED = {count: 'ladybugs', shapes: 'colors and shapes', patterns: 'patterns', taste: 'taste test', tictactoe: 'tic tac toe', lastrock: 'last rock', four: 'four in a row', quick: 'quick math', frames: 'flash frames', tricks: 'math tricks', sprint: 'rocket sums', robot: 'digger bot', lights: 'secret lights'};
 const layers = () => [...document.querySelectorAll('.layer')].filter(l => l.checkVisibility());
 let touring = 0, stop = 0;
 // Reads out the games in one layer, hopping each as it is named.
@@ -440,7 +456,10 @@ async function wake() {
   sound('perk');
   hands.plan();
   if (document.querySelector('dialog[open]')) return;
-  if (run) begin(run.level); else { await voice.say('Now I can hear you!'); if (!run) tour(0); }
+  if (run) begin(run.level); else {
+    await voice.say($('fast-track').hidden ? 'Now I can hear you!' : 'Say quick math for a challenge!');
+    if (!run) tour($('fast-track').hidden ? 0 : layers().findIndex(l => l.classList.contains('stone')));
+  }
 }
 hands.onwake = wake;
 hands.onsleep = () => voice.say('I’ll take a nap. Tap or press any key to wake me up.');
@@ -454,7 +473,7 @@ addEventListener('click', e => { if ((ears.state === 'asleep' || ears.wanted && 
 // Keeps the microphone button above an open prize.
 new MutationObserver(() => { if ($('ear-spot').matches(':popover-open')) $('ear-spot').hidePopover(); $('ear-spot').showPopover?.(); })
   .observe(document.body, {subtree: true, attributes: true, attributeFilter: ['open']});
-document.querySelectorAll('.tile').forEach(t => { t.dataset.say = {count: 'ladybugs|lady bugs|the ladybugs|ladybug', shapes: 'colors and shapes|colors|shapes', patterns: 'patterns|pattern|what comes next', taste: 'taste test|food', tictactoe: 'tic tac toe', lastrock: 'last rock', four: 'four in a row', frames: 'flash frames|frames', tricks: 'math tricks|tricks', sprint: 'rocket sums|rocket', robot: 'digger bot|robot', lights: 'secret lights|lights'}[t.dataset.game]; });
+document.querySelectorAll('.tile').forEach(t => { t.dataset.say = {count: 'ladybugs|lady bugs|the ladybugs|ladybug', shapes: 'colors and shapes|colors|shapes', patterns: 'patterns|pattern|what comes next', taste: 'taste test|food', tictactoe: 'tic tac toe', lastrock: 'last rock', four: 'four in a row', quick: 'quick math|quick|math', frames: 'flash frames|frames', tricks: 'math tricks|tricks', sprint: 'rocket sums|rocket', robot: 'digger bot|robot', lights: 'secret lights|lights'}[t.dataset.game]; });
 
 /* ---- start ---- */
 guest();
@@ -489,8 +508,8 @@ quiet();
 $('quiet').addEventListener('click', () => { voice.toggle(); quiet(); sound('plop'); });
 $('again').addEventListener('click', () => { hop($('again'), 8); if (run?.last) { hands.asked(); voice.say(run.last); } });
 $('back').addEventListener('click', leave);
-$('me').addEventListener('click', people);
-$('sign').addEventListener('click', people);
+$('me').addEventListener('click', () => loading.then(people));
+$('sign').addEventListener('click', () => loading.then(people));
 $('more').addEventListener('click', () => { everything = true; show(); });
 $('dig-in').addEventListener('click', e => { e.preventDefault(); document.querySelector('.meadow').scrollIntoView({behavior: calm.matches ? 'auto' : 'smooth'}); document.querySelector('.tile').focus({preventScroll: true}); });
 $('prize').addEventListener('close', () => { voice.stop(); if (run && !run.token.live && !$('play').hidden) queueMicrotask(() => { if (run && !run.token.live) begin(run.level); }); });
@@ -503,4 +522,4 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) { voi
 $('ear-spot').showPopover?.();
 ears.onstate();
 if (ears.wanted) { ears.load().catch(() => {}); caption('Tap or press any key, then talk to me!'); }
-route();
+loading.then(route);

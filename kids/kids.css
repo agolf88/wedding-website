@@ -421,3 +421,33 @@ dialog h2 { font-size: 2.1rem; }
 .keys .cell:focus-visible, .keys .col:focus-visible { outline-offset: -8px; }
 body:has(#home:not([hidden])) .heard.idle { display: none; }
 @media (max-width: 45rem) { .play { padding-bottom: 7rem; } }
+
+/* Quick math */
+.quick-tile { background: var(--sky); color: var(--ink); text-shadow: none; }
+#fast-track { background: var(--leaf); color: var(--ink); text-shadow: none; }
+.quick-tile strong { font-size: 2.15rem; }
+.quick-tile .art { height: 8rem; }
+.railway { --stop: 0; position: relative; display: flex; align-items: end; justify-content: space-around; width: min(100%, 34rem); height: 4.3rem; padding: 0 0 .65rem; border-bottom: 5px solid var(--ink); }
+.railway::before { content: ""; width: clamp(.9rem, 4.3vw, 1.6rem); }
+.railway::after { content: ''; position: absolute; inset: auto 0 -.65rem; height: .4rem; background: repeating-linear-gradient(90deg, transparent 0 4%, var(--ink) 4% 7%, transparent 7% 10%); }
+.railway i { width: clamp(.9rem, 4.3vw, 1.6rem); aspect-ratio: 1; background: var(--white); border: 3px solid var(--ink); border-radius: 4px; rotate: 45deg; }
+.railway i.lit { background: var(--gold); }
+.minecart { position: absolute; bottom: 0; width: 14%; left: calc((var(--stop) + .5) * 100% / 7); translate: -50% 0; transition: left .6s var(--out); }
+.quick-sum { font: 900 clamp(1.68rem, 7.4vw, 4.8rem)/1.1 var(--display); text-align: center; }
+.quick-work { display: grid; justify-items: center; gap: .45rem; font: 700 1.2rem/1.15 var(--display); }
+.quick-work:empty { display: none; }
+.quick-work span { background: var(--sky); border: 3px solid var(--ink); padding: .65rem 1rem .35rem; border-radius: 1rem; font-size: clamp(1.5rem, 6vw, 2.4rem); }
+.hops { display: flex; align-items: center; gap: .32rem; }
+.hops b { display: grid; place-items: center; width: clamp(2.8rem, 13vw, 4.1rem); aspect-ratio: 1; padding-top: .18rem; border-radius: 50%; border: 3px solid var(--ink); background: var(--white); font-size: clamp(1.4rem, 6vw, 2rem); }
+.hops b:nth-child(3) { background: var(--sky); }
+.hops small { width: clamp(2.9rem, 13vw, 4.5rem); text-align: center; font-size: 1.25rem; }
+.math-note { grid-column: 1 / -1; font-size: .95rem; line-height: 1.4; margin: -.4rem 0 .5rem; }
+@media (max-width: 42rem) {
+  .game-quick .choices { width: 100%; gap: .55rem; }
+  .game-quick .choice { min-width: 0; width: 22%; padding-inline: .1rem; font-size: 2rem; }
+  .game-quick .table { gap: 1.1rem; }
+  .railway { height: 3.4rem; }
+  .quick-sum:not(.solved) { font-size: min(10vw, 3.2rem); }
+  .game-quick { padding-bottom: 5rem; }
+}
+@media (prefers-reduced-motion: reduce) { .minecart { transition: none; } }
