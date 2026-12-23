@@ -1,0 +1,64 @@
+/* Hallmark · macrostructure: a cut through the earth · genre: playful · theme: custom · scope: app · nav: slim bar · footer: plain */
+/* critique: hierarchy 5, execution 4, specificity 5, restraint 4, variety 4 · signature: every game digs up a real rock */
+/* waive 80: the drawings are the product. They are game pieces a child touches, not stand-ins for photographs. */
+/* waive 12: a children's game page. Doors, dialogs and plates bounce on purpose, and hold still with reduced motion. */
+@font-face { font-family: Grandstander; src: url(fonts/grandstander.woff2) format('woff2'); font-weight: 600 900; font-display: swap; }
+@font-face { font-family: Andika; src: url(fonts/andika-400.woff2) format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: Andika; src: url(fonts/andika-700.woff2) format('woff2'); font-weight: 700; font-display: swap; }
+:root {
+  --ink: #1d2b2a; --paper: #fffaf0; --white: #fffefb; --brick: #cc321e; --off: #cfd0c4;
+  --shade: rgb(29 43 42 / .2); --shine: rgb(255 255 255 / .2); --dim: rgb(27 18 32 / .72);
+  --sky: #ffc533; --sun: #ff8a1f; --ray: #ffd15c; --cloud: #fff3cf;
+  --grass: #6dbe45; --leaf: #d9f2b4;
+  --soil: #7a4526; --oat: #ffe9c7;
+  --clay: #e2683c; --peach: #ffd9b8;
+  --stone: #2f5f70; --ice: #bfe3e6;
+  --core: #2b1b2e; --lava: #ff5a36; --ember: #ffc9a8;
+  --shelf: #1b1220; --slot: #35263a;
+  --red: #e8432e; --gold: #ffb91f; --aqua: #5fd3c6; --night: #15283a; --yes: #b7ec82; --lake: #8fd0dd; --skin: #d99a6c; --worm: #ff9d9d;
+  --display: Grandstander, 'Trebuchet MS', sans-serif;
+  --text: Andika, 'Trebuchet MS', sans-serif;
+  --spring: cubic-bezier(.34, 1.56, .64, 1);
+  --out: cubic-bezier(.22, 1, .36, 1);
+  --press: 0 6px 0 var(--ink);
+  color-scheme: light;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1.125rem/1.5 var(--text); -webkit-text-size-adjust: 100%; }
+h1, h2, h3, p, ul, figure { margin: 0; }
+h1, h2, h3 { font-family: var(--display); font-weight: 800; line-height: 1.05; text-wrap: balance; overflow-wrap: break-word; min-width: 0; }
+ul { padding: 0; list-style: none; }
+button, input, textarea, select { font: inherit; color: inherit; }
+button { cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+button:disabled { cursor: default; }
+a { color: inherit; text-underline-offset: .2em; }
+img, svg, canvas { display: block; max-width: 100%; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 4px solid var(--ink); outline-offset: 4px; }
+:focus:not(:focus-visible), [tabindex='-1']:focus { outline: none; }
+.wide { width: min(100% - 2.5rem, 70rem); margin-inline: auto; }
+
+/* Two buttons for the whole site: the big press and the quiet one. */
+.go, .quiet { display: inline-flex; align-items: center; justify-content: center; min-height: 3.5rem; padding: .55rem 1.6rem .45rem; border: 3px solid var(--ink); border-radius: 1.1rem; font: 800 1.35rem/1.1 var(--display); text-decoration: none; color: var(--ink); transition: transform .16s var(--out), box-shadow .16s var(--out), background-color .16s; }
+.go { background: var(--brick); color: var(--white); box-shadow: var(--press); text-shadow: 0 1px 0 var(--ink); }
+.quiet { background: var(--paper); }
+.go:active { transform: translateY(6px); box-shadow: 0 0 0 var(--ink); }
+.quiet:active { transform: scale(.96); }
+.go:disabled, .quiet:disabled { background: var(--off); color: var(--stone); border-color: var(--stone); box-shadow: none; text-shadow: none; cursor: not-allowed; }
+@media (hover: hover) {
+  .go:hover:not(:disabled, :active) { transform: translateY(-2px); box-shadow: 0 8px 0 var(--ink); }
+  .quiet:hover:not(:disabled) { background: var(--sky); }
+}
+.round { display: grid; place-items: center; flex: none; width: 3.5rem; height: 3.5rem; padding: .7rem; border: 3px solid var(--ink); border-radius: 50%; background: var(--paper); color: var(--ink); transition: transform .16s var(--out), background-color .16s; }
+.round svg { width: 100%; }
+.round:active { transform: scale(.92); }
+@media (hover: hover) { .round:hover { background: var(--sky); } }
+
+.plain h1 { font-size: 2.5rem; margin: 1rem 0; }
+.plain h2 { font-size: 1.5rem; margin: 2rem 0 .5rem; }
+.plain li { padding: .2rem 0; font-size: 1rem; }
+.narrow { width: min(100% - 2.5rem, 46rem); margin: 2rem auto 4rem; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}

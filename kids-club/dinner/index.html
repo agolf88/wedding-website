@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex">
+<title>Dinner plan</title>
+<link rel="icon" href="/kids/icon.svg">
+<link rel="stylesheet" href="/kids/base.css">
+<link rel="stylesheet" href="dinner.css">
+<script src="dinner.js" type="module"></script>
+</head>
+<body>
+<header class="top"><div class="wide"><a href="/kids/">Back to the kids zone</a><h1>Dinner plan</h1><p id="about">Loading your week.</p><div class="actions"><button class="go" id="make" type="button" hidden>Plan the week</button><p class="trouble" id="trouble" role="alert"></p></div></div></header>
+<main class="wide" id="main" hidden>
+<div class="split">
+<section aria-labelledby="h-week"><h2 id="h-week">This week</h2><ol id="week"></ol></section>
+<section class="shop" aria-labelledby="h-shop"><h2 id="h-shop">Shopping list</h2><div id="shop"></div></section>
+</div>
+<section aria-labelledby="h-said"><h2 id="h-said">What the kids said</h2><div id="said"></div><div id="next"></div></section>
+<section aria-labelledby="h-kitchen"><h2 id="h-kitchen">In your kitchen</h2><p>Tap what you have. Dinner plans lean on it, and it stays off the shopping list.</p><div id="kitchen"></div></section>
+<div class="split even">
+<section aria-labelledby="h-rules"><h2 id="h-rules">Your rules</h2><form id="rules"></form></section>
+<section aria-labelledby="h-add"><h2 id="h-add">Add foods</h2><p>One per line. They join the Taste test for your kids. Say where it’s from if you like, such as “Costco: spinach nuggets” or “Thai place: mango curry”.</p><form id="add"></form><div id="added"></div></section>
+</div>
+</main>
+<noscript><p class="wide">This page needs JavaScript.</p></noscript>
+</body>
+</html>

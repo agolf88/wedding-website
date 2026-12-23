@@ -1,0 +1,1545 @@
+{
+"checked": "2026-12-23",
+"foods": [
+{
+"id": "california-roll",
+"name": "California roll",
+"kind": "main",
+"cuisine": "Japanese",
+"allergens": [
+"egg",
+"shellfish",
+"wheat",
+"soy",
+"sesame"
+],
+"needs": [
+"sushi-tray"
+],
+"mins": 5,
+"out": [
+"kura"
+]
+},
+{
+"id": "salmon-nigiri",
+"name": "Salmon nigiri",
+"kind": "main",
+"cuisine": "Japanese",
+"allergens": [
+"fish",
+"wheat",
+"soy"
+],
+"needs": [
+"sushi-tray"
+],
+"mins": 5,
+"out": [
+"kura"
+],
+"raw": true
+},
+{
+"id": "teriyaki",
+"name": "Teriyaki chicken",
+"kind": "main",
+"cuisine": "Japanese",
+"allergens": [
+"wheat",
+"soy",
+"sesame"
+],
+"needs": [
+"chicken",
+"teriyaki-sauce",
+"rice"
+],
+"mins": 30
+},
+{
+"id": "ramen",
+"name": "Ramen",
+"kind": "main",
+"cuisine": "Japanese",
+"allergens": [
+"wheat",
+"soy",
+"egg"
+],
+"needs": [
+"ramen",
+"eggs",
+"scallions"
+],
+"mins": 10
+},
+{
+"id": "tikka-masala",
+"name": "Chicken tikka masala",
+"kind": "main",
+"cuisine": "Indian",
+"allergens": [
+"milk"
+],
+"needs": [
+"tikka-kit",
+"naan"
+],
+"mins": 15,
+"out": [
+"littleindia",
+"shalimar"
+],
+"little": "Ask for mild."
+},
+{
+"id": "pad-thai",
+"name": "Pad thai",
+"kind": "main",
+"cuisine": "Thai",
+"allergens": [
+"peanut",
+"egg",
+"fish",
+"shellfish",
+"soy"
+],
+"needs": [
+"pad-thai-kit",
+"chicken",
+"eggs",
+"peanuts"
+],
+"mins": 30,
+"out": [
+"jasmine"
+]
+},
+{
+"id": "satay",
+"name": "Chicken satay",
+"kind": "main",
+"cuisine": "Thai",
+"allergens": [
+"peanut",
+"soy"
+],
+"needs": [
+"chicken",
+"peanut-butter",
+"coconut-milk",
+"rice"
+],
+"mins": 35,
+"out": [
+"jasmine"
+],
+"little": "Take the meat off the stick."
+},
+{
+"id": "green-curry",
+"name": "Green curry",
+"kind": "main",
+"cuisine": "Thai",
+"allergens": [
+"fish",
+"shellfish"
+],
+"needs": [
+"green-curry-paste",
+"coconut-milk",
+"chicken",
+"rice"
+],
+"mins": 30,
+"out": [
+"jasmine"
+],
+"little": "Can be spicy. Ask for mild."
+},
+{
+"id": "dumplings",
+"name": "Dumplings",
+"kind": "main",
+"cuisine": "Chinese",
+"allergens": [
+"wheat",
+"soy",
+"sesame"
+],
+"needs": [
+"frozen-dumplings",
+"soy-sauce"
+],
+"mins": 15,
+"out": [
+"eggroll"
+]
+},
+{
+"id": "lo-mein",
+"name": "Lo mein",
+"kind": "main",
+"cuisine": "Chinese",
+"allergens": [
+"wheat",
+"soy",
+"egg",
+"sesame"
+],
+"needs": [
+"noodles",
+"soy-sauce",
+"sweet-peppers"
+],
+"mins": 25,
+"out": [
+"eggroll"
+]
+},
+{
+"id": "orange-chicken",
+"name": "Orange chicken",
+"kind": "main",
+"cuisine": "Chinese",
+"allergens": [
+"wheat",
+"soy",
+"egg"
+],
+"needs": [
+"frozen-orange-chicken",
+"rice"
+],
+"mins": 25,
+"out": [
+"eggroll"
+]
+},
+{
+"id": "fried-rice",
+"name": "Fried rice",
+"kind": "main",
+"cuisine": "Chinese",
+"allergens": [
+"egg",
+"soy",
+"sesame"
+],
+"needs": [
+"rice",
+"eggs",
+"peas",
+"soy-sauce"
+],
+"mins": 20,
+"out": [
+"eggroll"
+]
+},
+{
+"id": "wonton-soup",
+"name": "Wonton soup",
+"kind": "main",
+"cuisine": "Chinese",
+"allergens": [
+"wheat",
+"soy",
+"egg",
+"sesame"
+],
+"needs": [
+"frozen-dumplings",
+"broth",
+"scallions"
+],
+"mins": 15,
+"out": [
+"eggroll"
+]
+},
+{
+"id": "beef-broccoli",
+"name": "Beef and broccoli",
+"kind": "main",
+"cuisine": "Chinese",
+"allergens": [
+"wheat",
+"soy",
+"sesame"
+],
+"needs": [
+"steak",
+"broccoli",
+"soy-sauce",
+"rice"
+],
+"mins": 30,
+"out": [
+"eggroll"
+]
+},
+{
+"id": "tacos",
+"name": "Tacos",
+"kind": "main",
+"cuisine": "Mexican",
+"allergens": [
+"milk"
+],
+"needs": [
+"taco-kit"
+],
+"mins": 15
+},
+{
+"id": "quesadilla",
+"name": "Quesadilla",
+"kind": "main",
+"cuisine": "Mexican",
+"allergens": [
+"milk",
+"wheat"
+],
+"needs": [
+"tortillas",
+"cheese"
+],
+"mins": 10
+},
+{
+"id": "burrito",
+"name": "Burrito",
+"kind": "main",
+"cuisine": "Mexican",
+"allergens": [
+"milk",
+"wheat"
+],
+"needs": [
+"tortillas",
+"beans",
+"rice",
+"cheese",
+"salsa"
+],
+"mins": 25
+},
+{
+"id": "pizza",
+"name": "Pizza",
+"kind": "main",
+"cuisine": "Italian",
+"allergens": [
+"milk",
+"wheat"
+],
+"needs": [
+"pizza-dough",
+"pizza-sauce",
+"cheese",
+"pepperoni"
+],
+"mins": 30,
+"out": [
+"diavola",
+"bazbeaux"
+]
+},
+{
+"id": "spaghetti",
+"name": "Spaghetti and meatballs",
+"kind": "main",
+"cuisine": "Italian",
+"allergens": [
+"milk",
+"egg",
+"wheat"
+],
+"needs": [
+"pasta",
+"pasta-sauce",
+"meatballs"
+],
+"mins": 25,
+"out": [
+"osf"
+]
+},
+{
+"id": "lasagna",
+"name": "Lasagna",
+"kind": "main",
+"cuisine": "Italian",
+"allergens": [
+"milk",
+"egg",
+"wheat"
+],
+"needs": [
+"frozen-lasagna"
+],
+"mins": 60,
+"out": [
+"osf"
+]
+},
+{
+"id": "ravioli",
+"name": "Ravioli",
+"kind": "main",
+"cuisine": "Italian",
+"allergens": [
+"milk",
+"egg",
+"wheat"
+],
+"needs": [
+"fresh-ravioli",
+"pasta-sauce"
+],
+"mins": 15,
+"out": [
+"osf"
+]
+},
+{
+"id": "mac-cheese",
+"name": "Mac and cheese",
+"kind": "main",
+"cuisine": "American",
+"allergens": [
+"milk",
+"wheat"
+],
+"needs": [
+"mac-cheese-box",
+"milk",
+"butter"
+],
+"mins": 15
+},
+{
+"id": "roast-chicken",
+"name": "Roast chicken",
+"kind": "main",
+"cuisine": "American",
+"allergens": [],
+"needs": [
+"rotisserie-chicken"
+],
+"mins": 5
+},
+{
+"id": "nuggets",
+"name": "Chicken nuggets",
+"kind": "main",
+"cuisine": "American",
+"allergens": [
+"wheat"
+],
+"needs": [
+"frozen-nuggets",
+"ketchup"
+],
+"mins": 20
+},
+{
+"id": "burger",
+"name": "Cheeseburger",
+"kind": "main",
+"cuisine": "American",
+"allergens": [
+"milk",
+"wheat",
+"sesame"
+],
+"needs": [
+"ground-beef",
+"buns",
+"cheese",
+"ketchup"
+],
+"mins": 20
+},
+{
+"id": "steak",
+"name": "Steak",
+"kind": "main",
+"cuisine": "American",
+"allergens": [],
+"needs": [
+"steak",
+"butter"
+],
+"mins": 25,
+"little": "Cut across the grain into tiny pieces."
+},
+{
+"id": "salmon",
+"name": "Baked salmon",
+"kind": "main",
+"cuisine": "American",
+"allergens": [
+"fish"
+],
+"needs": [
+"salmon-fillets",
+"lemon"
+],
+"mins": 25,
+"little": "Check for bones."
+},
+{
+"id": "fish-sticks",
+"name": "Fish sticks",
+"kind": "main",
+"cuisine": "American",
+"allergens": [
+"fish",
+"wheat"
+],
+"needs": [
+"frozen-fish-sticks"
+],
+"mins": 20
+},
+{
+"id": "pot-pie",
+"name": "Chicken pot pie",
+"kind": "main",
+"cuisine": "American",
+"allergens": [
+"milk",
+"egg",
+"wheat"
+],
+"needs": [
+"pot-pie"
+],
+"mins": 60
+},
+{
+"id": "grilled-cheese",
+"name": "Grilled cheese",
+"kind": "main",
+"cuisine": "American",
+"allergens": [
+"milk",
+"wheat"
+],
+"needs": [
+"bread",
+"cheese",
+"butter"
+],
+"mins": 10
+},
+{
+"id": "tomato-soup",
+"name": "Tomato soup",
+"kind": "main",
+"cuisine": "American",
+"allergens": [
+"milk"
+],
+"needs": [
+"tomato-soup-carton"
+],
+"mins": 10
+},
+{
+"id": "pancakes",
+"name": "Pancakes for dinner",
+"kind": "main",
+"cuisine": "American",
+"allergens": [
+"milk",
+"egg",
+"wheat"
+],
+"needs": [
+"pancake-mix",
+"eggs",
+"milk",
+"maple-syrup"
+],
+"mins": 20
+},
+{
+"id": "eggs",
+"name": "Scrambled eggs",
+"kind": "main",
+"cuisine": "American",
+"allergens": [
+"milk",
+"egg"
+],
+"needs": [
+"eggs",
+"butter"
+],
+"mins": 10
+},
+{
+"id": "pbj",
+"name": "Peanut butter and jelly",
+"kind": "main",
+"cuisine": "American",
+"allergens": [
+"peanut",
+"wheat"
+],
+"needs": [
+"bread",
+"peanut-butter",
+"jelly"
+],
+"mins": 5,
+"little": "Spread the peanut butter thin."
+},
+{
+"id": "naan",
+"name": "Naan",
+"kind": "side",
+"cuisine": "Indian",
+"allergens": [
+"milk",
+"wheat"
+],
+"needs": [
+"naan"
+],
+"mins": 5,
+"out": [
+"littleindia",
+"shalimar"
+]
+},
+{
+"id": "samosa",
+"name": "Samosa",
+"kind": "side",
+"cuisine": "Indian",
+"allergens": [
+"wheat"
+],
+"needs": [
+"frozen-samosas"
+],
+"mins": 20,
+"out": [
+"littleindia",
+"shalimar"
+],
+"little": "Can be spicy."
+},
+{
+"id": "spring-roll",
+"name": "Spring rolls",
+"kind": "side",
+"cuisine": "Thai",
+"allergens": [
+"wheat",
+"soy"
+],
+"needs": [
+"frozen-spring-rolls"
+],
+"mins": 20,
+"out": [
+"jasmine"
+]
+},
+{
+"id": "bao",
+"name": "Bao buns",
+"kind": "side",
+"cuisine": "Chinese",
+"allergens": [
+"wheat",
+"soy"
+],
+"needs": [
+"frozen-bao"
+],
+"mins": 15
+},
+{
+"id": "edamame",
+"name": "Edamame",
+"kind": "side",
+"cuisine": "Japanese",
+"allergens": [
+"soy"
+],
+"needs": [
+"frozen-edamame"
+],
+"mins": 8,
+"out": [
+"kura"
+],
+"little": "Take the beans out of the pods and squash them."
+},
+{
+"id": "broccoli",
+"name": "Broccoli",
+"kind": "side",
+"cuisine": "Vegetable",
+"allergens": [],
+"needs": [
+"broccoli"
+],
+"mins": 10
+},
+{
+"id": "carrots",
+"name": "Carrots",
+"kind": "side",
+"cuisine": "Vegetable",
+"allergens": [],
+"needs": [
+"carrots"
+],
+"mins": 5,
+"little": "Cook until soft, or grate them."
+},
+{
+"id": "peas",
+"name": "Peas",
+"kind": "side",
+"cuisine": "Vegetable",
+"allergens": [],
+"needs": [
+"peas"
+],
+"mins": 5
+},
+{
+"id": "corn",
+"name": "Corn on the cob",
+"kind": "side",
+"cuisine": "Vegetable",
+"allergens": [],
+"needs": [
+"corn"
+],
+"mins": 15,
+"little": "Cut it off the cob."
+},
+{
+"id": "cucumber",
+"name": "Cucumber",
+"kind": "side",
+"cuisine": "Vegetable",
+"allergens": [],
+"needs": [
+"cucumber"
+],
+"mins": 5
+},
+{
+"id": "peppers",
+"name": "Sweet peppers",
+"kind": "side",
+"cuisine": "Vegetable",
+"allergens": [],
+"needs": [
+"sweet-peppers"
+],
+"mins": 5,
+"little": "Cut into thin strips."
+},
+{
+"id": "sweet-potato-fries",
+"name": "Sweet potato fries",
+"kind": "side",
+"cuisine": "Vegetable",
+"allergens": [],
+"needs": [
+"sweet-potato"
+],
+"mins": 35
+},
+{
+"id": "hummus",
+"name": "Hummus",
+"kind": "side",
+"cuisine": "Vegetable",
+"allergens": [
+"sesame"
+],
+"needs": [
+"hummus",
+"crackers"
+],
+"mins": 5
+},
+{
+"id": "avocado",
+"name": "Avocado",
+"kind": "side",
+"cuisine": "Vegetable",
+"allergens": [],
+"needs": [
+"avocado"
+],
+"mins": 5
+},
+{
+"id": "strawberries",
+"name": "Strawberries",
+"kind": "side",
+"cuisine": "Fruit",
+"allergens": [],
+"needs": [
+"strawberries"
+],
+"mins": 5
+},
+{
+"id": "blueberries",
+"name": "Blueberries",
+"kind": "side",
+"cuisine": "Fruit",
+"allergens": [],
+"needs": [
+"blueberries"
+],
+"mins": 5,
+"little": "Squash or halve them."
+},
+{
+"id": "raspberries",
+"name": "Raspberries",
+"kind": "side",
+"cuisine": "Fruit",
+"allergens": [],
+"needs": [
+"raspberries"
+],
+"mins": 5
+},
+{
+"id": "grapes",
+"name": "Grapes",
+"kind": "side",
+"cuisine": "Fruit",
+"allergens": [],
+"needs": [
+"grapes"
+],
+"mins": 5,
+"little": "Cut grapes into quarters, the long way."
+},
+{
+"id": "mango",
+"name": "Mango",
+"kind": "side",
+"cuisine": "Fruit",
+"allergens": [],
+"needs": [
+"mango"
+],
+"mins": 5
+},
+{
+"id": "oranges",
+"name": "Mandarin oranges",
+"kind": "side",
+"cuisine": "Fruit",
+"allergens": [],
+"needs": [
+"mandarins"
+],
+"mins": 5
+},
+{
+"id": "apple",
+"name": "Apple slices",
+"kind": "side",
+"cuisine": "Fruit",
+"allergens": [],
+"needs": [
+"apples"
+],
+"mins": 5,
+"little": "Slice very thin."
+},
+{
+"id": "banana",
+"name": "Banana",
+"kind": "side",
+"cuisine": "Fruit",
+"allergens": [],
+"needs": [
+"bananas"
+],
+"mins": 1
+},
+{
+"id": "croissant",
+"name": "Croissant",
+"kind": "treat",
+"cuisine": "Pastry",
+"allergens": [
+"milk",
+"egg",
+"wheat"
+],
+"needs": [
+"croissants"
+],
+"mins": 1
+},
+{
+"id": "doughnut",
+"name": "Doughnut",
+"kind": "treat",
+"cuisine": "Pastry",
+"allergens": [
+"milk",
+"egg",
+"wheat",
+"soy"
+],
+"needs": [
+"doughnuts"
+],
+"mins": 1,
+"out": [
+"longs"
+]
+},
+{
+"id": "cinnamon-roll",
+"name": "Cinnamon roll",
+"kind": "treat",
+"cuisine": "Pastry",
+"allergens": [
+"milk",
+"egg",
+"wheat"
+],
+"needs": [
+"cinnamon-rolls"
+],
+"mins": 25
+},
+{
+"id": "churro",
+"name": "Churro",
+"kind": "treat",
+"cuisine": "Pastry",
+"allergens": [
+"milk",
+"egg",
+"wheat"
+],
+"needs": [
+"churros"
+],
+"mins": 15
+},
+{
+"id": "muffin",
+"name": "Muffin",
+"kind": "treat",
+"cuisine": "Pastry",
+"allergens": [
+"milk",
+"egg",
+"wheat"
+],
+"needs": [
+"muffins"
+],
+"mins": 1
+},
+{
+"id": "cannoli",
+"name": "Cannoli",
+"kind": "treat",
+"cuisine": "Pastry",
+"allergens": [
+"milk",
+"egg",
+"wheat"
+],
+"needs": [
+"cannoli"
+],
+"mins": 1
+},
+{
+"id": "macaron",
+"name": "Macaron",
+"kind": "treat",
+"cuisine": "Pastry",
+"allergens": [
+"milk",
+"egg",
+"tree nuts"
+],
+"needs": [
+"macarons"
+],
+"mins": 1
+},
+{
+"id": "egg-tart",
+"name": "Egg tart",
+"kind": "treat",
+"cuisine": "Pastry",
+"allergens": [
+"milk",
+"egg",
+"wheat"
+],
+"needs": [
+"egg-tarts"
+],
+"mins": 15
+},
+{
+"id": "mochi",
+"name": "Mochi ice cream",
+"kind": "treat",
+"cuisine": "Dessert",
+"allergens": [
+"milk"
+],
+"needs": [
+"mochi"
+],
+"mins": 1,
+"little": "Sticky and chewy. Cut it into tiny pieces and stay close."
+},
+{
+"id": "ice-cream",
+"name": "Ice cream",
+"kind": "treat",
+"cuisine": "Dessert",
+"allergens": [
+"milk"
+],
+"needs": [
+"ice-cream"
+],
+"mins": 1,
+"out": [
+"brics"
+]
+},
+{
+"id": "cheesecake",
+"name": "Cheesecake",
+"kind": "treat",
+"cuisine": "Dessert",
+"allergens": [
+"milk",
+"egg",
+"wheat"
+],
+"needs": [
+"cheesecake"
+],
+"mins": 1
+},
+{
+"id": "cupcake",
+"name": "Cupcake",
+"kind": "treat",
+"cuisine": "Dessert",
+"allergens": [
+"milk",
+"egg",
+"wheat"
+],
+"needs": [
+"cupcakes"
+],
+"mins": 1
+},
+{
+"id": "brownie",
+"name": "Brownie",
+"kind": "treat",
+"cuisine": "Dessert",
+"allergens": [
+"egg",
+"wheat"
+],
+"needs": [
+"brownie-mix",
+"eggs"
+],
+"mins": 45
+},
+{
+"id": "cookie",
+"name": "Chocolate chip cookie",
+"kind": "treat",
+"cuisine": "Dessert",
+"allergens": [
+"milk",
+"egg",
+"wheat"
+],
+"needs": [
+"cookies"
+],
+"mins": 1
+},
+{
+"id": "gulab-jamun",
+"name": "Gulab jamun",
+"kind": "treat",
+"cuisine": "Dessert",
+"allergens": [
+"milk",
+"wheat"
+],
+"needs": [
+"gulab-jamun"
+],
+"mins": 5,
+"out": [
+"littleindia",
+"shalimar"
+]
+},
+{
+"id": "mango-sticky-rice",
+"name": "Mango sticky rice",
+"kind": "treat",
+"cuisine": "Dessert",
+"allergens": [],
+"needs": [
+"mango",
+"sticky-rice",
+"coconut-milk"
+],
+"mins": 40,
+"out": [
+"jasmine"
+]
+},
+{
+"id": "apple-pie",
+"name": "Apple pie",
+"kind": "treat",
+"cuisine": "Dessert",
+"allergens": [
+"milk",
+"wheat"
+],
+"needs": [
+"apple-pie"
+],
+"mins": 5
+}
+],
+"ingredients": {
+"sushi-tray": {
+"name": "Sushi tray",
+"at": "grocery"
+},
+"chicken": {
+"name": "Chicken breasts or thighs",
+"at": "costco"
+},
+"teriyaki-sauce": {
+"name": "Teriyaki sauce",
+"at": "grocery"
+},
+"rice": {
+"name": "Rice",
+"at": "costco"
+},
+"ramen": {
+"name": "Ramen noodles",
+"at": "grocery"
+},
+"eggs": {
+"name": "Eggs",
+"at": "costco"
+},
+"scallions": {
+"name": "Green onions",
+"at": "grocery"
+},
+"tikka-kit": {
+"name": "Chicken tikka masala, ready to heat",
+"at": "costco"
+},
+"naan": {
+"name": "Naan",
+"at": "costco"
+},
+"pad-thai-kit": {
+"name": "Pad thai noodles and sauce",
+"at": "grocery"
+},
+"peanuts": {
+"name": "Peanuts",
+"at": "costco"
+},
+"peanut-butter": {
+"name": "Peanut butter",
+"at": "grocery"
+},
+"coconut-milk": {
+"name": "Coconut milk",
+"at": "grocery"
+},
+"green-curry-paste": {
+"name": "Mild green curry paste",
+"at": "grocery"
+},
+"frozen-dumplings": {
+"name": "Frozen chicken dumplings",
+"at": "costco"
+},
+"soy-sauce": {
+"name": "Soy sauce",
+"at": "grocery"
+},
+"noodles": {
+"name": "Lo mein noodles",
+"at": "grocery"
+},
+"sweet-peppers": {
+"name": "Sweet mini peppers",
+"at": "costco"
+},
+"frozen-orange-chicken": {
+"name": "Frozen orange chicken",
+"at": "costco"
+},
+"peas": {
+"name": "Frozen peas",
+"at": "grocery"
+},
+"broth": {
+"name": "Broth",
+"at": "grocery"
+},
+"steak": {
+"name": "Steak",
+"at": "costco"
+},
+"broccoli": {
+"name": "Broccoli",
+"at": "costco"
+},
+"taco-kit": {
+"name": "Chicken street taco kit",
+"at": "costco"
+},
+"tortillas": {
+"name": "Tortillas",
+"at": "costco"
+},
+"cheese": {
+"name": "Shredded cheese",
+"at": "costco"
+},
+"beans": {
+"name": "Black beans",
+"at": "grocery"
+},
+"salsa": {
+"name": "Mild salsa",
+"at": "grocery"
+},
+"pizza-dough": {
+"name": "Pizza dough",
+"at": "grocery"
+},
+"pizza-sauce": {
+"name": "Pizza sauce",
+"at": "grocery"
+},
+"pepperoni": {
+"name": "Pepperoni",
+"at": "grocery"
+},
+"pasta": {
+"name": "Pasta",
+"at": "costco"
+},
+"pasta-sauce": {
+"name": "Pasta sauce",
+"at": "costco"
+},
+"meatballs": {
+"name": "Frozen meatballs",
+"at": "costco"
+},
+"frozen-lasagna": {
+"name": "Lasagna, ready to bake",
+"at": "costco"
+},
+"fresh-ravioli": {
+"name": "Fresh ravioli",
+"at": "costco"
+},
+"mac-cheese-box": {
+"name": "Mac and cheese",
+"at": "costco"
+},
+"milk": {
+"name": "Milk",
+"at": "costco"
+},
+"butter": {
+"name": "Butter",
+"at": "costco"
+},
+"rotisserie-chicken": {
+"name": "Rotisserie chicken",
+"at": "costco"
+},
+"frozen-nuggets": {
+"name": "Frozen chicken nuggets",
+"at": "costco"
+},
+"ketchup": {
+"name": "Ketchup",
+"at": "grocery"
+},
+"ground-beef": {
+"name": "Ground beef",
+"at": "costco"
+},
+"buns": {
+"name": "Burger buns",
+"at": "grocery"
+},
+"salmon-fillets": {
+"name": "Salmon fillets",
+"at": "costco"
+},
+"lemon": {
+"name": "Lemon",
+"at": "grocery"
+},
+"frozen-fish-sticks": {
+"name": "Frozen fish sticks",
+"at": "grocery"
+},
+"pot-pie": {
+"name": "Chicken pot pie",
+"at": "costco"
+},
+"bread": {
+"name": "Bread",
+"at": "grocery"
+},
+"tomato-soup-carton": {
+"name": "Tomato soup",
+"at": "grocery"
+},
+"pancake-mix": {
+"name": "Pancake mix",
+"at": "costco"
+},
+"maple-syrup": {
+"name": "Maple syrup",
+"at": "costco"
+},
+"jelly": {
+"name": "Jelly",
+"at": "grocery"
+},
+"frozen-samosas": {
+"name": "Frozen samosas",
+"at": "grocery"
+},
+"frozen-spring-rolls": {
+"name": "Frozen spring rolls",
+"at": "costco"
+},
+"frozen-bao": {
+"name": "Frozen bao buns",
+"at": "grocery"
+},
+"frozen-edamame": {
+"name": "Frozen edamame",
+"at": "grocery"
+},
+"carrots": {
+"name": "Carrots",
+"at": "grocery"
+},
+"corn": {
+"name": "Corn on the cob",
+"at": "grocery"
+},
+"cucumber": {
+"name": "Cucumber",
+"at": "grocery"
+},
+"sweet-potato": {
+"name": "Sweet potatoes",
+"at": "grocery"
+},
+"hummus": {
+"name": "Hummus",
+"at": "costco"
+},
+"crackers": {
+"name": "Crackers",
+"at": "grocery"
+},
+"avocado": {
+"name": "Avocados",
+"at": "costco"
+},
+"strawberries": {
+"name": "Strawberries",
+"at": "costco"
+},
+"blueberries": {
+"name": "Blueberries",
+"at": "costco"
+},
+"raspberries": {
+"name": "Raspberries",
+"at": "costco"
+},
+"grapes": {
+"name": "Grapes",
+"at": "costco"
+},
+"mango": {
+"name": "Mangoes",
+"at": "costco"
+},
+"mandarins": {
+"name": "Mandarin oranges",
+"at": "costco"
+},
+"apples": {
+"name": "Apples",
+"at": "costco"
+},
+"bananas": {
+"name": "Bananas",
+"at": "costco"
+},
+"croissants": {
+"name": "Croissants",
+"at": "costco"
+},
+"doughnuts": {
+"name": "Doughnuts",
+"at": "grocery"
+},
+"cinnamon-rolls": {
+"name": "Cinnamon rolls",
+"at": "costco"
+},
+"churros": {
+"name": "Frozen churros",
+"at": "grocery"
+},
+"muffins": {
+"name": "Muffins",
+"at": "costco"
+},
+"cannoli": {
+"name": "Cannoli",
+"at": "grocery"
+},
+"macarons": {
+"name": "Macarons",
+"at": "costco"
+},
+"egg-tarts": {
+"name": "Frozen egg tarts",
+"at": "grocery"
+},
+"mochi": {
+"name": "Mochi ice cream",
+"at": "grocery"
+},
+"ice-cream": {
+"name": "Ice cream",
+"at": "grocery"
+},
+"cheesecake": {
+"name": "Cheesecake",
+"at": "costco"
+},
+"cupcakes": {
+"name": "Cupcakes",
+"at": "grocery"
+},
+"brownie-mix": {
+"name": "Brownie mix",
+"at": "grocery"
+},
+"cookies": {
+"name": "Chocolate chip cookies",
+"at": "costco"
+},
+"gulab-jamun": {
+"name": "Gulab jamun",
+"at": "grocery"
+},
+"sticky-rice": {
+"name": "Sticky rice",
+"at": "grocery"
+},
+"apple-pie": {
+"name": "Apple pie",
+"at": "costco"
+}
+},
+"places": {
+"kura": {
+"name": "Kura Revolving Sushi Bar",
+"url": "https://kurasushi.com/"
+},
+"littleindia": {
+"name": "The Little India Restaurant",
+"url": "https://thelittleindiarestaurant.com/"
+},
+"shalimar": {
+"name": "Shalimar",
+"url": "https://shalimarindianapolis.com/"
+},
+"jasmine": {
+"name": "Jasmine Thai",
+"url": "https://jasminethaiindy.com/"
+},
+"eggroll": {
+"name": "Egg Roll No. 1",
+"url": "https://www.eggroll1.com/"
+},
+"diavola": {
+"name": "Diavola",
+"url": "https://diavola.net/"
+},
+"bazbeaux": {
+"name": "Bazbeaux",
+"url": "https://bazbeaux.com/"
+},
+"osf": {
+"name": "The Old Spaghetti Factory",
+"url": "https://www.osf.com/"
+},
+"longs": {
+"name": "Long’s Bakery",
+"url": "https://longsbakery.com/"
+},
+"brics": {
+"name": "BRICS",
+"url": "https://www.bricsindy.com/"
+}
+}
+}
