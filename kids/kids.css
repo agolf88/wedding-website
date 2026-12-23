@@ -398,3 +398,26 @@ dialog h2 { font-size: 2.1rem; }
   dialog { padding: 1.4rem; }
 }
 @media (max-width: 23rem) { .me .who { display: none; } .me { padding-right: .35rem; } }
+
+/* ---- playing by talking, or with keys ---- */
+.talk svg { width: 1.9rem; margin-right: .6rem; translate: 0 -2px; }
+.ear-spot { position: fixed; inset: auto max(1rem, env(safe-area-inset-right)) max(1rem, env(safe-area-inset-bottom)) auto; z-index: 6; display: flex; align-items: center; gap: .7rem; margin: 0; padding: .6rem; border: 0; background: none; overflow: visible; color: var(--ink); }
+.heard { max-width: min(20rem, 60vw); padding: .6rem 1rem .5rem; border: 3px solid var(--ink); border-radius: 1.2rem; background: var(--white); font: 800 1.15rem/1.2 var(--display); }
+.heard:empty { display: none; }
+#ear { position: relative; display: grid; place-items: center; width: 4.6rem; height: 4.6rem; padding: 1rem; border: 3px solid var(--ink); border-radius: 50%; background: var(--paper); transition: background-color .2s, transform .16s var(--out); }
+#ear svg { position: relative; width: 100%; }
+#ear::before { content: ''; position: absolute; inset: -3px; border-radius: 50%; }
+#ear:active { transform: scale(.94); }
+[data-ears=waking] #ear { background: conic-gradient(var(--sky) calc(var(--got) * 1turn), var(--paper) 0); }
+[data-ears=on] #ear { background: var(--off); }
+[data-ears=on] #ear.open { background: var(--yes); }
+[data-ears=on] #ear.open::before { box-shadow: 0 0 0 calc(4px + var(--loud, 0) * 18px) var(--red); transition: box-shadow .09s linear; }
+:is([data-ears=on], .keys) [data-badge] { position: relative; }
+:is([data-ears=on], .keys) [data-badge]::after { content: attr(data-badge); position: absolute; top: .3rem; left: .3rem; z-index: 1; display: grid; place-items: center; min-width: 1.9rem; height: 1.9rem; padding-top: .15rem; border-radius: 1rem; background: var(--ink); color: var(--paper); font: 800 1.15rem/1 var(--display); }
+:is([data-ears=on], .keys) .four { padding-top: 2.6rem; }
+:is([data-ears=on], .keys) .col[data-badge]::after { top: -2.2rem; left: 50%; translate: -50% 0; background: var(--paper); color: var(--ink); }
+.choice.solo { width: clamp(12rem, 40vw, 19rem); padding: 2rem; box-shadow: none; }
+.keys :focus-visible { outline: 6px solid var(--red); outline-offset: 4px; }
+.keys .cell:focus-visible, .keys .col:focus-visible { outline-offset: -8px; }
+body:has(#home:not([hidden])) .heard.idle { display: none; }
+@media (max-width: 45rem) { .play { padding-bottom: 7rem; } }

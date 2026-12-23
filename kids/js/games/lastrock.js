@@ -1,5 +1,6 @@
 import { animate, el, range, sound } from '../core.js';
 import { takeBest } from './strategy.js';
+import { number } from '../words.js';
 
 const SETUP = {1: {rocks: 7, most: 2}, 2: {rocks: 10, most: 2}, 3: {rocks: 15, most: 3}};
 export default {
@@ -8,13 +9,13 @@ export default {
     const {rocks, most} = SETUP[game.level];
     let left, mine, over;
     const pile = el('div.pile'), count = el('strong.count');
-    const takes = range(most).map(i => el('button.choice', {'aria-label': `Take ${i + 1}`, onclick: () => { if (mine && !over) take(i + 1, true); }}, `Take ${i + 1}`));
-    const hint = el('button.quiet', {onclick() {
+    const takes = range(most).map(i => el('button.choice', {'aria-label': `Take ${i + 1}`, 'data-say': `take ${number(i + 1)}|${number(i + 1)}`, onclick: () => { if (mine && !over) take(i + 1, true); }}, `Take ${i + 1}`));
+    const hint = el('button.quiet', {'data-say': 'hint|help|help me', onclick() {
       if (!mine || over) return;
       const n = takeBest(left, most);
       game.say(n ? `Take ${n}. That leaves ${left - n}, and ${left - n} is a magic number.` : `Tricky! ${left} is a magic number, and it’s my magic now. Take 1 and hope I slip.`);
     }}, 'Give me a hint');
-    const again = el('button.go', {hidden: true, onclick: begin}, 'Play again');
+    const again = el('button.go', {'data-say': 'play again|again|yes', hidden: true, onclick: begin}, 'Play again');
     game.root.replaceChildren(el('div.table', {}, count, pile), el('div.choices', {}, takes), el('div.row', {}, hint, again));
 
     function begin() {

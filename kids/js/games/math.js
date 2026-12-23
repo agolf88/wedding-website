@@ -25,7 +25,7 @@ export const frames = {
         if (v === answer && level === 3) popIn(fill(f, n, answer, 'blue'));
         check(v === answer, b, level === 3 ? 'Count the empty boxes.' : 'Have another look.');
       }));
-      if (level < 3) { table.append(el('div.row', {}, el('button.quiet', {onclick: hide}, 'Peek again'))); hide(); }
+      if (level < 3) { table.append(el('div.row', {}, el('button.quiet', {'data-say': 'peek|peek again|look again', onclick: hide}, 'Peek again'))); hide(); }
       game.say(ask);
     });
     game.win();
@@ -132,12 +132,12 @@ export const tricks = {
   id: 'tricks', title: 'Math tricks', levels: ['Tens and doubles', 'Nearly and nine', 'Hops and fingers'],
   async start(game) {
     for (const key of PAIRS[game.level]) {
-      const t = TRICKS[key], stage = el('div.stage'), next = el('button.go', {}, 'Next');
+      const t = TRICKS[key], stage = el('div.stage'), next = el('button.go', {'data-say': 'next|okay|yes|ready'}, 'Next');
       game.root.replaceChildren(el('h3.trick', {}, t.name), stage, el('div.row', {}, next));
-      for (const [words, act] of t.show(stage)) {
+      for (const [i, [words, act]] of t.show(stage).entries()) {
         next.disabled = true;
         act();
-        game.say(words);
+        game.say(words, {then: game.ears && !i && 'Say next when you’re ready.'});
         await game.wait(calm.matches ? 300 : 900);
         next.disabled = false;
         next.focus({preventScroll: true});
@@ -161,16 +161,15 @@ export const tricks = {
 /* ---- Rocket sums: a minute of quick sums. A wrong answer costs nothing but time ---- */
 const ROCKET = `<g class="flame"><path fill="#ffc533" d="M38 92 50 128 62 92Z"/><path fill="#ff6b3d" d="M43 92 50 114 57 92Z"/></g>
 <path fill="#ff6b3d" d="M28 66 12 92 34 86ZM72 66 88 92 66 86Z"/><path fill="#fff" d="M50 4C70 22 74 52 68 90H32C26 52 30 22 50 4Z"/><path fill="#ff6b3d" d="M50 4C60 13 66 25 68 36H32C34 25 40 13 50 4Z"/><circle cx="50" cy="54" r="11" fill="#2f7f95" stroke="#1d2b2a" stroke-width="4"/>`;
-const GOAL = 8;
 export const sprint = {
   id: 'sprint', title: 'Rocket sums', levels: ['Sums to 10', 'Sums to 20', 'Add and take away'],
   start(game) {
-    const {level} = game;
+    const {level} = game, GOAL = game.ears ? 5 : 8;         // saying an answer takes longer than tapping it
     const ship = drawing(ROCKET, '0 0 100 130', 'ship'), stars = el('div.stars', {}, range(26).map(() => el('i', {'--x': Math.random(), '--y': Math.random(), '--s': Math.random()})));
     const sky = el('div.space', {}, stars, ship), fuel = el('i'), scoreEl = el('strong.count', {}, '0');
-    const table = el('div.table'), go = el('button.go', {onclick: run}, 'Blast off');
+    const table = el('div.table'), go = el('button.go', {'data-say': 'blast off|go|ready|fly again|again', onclick: run}, 'Blast off');
     game.root.replaceChildren(el('div.launch', {}, sky, el('div', {}, el('div.fuel', {'aria-hidden': 'true'}, fuel), scoreEl, table, el('div.row', {}, go))));
-    game.say(`You have one minute of fuel. Get ${GOAL} sums right to dig up a rock. Ready?`);
+    game.say(`You have one minute of fuel. Get ${GOAL} sums right to dig up a rock. ${game.ears ? 'Say blast off!' : 'Ready?'}`);
     function question() {
       let a, b, text, answer;
       if (level === 3 && Math.random() < .5) { a = between(5, 18); b = between(1, Math.min(a, 9)); text = `${a} − ${b}`; answer = a - b; }

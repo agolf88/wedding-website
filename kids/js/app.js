@@ -1,5 +1,7 @@
 // The page itself: the dig, the games' stage, the rock collection, and who is playing.
 import { animate, burst, calm, drawing, el, hop, shake, sound, store, voice } from './core.js';
+import { ears } from './ears.js';
+import { hands } from './hands.js';
 import { ALL, ROCKS, model, mole, rockPicture } from './rocks.js';
 import { AVATARS, head } from './avatars.js';
 import { count, patterns, shapes } from './games/little.js';
@@ -122,7 +124,7 @@ function shelf() {
 }
 
 const CROSS = '<path fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="round" d="m22 22 56 56m0-56L22 78"/>';
-const closer = dialog => el('button.round.close', {'aria-label': 'Close', onclick: () => dialog.close()}, drawing(CROSS));
+const closer = dialog => el('button.round.close', {'aria-label': 'Close', 'data-say': 'close', onclick: () => dialog.close()}, drawing(CROSS));
 function spinning(rock, dialog) {
   const canvas = el('canvas.find', {width: 512, height: 512, role: 'img', 'aria-label': rock.name}), m = model(canvas, rock, {zoom: 3.9});
   m.spin();
@@ -134,29 +136,35 @@ function hold(rock) {
   d.replaceChildren(closer(d), el('div.dug', {}, spinning(rock, d), el('h2', {id: 'rock-title'}, rock.name), el('p', {}, rock.fact)));
   d.showModal();
   sound('toss');
-  voice.say(`${rock.name}. ${rock.fact}`);
+  speakIn(d, `${rock.name}. ${rock.fact}`);
 }
 
 /* ---- playing ---- */
 let run = null, cameFrom = null, digby;
 const speak = (text, shown = text) => {
   if (shown) { $('line').textContent = shown; run.last = text; }
+  hands.asked();
   voice.say(text);
 };
+// What a dialog says, so it can be said again.
+let lastIn = '';
+const speakIn = (dialog, text) => { lastIn = text; hands.asked(); voice.say(text); };
 function begin(level) {
   const {game} = run;
   if (run.token) run.token.live = false;
   voice.stop();
+  hands.want(null);
   sendFood();
   const token = run.token = {live: true};
   run.level = level;
   const root = el(`div.game.game-${game.id}`);
   $('arena').replaceChildren(root);
-  $('levels').replaceChildren(...game.levels.map((name, i) => el('button', {'aria-pressed': String(i + 1 === level), onclick: () => begin(i + 1)},
+  $('levels').replaceChildren(...game.levels.map((name, i) => el('button', {'aria-pressed': String(i + 1 === level), 'data-say': `level ${['one', 'two', 'three'][i]}`, onclick: () => begin(i + 1)},
     el(`i${starsOf(progress.stars, game.id) & 1 << i ? '.on' : ''}`, {'aria-hidden': 'true'}), name)));
   Promise.resolve(game.start({
-    root, level, food, band: player.band,
+    root, level, food, band: player.band, ears: ears.on,
     live: () => token.live,
+    want: spec => { if (token.live) hands.want(spec && {...spec, live: () => token.live}); },
     wait: ms => new Promise(done => setTimeout(() => { if (token.live) done(); }, ms)),
     say(text, {show, then} = {}) { if (token.live) speak(then ? `${text} ${then}` : text, show ?? (then ? `${text} ${then}` : text)); },
     best(score) {
@@ -179,8 +187,8 @@ function prize(game, level) {
   sendFood();
   digby?.jump();
   const d = $('prize'), buttons = el('div.row', {},
-    level < 3 ? el('button.go', {onclick() { d.close(); begin(level + 1); }}, 'Next level') : el('button.go', {onclick() { d.close(); leave(); }}, 'Pick a new game'),
-    el('button.quiet', {onclick() { d.close(); begin(level); }}, 'Play again'));
+    level < 3 ? el('button.go', {'data-say': 'next|next level|yes', onclick() { d.close(); begin(level + 1); }}, 'Next level') : el('button.go', {'data-say': 'new game|next|pick a new game|yes', onclick() { d.close(); leave(); }}, 'Pick a new game'),
+    el('button.quiet', {'data-say': 'play again|again', onclick() { d.close(); begin(level); }}, 'Play again'));
   const reveal = first => {
     d.replaceChildren(closer(d), el('div.dug', {}, spinning(rock, d), el('h2', {id: 'prize-title'}, first ? `${rock.name}!` : 'You did it again!'), el('p', {}, first ? rock.fact : `${rock.name} is already in your collection.`), buttons));
     const canvas = d.querySelector('.find');
@@ -188,13 +196,13 @@ function prize(game, level) {
     const b = canvas.getBoundingClientRect();
     burst(b.x + b.width / 2, b.y + b.height / 2);
     sound('paid');
-    voice.say(first ? `You found ${rock.name}! ${rock.fact}` : 'You did it again!');
+    speakIn(d, `${first ? `You found ${rock.name}! ${rock.fact}` : 'You did it again!'}${ears.on ? ` Say ${level < 3 ? 'next' : 'new game'}, or play again.` : ''}`);
     buttons.firstChild.focus({preventScroll: true});
   };
   if (!d.open) d.showModal();
   if (!fresh) { reveal(false); return; }
   let hits = 0;
-  const boulder = el('button.boulder', {'aria-label': 'Tap the rock to crack it open', 'data-hits': '0', onclick() {
+  const boulder = el('button.boulder', {'aria-label': 'Tap the rock to crack it open', 'data-hits': '0', 'data-bang': true, 'data-say': 'crack|smash|bang|boom|dig', onclick() {
     hits++;
     boulder.dataset.hits = hits;
     const b = boulder.getBoundingClientRect();
@@ -204,10 +212,11 @@ function prize(game, level) {
   }}, drawing('<path class="body" fill="#8d99a0" stroke="#1d2b2a" stroke-width="4" stroke-linejoin="round" d="m18 84-10-30 14-32 32-12 28 18 10 34-16 24Z"/><path class="body" fill="#a9b4ba" d="m24 28 28-12 18 12-26 10Z"/><path class="c1" fill="none" stroke="#1d2b2a" stroke-width="4" stroke-linejoin="round" d="m46 12 6 18-12 14 10 14"/><path class="c2" fill="none" stroke="#1d2b2a" stroke-width="4" stroke-linejoin="round" d="m50 58-14 12 4 16M50 58l20 8 18-6M40 44 16 40"/>'));
   const open = e => { e.preventDefault(); d.removeEventListener('cancel', open); reveal(true); };   // Escape opens it too, so nothing is lost
   d.addEventListener('cancel', open);
-  d.replaceChildren(el('div.dug', {}, el('h2', {id: 'prize-title'}, 'You dug something up!'), boulder, el('p', {}, 'Tap the rock three times.')));
+  const how = ears.on ? 'Clap three times to crack it open!' : 'Tap the rock three times.';
+  d.replaceChildren(el('div.dug', {}, el('h2', {id: 'prize-title'}, 'You dug something up!'), boulder, el('p', {}, how)));
   boulder.focus({preventScroll: true});
   sound('boot');
-  voice.say('You dug something up! Tap the rock three times.');
+  speakIn(d, `You dug something up! ${how}`);
 }
 
 function paint(change, from) {
@@ -226,6 +235,7 @@ function route() {
   const [, id, level] = /^#\/play\/([a-z]+)(?:\/([123]))?$/.exec(location.hash) ?? [];
   const game = GAMES.find(g => g.id === id);
   document.querySelectorAll('dialog[open]').forEach(d => d.close());
+  touring++;
   if (game) {
     const from = document.activeElement?.closest?.('.tile, .slot');
     if (!run) cameFrom = {y: scrollY, id};
@@ -247,6 +257,7 @@ function route() {
   if (run) {
     if (run.token) run.token.live = false;
     run = null;
+    atHome();
     voice.stop();
     sendFood();
     paint(() => {
@@ -258,7 +269,7 @@ function route() {
       show();
       if (cameFrom.y) scrollTo(0, cameFrom.y);
       else document.querySelector(`.tile[data-game=${cameFrom.id}]`)?.scrollIntoView({block: 'center', behavior: 'instant'});
-    }).then(() => document.querySelector(`.tile[data-game=${cameFrom.id}]`)?.focus({preventScroll: true}));
+    }).then(() => document.querySelector(`.tile[data-game=${cameFrom.id}]`)?.focus({preventScroll: true})).then(() => { if (ears.on) tour(layers().findIndex(l => l.querySelector(`[data-game=${cameFrom.id}]`))); });
   }
   if (location.hash === '#hello') { history.replaceState(null, '', location.pathname); here = ''; arrived ? people() : loading.then(people); }
 }
@@ -367,9 +378,88 @@ function people() {
   if (!d.open) d.showModal();
 }
 
+/* ---- playing without a mouse: the mole listens ---- */
+const CALLED = {count: 'ladybugs', shapes: 'colors and shapes', patterns: 'patterns', taste: 'taste test', tictactoe: 'tic tac toe', lastrock: 'last rock', four: 'four in a row', frames: 'flash frames', tricks: 'math tricks', sprint: 'rocket sums', robot: 'digger bot', lights: 'secret lights'};
+const layers = () => [...document.querySelectorAll('.layer')].filter(l => l.checkVisibility());
+let touring = 0, stop = 0;
+// Reads out the games in one layer, hopping each as it is named.
+async function tour(n) {
+  const mine = ++touring, all = layers();
+  stop = (Math.max(n, 0) + all.length) % all.length;
+  const layer = all[stop], still = () => mine === touring && !run && ears.on;
+  atHome();
+  layer.scrollIntoView({block: 'start', behavior: calm.matches ? 'auto' : 'smooth'});
+  hands.asked();
+  voice.stop();
+  voice.hold = true;
+  await voice.say('What do you want to play?');
+  for (const tile of layer.querySelectorAll('.tile')) {
+    if (!still()) break;
+    hop(tile);
+    await Promise.all([voice.say(CALLED[tile.dataset.game]), new Promise(r => setTimeout(r, 500))]);
+  }
+  if (still() && all.length > 1) await voice.say('Or say more.');
+  if (mine === touring) voice.hold = false;
+  hands.asked();
+}
+const HOME = {more: () => tour(stop + 1), 'more games': () => tour(stop + 1), 'go back': () => tour(stop - 1), hello: () => $('digby').click(), 'my rocks': rocks};
+function rocks() {
+  touring++;
+  document.querySelector('.shelf').scrollIntoView({behavior: calm.matches ? 'auto' : 'smooth'});
+  const found = total(progress.stars);
+  voice.say(found ? `You’ve found ${found} ${found === 1 ? 'rock' : 'rocks'}! Say more to hear the games.` : 'No rocks yet. Win a level to dig one up! Say more to hear the games.');
+}
+function atHome() { hands.want({words: Object.keys(HOME), live: () => !run, on: list => HOME[list.at(-1)]()}); }
+
+const STATES = {off: 'Play by talking', waking: 'Waking up my ears', on: 'I’m listening', asleep: 'Napping. Tap or press any key'};
+const DEAF = {no: 'I can’t hear you yet. Ask a grown-up to allow the microphone.', none: 'I can’t find a microphone. You can use the arrow keys and the space bar.', broken: 'My ears didn’t load. Check your internet and try again.'};
+let captionLater;
+function caption(text, ms) {
+  $('heard').textContent = text;
+  $('heard').classList.toggle('idle', text === STATES.off);
+  clearTimeout(captionLater);
+  if (ms) captionLater = setTimeout(() => { $('heard').textContent = ears.on ? '' : STATES[ears.state]; }, ms);
+}
+ears.onstate = () => {
+  const {state} = ears, b = $('ear');
+  document.body.dataset.ears = state;
+  b.setAttribute('aria-pressed', String(state === 'on'));
+  b.setAttribute('aria-label', state === 'on' ? 'Stop listening' : 'Play by talking');
+  b.style.setProperty('--got', ears.progress);
+  $('listen').lastChild.textContent = state === 'on' ? 'Hear the games' : state === 'waking' ? 'Waking up…' : 'Play by talking';
+  caption(state === 'waking' && ears.progress < 1 ? `${STATES.waking}, ${Math.round(ears.progress * 100)}%` : STATES[state], state === 'on' ? 2500 : 0);
+};
+ears.onlevel = () => { $('ear').style.setProperty('--loud', ears.level); $('ear').classList.toggle('open', !voice.busy); };
+async function wake() {
+  if (ears.on || ears.state === 'waking') return;
+  if (voice.quiet) { voice.toggle(); quiet(); }
+  voice.say('One moment. I’m waking up my ears!');
+  const wrong = await ears.wake();
+  if (wrong) { ears.wanted = false; caption(DEAF[wrong], 9000); voice.say(DEAF[wrong]); return; }
+  if (!ears.on) return;
+  sound('perk');
+  hands.plan();
+  if (document.querySelector('dialog[open]')) return;
+  if (run) begin(run.level); else { await voice.say('Now I can hear you!'); if (!run) tour(0); }
+}
+hands.onwake = wake;
+hands.onsleep = () => voice.say('I’ll take a nap. Tap or press any key to wake me up.');
+hands.onheard = text => { touring++; voice.hold = false; if (ears.on) caption(`I heard “${text}”`, 2500); };
+hands.onmiss = text => { hands.asked(); sound('bump'); voice.say(`I heard ${text}. Look again!`); };
+hands.onnudge = () => { if (document.querySelector('dialog[open]')) voice.say(lastIn); else if (run) voice.say(run.last); else tour(stop); };
+$('ear').addEventListener('click', () => { if (ears.on || ears.state === 'waking') { voice.stop(); ears.off(); if (run?.token.live) begin(run.level); } else wake(); });
+$('listen').addEventListener('click', () => (ears.on ? tour(0) : wake()));
+// Someone who played by talking last time only has to press something. Sound can't start before that.
+addEventListener('click', e => { if ((ears.state === 'asleep' || ears.wanted && ears.state === 'off') && e.isTrusted && !e.target.closest?.('#ear, #listen, dialog, .bar')) wake(); });
+// Keeps the microphone button above an open prize.
+new MutationObserver(() => { if ($('ear-spot').matches(':popover-open')) $('ear-spot').hidePopover(); $('ear-spot').showPopover?.(); })
+  .observe(document.body, {subtree: true, attributes: true, attributeFilter: ['open']});
+document.querySelectorAll('.tile').forEach(t => { t.dataset.say = {count: 'ladybugs|lady bugs|the ladybugs|ladybug', shapes: 'colors and shapes|colors|shapes', patterns: 'patterns|pattern|what comes next', taste: 'taste test|food', tictactoe: 'tic tac toe', lastrock: 'last rock', four: 'four in a row', frames: 'flash frames|frames', tricks: 'math tricks|tricks', sprint: 'rocket sums|rocket', robot: 'digger bot|robot', lights: 'secret lights|lights'}[t.dataset.game]; });
+
 /* ---- start ---- */
 guest();
 show();
+atHome();
 const loading = load();
 const hero = mole(document.querySelector('.digby canvas'));
 $('digby').addEventListener('click', () => {
@@ -397,7 +487,7 @@ document.querySelectorAll('.fossil').forEach(f => f.addEventListener('click', ()
 const quiet = () => { $('quiet').setAttribute('aria-pressed', String(voice.quiet)); $('quiet').setAttribute('aria-label', voice.quiet ? 'Turn sound on' : 'Turn sound off'); };
 quiet();
 $('quiet').addEventListener('click', () => { voice.toggle(); quiet(); sound('plop'); });
-$('again').addEventListener('click', () => { hop($('again'), 8); if (run?.last) voice.say(run.last); });
+$('again').addEventListener('click', () => { hop($('again'), 8); if (run?.last) { hands.asked(); voice.say(run.last); } });
 $('back').addEventListener('click', leave);
 $('me').addEventListener('click', people);
 $('sign').addEventListener('click', people);
@@ -409,5 +499,8 @@ document.querySelectorAll('dialog').forEach(d => d.addEventListener('click', e =
 new IntersectionObserver(([e], o) => { if (e.isIntersecting) { shelfSeen = true; shelf(); o.disconnect(); } }, {rootMargin: '600px'}).observe($('slots'));
 addEventListener('hashchange', route);
 addEventListener('popstate', route);
-document.addEventListener('visibilitychange', () => { if (document.hidden) { voice.stop(); sendFood(); } });
+document.addEventListener('visibilitychange', () => { if (document.hidden) { voice.stop(); ears.sleep(); sendFood(); } });
+$('ear-spot').showPopover?.();
+ears.onstate();
+if (ears.wanted) { ears.load().catch(() => {}); caption('Tap or press any key, then talk to me!'); }
 route();

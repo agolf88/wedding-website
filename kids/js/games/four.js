@@ -1,4 +1,5 @@
 import { animate, el, hop, range, sound } from '../core.js';
+import { number } from '../words.js';
 import { W, H, bestColumn, drop, fourLine } from './strategy.js';
 
 export default {
@@ -6,22 +7,22 @@ export default {
   start(game) {
     let board, turn, over;
     const holes = range(W * H).map(() => el('i.hole'));
-    const cols = range(W).map(c => el('button.col', {'aria-label': `Column ${c + 1}`, onclick: () => { if (turn && !over && drop(board, c) >= 0) play(c, 'K'); }},
+    const cols = range(W).map(c => el('button.col', {'aria-label': `Column ${c + 1}`, 'data-say': `${number(c + 1)}|column ${number(c + 1)}`, 'data-badge': c + 1, onclick: () => { if (turn && !over && drop(board, c) >= 0) play(c, 'K'); }},
       range(H).map(r => holes[(H - 1 - r) * W + c])));
-    const hint = el('button.quiet', {onclick() {
+    const hint = el('button.quiet', {'data-say': 'hint|help|help me', onclick() {
       if (!turn || over) return;
       const c = bestColumn(board, 'K', 'M', 7);
       hop(cols[c]);
       cols[c].classList.add('glow');
       game.say(`Try column ${c + 1}. Always look for my threes, and stay near the middle.`);
     }}, 'Give me a hint');
-    const again = el('button.go', {hidden: true, onclick: begin}, 'Play again');
+    const again = el('button.go', {'data-say': 'play again|again|yes', hidden: true, onclick: begin}, 'Play again');
     game.root.replaceChildren(el('div.table', {}, el('div.four', {}, cols)), el('div.row', {}, hint, again));
     function begin() {
       board = Array(W * H).fill('');
       holes.forEach(h => { h.className = 'hole'; h.replaceChildren(); });
       turn = true; over = false; again.hidden = true; hint.hidden = false;
-      game.say('Drop a gem. Get four in a row: across, up, or slanted!');
+      game.say('Drop a gem. Get four in a row: across, up, or slanted!', {then: game.ears && 'Say a number from one to seven.'});
     }
     async function play(c, who) {
       turn = false;

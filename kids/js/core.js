@@ -1,5 +1,6 @@
 // Small helpers shared by the page and every game.
 import { play } from './sounds.js';
+import { number } from './words.js';
 
 export const calm = matchMedia('(prefers-reduced-motion: reduce)');
 export const pick = list => list[Math.floor(Math.random() * list.length)];
@@ -52,9 +53,13 @@ export const voice = {
     if (this.quiet) this.stop();
     return this.quiet;
   },
-  stop() { window.speechSynthesis?.cancel(); },
+  talking: null, hold: false,
+  get busy() { return this.hold || !!this.talking; },     // the microphone waits while this is true
+  stop() { this.hold = false; window.speechSynthesis?.cancel(); this.talking?.(); },
+  // Resolves when it has been said, or cut short.
   say(text) {
-    if (this.quiet || !window.speechSynthesis) return;
+    this.talking?.();
+    if (this.quiet || !window.speechSynthesis || !text) return Promise.resolve();
     speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
     // Prefer a voice that runs on this device.
@@ -64,7 +69,13 @@ export const voice = {
     u.lang = 'en-US';
     u.rate = 0.92;
     u.pitch = 1.1;
-    speechSynthesis.speak(u);
+    return new Promise(resolve => {
+      const done = () => { clearTimeout(late); if (this.talking === done) this.talking = null; resolve(); };
+      const late = setTimeout(done, 1500 + text.split(' ').length * 550);   // some browsers forget to say they finished
+      this.talking = done;
+      u.onend = u.onerror = done;
+      speechSynthesis.speak(u);
+    });
   }
 };
 // Browsers allow sound only after the first tap.
@@ -122,10 +133,11 @@ export function burst(x = innerWidth / 2, y = innerHeight / 2, colors = ['#ffc53
   requestAnimationFrame(frame);
 }
 
-/* Big answer buttons. onpick gets the value and its button. */
-export function choices(values, onpick, show = v => String(v), label) {
+/* Big answer buttons. onpick gets the value and its button. A number answers to itself; anything else to `say` and to its place. */
+export function choices(values, onpick, show = v => String(v), label, say = label) {
   return el('div.choices', {}, values.map((v, i) => {
-    const b = el('button.choice', {'aria-label': label?.(v), '--i': i, onclick: () => onpick(v, b)}, show(v));
+    const place = typeof v === 'number' ? {'data-say': number(v), 'data-num': ''} : {'data-say': `${say?.(v) ?? ''}|${number(i + 1)}`, 'data-badge': i + 1};
+    const b = el('button.choice', {'aria-label': label?.(v), '--i': i, ...place, onclick: () => onpick(v, b)}, show(v));
     return b;
   }));
 }
@@ -143,6 +155,7 @@ export async function rounds(game, count, ask) {
   game.root.replaceChildren(pips, table);
   for (let i = 0; i < count; i++) {
     table.replaceChildren();
+    game.want(null);
     await new Promise(done => {
       let over = false;
       ask({

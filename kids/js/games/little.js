@@ -1,5 +1,6 @@
 // Count, colors and shapes, and patterns: made for players who can't read yet.
 import { between, choices, drawing, el, hop, near, pick, range, rounds, shuffle, sound } from '../core.js';
+import { number } from '../words.js';
 
 const LADYBUG = `<path d="M50 22c-7-14-18-14-22-10M50 22c7-14 18-14 22-10" fill="none" stroke="#1d2b2a" stroke-width="4" stroke-linecap="round"/><circle cx="50" cy="30" r="17" fill="#1d2b2a"/>
 <ellipse cx="50" cy="60" rx="35" ry="33" fill="#e8432e"/><path d="M50 28v64" stroke="#1d2b2a" stroke-width="4"/><g fill="#1d2b2a"><circle cx="33" cy="50" r="6"/><circle cx="67" cy="50" r="6"/><circle cx="31" cy="70" r="6"/><circle cx="69" cy="70" r="6"/></g><circle cx="43" cy="27" r="4" fill="#fff"/><circle cx="57" cy="27" r="4" fill="#fff"/>`;
@@ -21,17 +22,32 @@ export const count = {
           b.append(el('strong', {}, String(seen)));
           hop(b);
           sound('plop', {pitch: 1 + seen * .1});
-          game.say(String(seen), {show: ''});
+          if (!game.ears) game.say(String(seen), {show: ''});
           if (seen === n) setTimeout(() => {
             if (!game.live()) return;
+            game.want(null);
             answers.append(choices(near(n, 3, 1), (v, c) => check(v === n, c, 'Count them one more time.')));
-            game.say('How many ladybugs?');
+            game.say('How many ladybugs?', {then: game.ears && 'Say the number.'});
           }, 900);
         }}, drawing(LADYBUG));
         return b;
       });
       table.append(el('div.meadow', {}, bugs), answers);
-      game.say('Tap every ladybug!');
+      let helped = false;
+      const next = () => { bugs[seen]?.click(); return true; };
+      // Counting out loud, or on the number keys, counts the bugs one at a time.
+      game.want({words: range(top).map(i => number(i + 1)), eager: true, on: list => {
+        const before = seen;
+        for (const word of list) if (seen < n && word === number(seen + 1)) next();
+        return seen > before;
+      }, mumble: () => helped && seen < n && next(), nudge() {
+        if (seen >= n) return false;
+        helped = true;
+        hop(bugs[seen]);
+        game.say(`Say it with me. ${number(seen + 1)}!`);
+        return true;
+      }});
+      game.say(game.ears ? 'Count the ladybugs out loud!' : 'Tap every ladybug!');
     });
     game.say('You counted them all!');
     game.win();
@@ -58,6 +74,7 @@ export const shapes = {
       } while (words === last);
       last = words;
       const right = options[0];
+      if (game.ears) return name(game, table, check, right, options[game.level === 3 ? 2 : 1]);
       table.append(choices(shuffle(options), (v, b) => check(v === right, b, `Find ${words}.`), ([s, c]) => shape(s, c), ([s, c]) => (game.level === 1 ? c : game.level === 2 ? s : `${c} ${s}`)));
       table.firstChild.classList.add('large');
       game.say(`Tap ${words}!`);
@@ -65,6 +82,26 @@ export const shapes = {
     game.win();
   }
 };
+
+// Out loud there are no buttons to pick from: the child says what they see.
+function name(game, table, check, [kind, color], other) {
+  const {level} = game, need = level === 1 ? [color] : level === 2 ? [kind] : [color, kind], got = new Set();
+  const card = el('div.choice.solo', {role: 'img', 'aria-label': 'A mystery shape'}, shape(kind, color));
+  const what = need.join(' '), done = () => { game.want(null); check(true, card); return true; };
+  let helped = false;
+  table.append(card);
+  game.want({words: level === 1 ? Object.keys(COLORS) : level === 2 ? Object.keys(SHAPES) : [...Object.keys(COLORS), ...Object.keys(SHAPES)], on(list) {
+    need.filter(w => list.includes(w)).forEach(w => got.add(w));
+    if (got.size === need.length) return done();
+    const wrong = list.find(w => !need.includes(w));
+    if (wrong) { sound('bump'); game.say(`I heard ${wrong}. Look again!`); } else game.say(got.has(color) ? 'Yes! And what shape is it?' : 'Yes! And what color is it?');
+  }, mumble: () => helped && done(), nudge(times) {
+    if (times === 1) game.say(level === 1 ? `Is it ${pick([`${color} or ${other[1]}`, `${other[1]} or ${color}`])}?` : level === 2 ? `Is it a ${pick([`${kind} or a ${other[0]}`, `${other[0]} or a ${kind}`])}?` : 'What color is it, and what shape?');
+    else { helped = true; game.say(`It’s ${level === 2 ? 'a ' : ''}${what}. Can you say ${what}?`); }
+    return true;
+  }});
+  game.say(['What color is this?', 'What shape is this?', 'What is this? Say the color and the shape.'][level - 1]);
+}
 
 const RULES = {1: ['AB'], 2: ['AAB', 'ABB'], 3: ['ABC', 'AABB']};
 export const patterns = {
@@ -85,9 +122,9 @@ export const patterns = {
         if (right) row.lastChild.replaceChildren(shape(...parts[l]));
         check(right, b, 'Listen to the pattern again.');
         if (!right) play();
-      }, l => shape(...parts[l]), l => parts[l].toReversed().join(' ')));
+      }, l => shape(...parts[l]), l => parts[l].toReversed().join(' '), l => `${parts[l].toReversed().join(' ')}|${parts[l].join('|')}`));
       table.lastChild.classList.add('large');
-      game.say('What comes next?');
+      game.say('What comes next?', {then: game.ears && 'Say its color.'});
       play();
     });
     game.win();

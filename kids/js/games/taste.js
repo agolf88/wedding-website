@@ -1,13 +1,15 @@
 // Taste test: find out what a player likes to eat. The answers feed the family's dinner plan.
 import { animate, drawing, el, hop, shuffle, sound } from '../core.js';
+import { number, plain } from '../words.js';
+import { ears } from '../ears.js';
 
 const face = (fill, mouth, eyes = '<circle cx="34" cy="42" r="6"/><circle cx="66" cy="42" r="6"/>') => drawing(
   `<circle cx="50" cy="50" r="44" fill="${fill}" stroke="#1d2b2a" stroke-width="5"/><g fill="#1d2b2a">${eyes}</g><g fill="none" stroke="#1d2b2a" stroke-width="6" stroke-linecap="round">${mouth}</g>`);
 export const FACES = {
-  y: {name: 'Yum', say: 'Yum!', draw: () => face('#ffc533', '<path d="M26 56c6 22 42 22 48 0Z" fill="#e8432e"/><path d="M26 40q8-12 16 0M58 40q8-12 16 0"/>', '')},
-  o: {name: 'It’s OK', say: 'It’s OK.', draw: () => face('#a8dbe0', '<path d="M32 66h36"/>')},
-  t: {name: 'Want to try', say: 'You want to try it. Brave!', draw: () => face('#b5e07c', '<circle cx="50" cy="68" r="8"/><path d="M26 26q8-8 16-2M58 24q8-6 16 2"/>')},
-  n: {name: 'No thanks', say: 'No thanks. That’s fine!', draw: () => face('#ffa08a', '<path d="M32 70q18-16 36 0"/>')}
+  y: {name: 'Yum', hear: 'yum|yummy|yes|I like it', say: 'Yum!', draw: () => face('#ffc533', '<path d="M26 56c6 22 42 22 48 0Z" fill="#e8432e"/><path d="M26 40q8-12 16 0M58 40q8-12 16 0"/>', '')},
+  o: {name: 'It’s OK', hear: 'okay|it’s okay|so so', say: 'It’s OK.', draw: () => face('#a8dbe0', '<path d="M32 66h36"/>')},
+  t: {name: 'Want to try', hear: 'try it|want to try|I want to try it|maybe', say: 'You want to try it. Brave!', draw: () => face('#b5e07c', '<circle cx="50" cy="68" r="8"/><path d="M26 26q8-8 16-2M58 24q8-6 16 2"/>')},
+  n: {name: 'No thanks', hear: 'no thanks|no|yuck|no thank you', say: 'No thanks. That’s fine!', draw: () => face('#ffa08a', '<path d="M32 70q18-16 36 0"/>')}
 };
 const FROM = {Vegetable: 'a vegetable', Fruit: 'a fruit', Pastry: 'a pastry', Dessert: 'a dessert', Added: 'from your family'};
 const from = f => FROM[f.cuisine] ?? `${f.cuisine} food`;
@@ -22,6 +24,12 @@ export function photo(food, eager) {
   return food.id.startsWith('x-') ? el('span.dish.noted', {}, food.name)
     : el('img.dish', {src: `/kids/food/${food.id}.webp`, alt: '', width: 440, height: 440, loading: eager ? 'eager' : 'lazy', draggable: false});
 }
+// A dish answers to its name, to any word in it the others on the table don't share, and to its place.
+const listen = (foods, i) => {
+  const words = f => plain(f.name).split(' ').filter(w => w.length > 2 && !['with', 'and', 'the'].includes(w) && ears.knows(w));
+  const others = foods.filter((_, k) => k !== i).flatMap(words);
+  return {'data-say': [plain(foods[i].name), ...words(foods[i]).filter(w => !others.includes(w)), number(i + 1)].join('|'), 'data-badge': i + 1};
+};
 // One main, one treat, one side, and so on, new foods first, and no cuisine twice in a row while there's a choice.
 function mix(foods, count, tastes) {
   const pools = ['main', 'treat', 'main', 'side'], left = shuffle(foods).sort((a, b) => !!tastes[a.id] - !!tastes[b.id]);
@@ -44,7 +52,7 @@ async function tasting(game, foods) {
     const plate = el('figure.food', {}, photo(food, true), el('figcaption', {}, el('strong', {}, food.name), from(food)));
     const answer = await new Promise(done => {
       let over = false;
-      table.replaceChildren(plate, el('div.faces', {}, Object.entries(FACES).map(([key, f]) => el('button', {async onclick(e) {
+      table.replaceChildren(plate, el('div.faces', {}, Object.entries(FACES).map(([key, f]) => el('button', {'data-say': f.hear, async onclick(e) {
         if (over) return;
         over = true;
         const b = e.currentTarget;
@@ -59,7 +67,7 @@ async function tasting(game, foods) {
         done(key);
       }}, f.draw(), f.name))));
       animate(plate, [{transform: 'translateY(-60px) rotate(-6deg)', opacity: 0}, {transform: 'none', opacity: 1}], {duration: 420});
-      game.say(n ? `${food.name}?` : `${food.name}. Do you like it?`, {show: n ? 'Do you like it?' : 'Do you like it? Tap a face.'});
+      game.say(n ? `${food.name}?` : `${food.name}. Do you like it?`, {show: n ? 'Do you like it?' : game.ears ? 'Do you like it? Say yum, okay, try it or no thanks.' : 'Do you like it? Tap a face.', then: game.ears && !n && 'Say yum, okay, try it, or no thanks.'});
     });
     game.food.save({tastes: {[food.id]: answer}});
     if (answer === 'y' || answer === 't') liked.push(food);
@@ -87,7 +95,7 @@ async function versus(game, foods) {
   for (const [n, pair] of pairs.entries()) {
     await new Promise(done => {
       let over = false;
-      const cards = pair.map((f, i) => el('button.food', {async onclick() {
+      const cards = pair.map((f, i) => el('button.food', {...listen(pair, i), async onclick() {
         if (over) return;
         over = true;
         sound('perk', {pitch: 1 + n * .08});
@@ -118,7 +126,7 @@ async function dinner(game, foods) {
     if (!options.length) options.push(...shuffle(foods.filter(f => f.kind === kind)).slice(0, 3));
     await new Promise(done => {
       let over = false;
-      const row = el('div.menu', {}, shuffle(options).map(f => el('button.food', {async onclick() {
+      const menu = shuffle(options), row = el('div.menu', {}, menu.map((f, i) => el('button.food', {...listen(menu, i), async onclick() {
         if (over) return;
         over = true;
         meal[kind] = f;
@@ -131,7 +139,7 @@ async function dinner(game, foods) {
         done();
       }}, photo(f, true), el('strong', {}, f.name))));
       table.replaceChildren(row);
-      game.say(ask);
+      game.say(game.ears ? `${ask} ${menu.map(f => f.name).join(', ')}.` : ask, {show: ask});
     });
   }
   game.food.save({wish: Object.fromEntries(Object.entries(meal).map(([k, f]) => [k, f.id]))});

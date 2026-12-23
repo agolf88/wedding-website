@@ -1,5 +1,6 @@
 // Digger bot (giving a robot steps, then loops) and Secret lights (counting the way a computer does).
 import { animate, drawing, el, hop, range, shake, sound } from '../core.js';
+import { number } from '../words.js';
 
 /* S start, G gem, # boulder. `slots` is the longest program; `times` lets the whole program repeat. */
 export const MAPS = {
@@ -41,20 +42,20 @@ export const robot = {
         const bot = el('b.bot', {}, drawing(BOT)), board = el('div.map', {'--n': size}, cells);
         const at = (r, c) => cells[r * size + c], home = () => { at(...find(map, 'S')).append(bot); };
         const tape = el('div.tape', {'--slots': slots, 'aria-label': 'Your steps'});
-        const showTape = () => tape.replaceChildren(...range(slots).map(i => el('button', {disabled: !program[i], 'aria-label': program[i] ? `Remove ${program[i]}` : 'Empty step', onclick() { if (!busy) { program.splice(i, 1); showTape(); } }}, program[i] ? arrow(program[i]) : null)));
-        const pad = el('div.pad', {}, ['up', 'left', 'down', 'right'].map(way => el(`button.${way}`, {'aria-label': way, onclick(e) {
+        const showTape = () => tape.replaceChildren(...range(slots).map(i => el('button', {disabled: !program[i], 'data-say': i === program.length - 1 ? 'oops|undo|take it back' : null, 'aria-label': program[i] ? `Remove ${program[i]}` : 'Empty step', onclick() { if (!busy) { program.splice(i, 1); showTape(); } }}, program[i] ? arrow(program[i]) : null)));
+        const pad = el('div.pad', {}, ['up', 'left', 'down', 'right'].map(way => el(`button.${way}`, {'aria-label': way, 'data-say': `${way}|go ${way}`, 'data-many': true, onclick(e) {
           if (busy) return;
-          if (program.length === slots) { shake(tape); game.say(times ? 'Your list is full. Can the robot do the same steps again?' : 'Your list is full. Tap a step to take it out.'); return; }
+          if (program.length === slots) { shake(tape); game.say(times ? 'Your list is full. Can the robot do the same steps again?' : game.ears ? 'Your list is full. Say go, or say oops to take one out.' : 'Your list is full. Tap a step to take it out.'); return; }
           program.push(way); sound('tick'); showTape();
         }}, arrow(way))));
-        const loop = times && el('div.loop', {role: 'group', 'aria-label': 'How many times'}, el('span', {}, 'Do it'), range(times).map(i => el('button', {'aria-pressed': String(!i), onclick(e) {
+        const loop = times && el('div.loop', {role: 'group', 'aria-label': 'How many times'}, el('span', {}, 'Do it'), range(times).map(i => el('button', {'aria-pressed': String(!i), 'data-say': i ? `${number(i + 1)} times|do it ${number(i + 1)} times` : 'one time', onclick(e) {
           if (busy) return;
           loops = i + 1;
           sound('tick');
           loop.querySelectorAll('button').forEach((b, k) => b.setAttribute('aria-pressed', String(k === i)));
         }}, `${i + 1}×`)));
-        const run = el('button.go', {async onclick() {
-          if (busy || !program.length) { if (!busy) game.say('Tap some arrows first.'); return; }
+        const run = el('button.go', {'data-say': 'go|run|start', async onclick() {
+          if (busy || !program.length) { if (!busy) game.say(game.ears ? 'Give me some steps first. Say up, down, left or right.' : 'Tap some arrows first.'); return; }
           busy = true; run.disabled = true;
           const path = follow(map, program, loops);
           for (const s of path) {
@@ -81,7 +82,7 @@ export const robot = {
         }}, 'Run');
         table.replaceChildren(el('div.robot', {}, board, el('div.panel', {}, tape, loop || null, pad, run)));
         home(); showTape();
-        game.say(times && !n ? 'Only a few steps fit now. Pick steps the robot can do again and again.' : n ? 'Here’s a new map. Get to the gem!' : 'Tap arrows to make a list of steps. Then press Run.');
+        game.say(times && !n ? 'Only a few steps fit now. Pick steps the robot can do again and again.' : n ? 'Here’s a new map. Get to the gem!' : game.ears ? 'Tell the robot its steps: up, down, left or right. Then say go!' : 'Tap arrows to make a list of steps. Then press Run.');
       });
     }
     game.win();
@@ -103,7 +104,7 @@ export const lights = {
         const on = sizes.map(() => false);
         let over = false;
         const total = el('strong.count', {}, '0');
-        const lamps = sizes.map((size, i) => el('button.lamp', {'aria-pressed': 'false', 'aria-label': `Light worth ${size}`, async onclick(e) {
+        const lamps = sizes.map((size, i) => el('button.lamp', {'aria-pressed': 'false', 'aria-label': `Light worth ${size}`, 'data-say': number(size), async onclick(e) {
           if (over) return;
           on[i] = !on[i];
           e.currentTarget.setAttribute('aria-pressed', String(on[i]));
@@ -124,7 +125,7 @@ export const lights = {
           : el('p.sum.big', {}, String(target));
         const key = level === 3 && el('div.key', {'aria-label': 'Letter code'}, range(top).map(i => el('span', {}, el('b', {}, String.fromCharCode(65 + i)), String(i + 1))));
         table.replaceChildren(goal, el('div.lamps', {}, lamps), el('p.now', {}, 'Your lights: ', total), ...(key ? [key] : []));
-        game.say(level === 3 ? `Crack the secret word! Make ${target}, then find its letter.` : n ? `Now make ${target}.` : `Each light is worth a number. Turn on lights to make ${target}. Computers count this way!`);
+        game.say(level === 3 ? `Crack the secret word! Make ${target}, then find its letter.` : n ? `Now make ${target}.` : `Each light is worth a number. Turn on lights to make ${target}. Computers count this way!`, {then: game.ears && !n && 'Say a light’s number to turn it on.'});
       });
     }
     if (level === 3) { game.say(`The secret word is ${word.toLowerCase()}!`); await game.wait(1800); }

@@ -1,4 +1,5 @@
 import { drawing, el, hop, pick, range, shake, sound } from '../core.js';
+import { number } from '../words.js';
 import { advice, best, forks, open, winLine, wins } from './strategy.js';
 
 const MARK = {
@@ -20,6 +21,7 @@ export const PUZZLES = [
   {board: [X, O, _, _, X, _, _, _, O], ask: 'Here’s the big trick. Find a spot that makes two ways to win at once.', right: b => forks(b, X), yes: 'That’s a fork! They can only block one.'}
 ];
 
+const PLACE = ['top left', 'top middle', 'top right', 'middle left', 'middle|center|the middle', 'middle right', 'bottom left', 'bottom middle', 'bottom right'];
 function grid(onpick) {
   const cells = range(9).map(i => el('button.cell', {onclick: () => onpick(i)}));
   const node = el('div.ttt', {}, cells);
@@ -28,6 +30,8 @@ function grid(onpick) {
       if (c.dataset.mark !== board[i]) c.replaceChildren(...(board[i] ? [MARK[board[i]]()] : []));
       c.dataset.mark = board[i];
       c.classList.toggle('fresh', i === fresh);
+      if (board[i]) ['data-say', 'data-badge'].forEach(a => c.removeAttribute(a));
+      else { c.dataset.say = `${number(i + 1)}|${PLACE[i]}`; c.dataset.badge = i + 1; }
       c.setAttribute('aria-label', `Row ${Math.floor(i / 3) + 1}, column ${i % 3 + 1}, ${board[i] || 'empty'}`);
     });
   }};
@@ -64,7 +68,7 @@ async function lesson(game) {
       });
       slot.replaceChildren(g.node);
       g.show(p.board);
-      game.say(p.ask);
+      game.say(p.ask, {then: game.ears && !n && 'Say the number of the square.'});
     });
   }
   game.win();
@@ -74,14 +78,14 @@ async function match(game) {
   const clever = game.level === 3;
   let board, turn, kidFirst = true, over;
   const g = grid(i => { if (turn === X && !over && !board[i]) play(i, X); });
-  const hint = el('button.quiet', {onclick() {
+  const hint = el('button.quiet', {'data-say': 'hint|help|help me', onclick() {
     if (turn !== X || over) return;
     const a = advice(board, X);
     hop(g.cells[a.spot]);
     g.cells[a.spot].classList.add('glow');
     game.say(TIPS[a.why]);
   }}, 'Give me a hint');
-  const again = el('button.go', {hidden: true, onclick: () => begin()}, 'Play again');
+  const again = el('button.go', {'data-say': 'play again|again|yes', hidden: true, onclick: () => begin()}, 'Play again');
   game.root.replaceChildren(el('div.table', {}, g.node), el('div.row', {}, hint, again));
 
   function begin() {
@@ -92,7 +96,7 @@ async function match(game) {
     g.cells.forEach(c => c.classList.remove('won', 'glow'));
     g.show(board);
     turn = kidFirst ? X : O;
-    game.say(kidFirst ? (clever ? 'This mole never slips up. If you tie, you win a rock! You go first.' : 'You are X. You go first!') : 'My turn to go first.');
+    game.say(kidFirst ? (clever ? 'This mole never slips up. If you tie, you win a rock! You go first.' : 'You are X. You go first!') : 'My turn to go first.', {then: game.ears && kidFirst && 'Say the number of a square.'});
     if (!kidFirst) mole();
     kidFirst = !kidFirst;
   }
