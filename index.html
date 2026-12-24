@@ -1,21 +1,16 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Andy Bateman — Middleware Architect</title>
-<meta name="description" content="Middleware architect and developer lead building connected-device platforms at scale — API security, observability, and CI/CD modernization across AWS and Azure.">
-<link rel="canonical" href="https://sabateman.com/">
-
-<meta property="og:type" content="profile">
-<meta property="og:title" content="Andy Bateman — Middleware Architect">
-<meta property="og:description" content="Middleware architect and developer lead building connected-device platforms at scale — API security, observability, and CI/CD modernization across AWS and Azure.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Andy Bateman — Software architect &amp; maker</title>
+<meta name="description" content="Hi, I’m Andy. I build software for connected devices in Indianapolis. Come play with the golf, AI and 3D printing projects running on my home network.">
+<meta property="og:title" content="Andy Bateman — Software architect &amp; maker">
+<meta property="og:description" content="A look inside my home lab, powered by the same PC that runs my golf simulator.">
 <meta property="og:url" content="https://sabateman.com/">
-<meta name="twitter:card" content="summary">
-
+<link rel="canonical" href="https://sabateman.com/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
-
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -36,25 +31,317 @@
 }
 </script>
 </head>
-<body>
-
-<header class="masthead">
-  <h1>Andy Bateman</h1>
-  <p class="tagline">Middleware Architect | Connected Device Platforms</p>
-  <p class="location">Indianapolis, IN</p>
-
-  <nav class="links" aria-label="Contact and profiles">
-    <a href="mailto:andy@sabateman.com">Email</a>
-    <a href="https://www.linkedin.com/in/andy-bateman-3b79b222" rel="me">LinkedIn</a>
-    
+<body id="top">
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="spark" viewBox="0 0 40 48"><path d="M20 2Q22 22 38 24Q22 26 20 46Q18 26 2 24Q18 22 20 2Z"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+</svg>
+<header class="wrap">
+  <a class="brand" href="#top"><img src="favicon.svg" width="41" height="41" alt="">Andy Bateman</a>
+  <nav aria-label="Main">
+    <a href="#projects">Projects</a>
+    <a href="resume.pdf" data-resume>Résumé</a>
+    <a class="pill dark" href="mailto:andy@sabateman.com">Say hello <svg aria-hidden="true"><use href="#arrow"/></svg></a>
   </nav>
-
-    <p class="resume-download">
-    <a class="button" href="resume.pdf" download>Download résumé (PDF)</a>
-  </p>
-  </header>
-
-<main>
+</header>
+<main class="wrap">
+  <section class="hero" aria-label="Introduction">
+    <div class="intro">
+      <div class="place"><span></span>Indianapolis, IN <time></time></div>
+      <h1>Hi, I’m <em>Andy<svg viewBox="0 0 240 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 19Q104 -8 234 10Q240 12 235 15Q123 5 8 24Q0 25 4 19Z"/></svg></em>.</h1>
+      <p>By day, I’m a software architect for connected devices. After hours, I tinker with AI, 3D printers, and my golf simulator.</p>
+      <div class="actions">
+        <a class="pill primary" href="#projects">Explore projects <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
+        <button id="random" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path stroke-width="3" d="M8 8h.01M16 8h.01M12 12h.01M8 16h.01M16 16h.01"/></svg>Surprise me</button>
+      </div>
+    </div>
+    <button class="mascot" aria-label="Wave hello to the little golfing computer" type="button">
+      <svg viewBox="0 0 560 448" fill="none" stroke="#141921" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <defs>
+          <pattern id="dots" patternUnits="userSpaceOnUse" width="5" height="5"><circle cx="2" cy="2" r="1" stroke="none" fill="#171b25"/></pattern>
+          <g id="flower" stroke-width="2.6"><path fill="white" d="M0 -7C-12 -25 -23 -8 -11 -3C-30 4 -14 19 -6 9C-7 26 12 21 7 8C23 15 25 -4 10 -3C22 -16 1 -24 0 -7Z"/><circle r="6.5" fill="#ffce42"/></g>
+        </defs>
+        <!-- Roll of the green -->
+        <path fill="#c0e880" stroke="none" d="M39 389Q105 327 250 342C386 312 525 363 537 387Q475 423 239 417Q70 421 39 389Z"/>
+        <path stroke-width="3" d="M22 396Q70 358 153 349M417 349Q502 358 542 390M73 386l-3-9m3 9 6-8m391 13-2-8m2 8 6-5m-236 17-2-6m2 6 5-5"/>
+        <ellipse fill="#171b25" cx="266" cy="386" rx="138" ry="9" stroke="none"/>
+        <use href="#flower" transform="translate(90 367) scale(.83) rotate(17)"/>
+        <use href="#flower" transform="translate(448 373) scale(.69) rotate(-18)"/>
+        <!-- Pin and the ball -->
+        <ellipse cx="479" cy="358" rx="21" ry="5" fill="#141921"/>
+        <path d="M479 357V195" stroke-width="4"/>
+        <path d="M479 198q25-10 37 0t31 0q-11 37-42 28t-26 5Z" fill="#ff603e" stroke-width="3.5"/>
+        <g class="ball"><circle cx="404" cy="386" r="15" fill="white" stroke-width="3.5"/><path d="M396 387h.1m4 6h.1m4-5h.1m4 6h.1" stroke-width="3" stroke="#959289"/></g>
+        <!-- The putter -->
+        <path d="m379 216-11 162" stroke-width="9"/><path d="m379 216-11 162" stroke="#fff" stroke-width="3"/>
+        <path d="m377 207 2-20" stroke-width="15"/>
+        <path fill="#b7c4da" d="M359 370q-2 0-4 6l-2 9q0 5 6 5h25l2-10-11-7Z" stroke-width="3.5"/>
+        <!-- Legs and trainers -->
+        <g class="legs">
+          <path d="M229 261q12 54-41 88M288 265q-5 43 15 85" stroke-width="23"/>
+          <g transform="translate(192 341) rotate(9)">
+            <path fill="#fffdf4" d="M-15 -8q16 1 30 14l-7 19-32-15Z"/>
+            <path fill="#2c57ff" d="M-13 5q11 12 23 6l4 24q-2 10-13 11l-76-1q-9-26 16-33q4-2 24 0q8-17 22-7Z"/>
+            <path fill="#fffdf4" d="M-76 34q33 6 89-1q5 3 3 12q-40 9-92 2Z"/>
+            <path d="m-39 13 8 8m2-11 8 8" stroke="white" stroke-width="4"/>
+            <path d="M-57 14q12 5 10 22" stroke-width="3"/>
+          </g>
+          <g transform="translate(299 335)">
+            <path fill="#fffdf4" d="M-17 -4q19 3 35-4l3 24-35 5Z"/>
+            <path fill="#2c57ff" d="M-17 10q18 9 33-3q6-7 13-2l7 9q31-3 35 26h-91Z"/>
+            <path fill="#fffdf4" d="M-21 37q49 4 93-1l1 13q-33 5-94 1Z"/>
+            <path d="m30 12-7 8m18-6-6 9" stroke="white" stroke-width="4"/>
+            <path d="M54 18q-12 5-11 20" stroke-width="3"/>
+          </g>
+        </g>
+        <g transform="translate(-27 7)"><g class="wave">
+          <path d="M195 225Q98 267 84 183" stroke-width="17"/>
+          <g fill="#fffdf4">
+            <path d="M65 187q-12-10-14-20l-19-17q-7-11 4-15q5-2 18 9l-15-28c-4-12 11-19 17-9l15 25-5-31c-1-14 17-15 19-3l5 31 6-23c4-13 20-8 18 4l-7 35c20-20 33-6 22 6q-12 12-17 24l-13 12Z"/>
+            <path d="M61 184q19 4 38-7q9-3 12 6q3 8-6 12q-18 8-42 6q-9-2-9-10q0-6 7-7Z"/>
+            <path d="M107 145q-19-4-25 16" stroke-width="3.5"/>
+          </g>
+          <path d="M21 120q-5-11-3-23m9 13q-3-12 3-24M116 82l7-11m1 20 13-9" stroke-width="3.5"/>
+        </g>
+        </g>
+        <path d="M325 203q54 23 57 4" stroke-width="18"/>
+        <!-- A beige CRT, three-quarter view -->
+        <g class="monitor">
+          <path fill="#b9b3a5" d="M154 116q-4-18 17-23l166-8 39 28q9 6 8 27l-5 111q0 10-14 17l-42 23Z"/>
+          <path fill="url(#dots)" stroke="none" d="M362 132l20-9-6 130-35 24Z" opacity=".63"/>
+          <path fill="#fff7de" d="M154 103q-15 1-14 17l9 151q1 17 17 18l151 5q18 1 19-17l3-155q0-18-18-18Z"/>
+          <path d="M340 118l30-8m-20 42-1 45m11-50-1 44m11-49-1 43" stroke-width="4"/>
+          <path fill="#191f28" d="M159 141q-1-16 15-17q65-4 131 2q15 1 15 17l-2 72q0 16-16 17q-65 4-122-2q-15-1-16-17Z"/>
+          <path d="M170 162v-15q0-11 13-12l30-1" stroke="#464e59" stroke-width="5"/>
+          <g id="look" stroke="none" fill="#fffbed">
+            <g class="eyes"><ellipse cx="209" cy="170" rx="9" ry="20"/><ellipse cx="271" cy="170" rx="9" ry="20"/></g>
+            <path d="M217 197Q240 226 264 197" fill="none" stroke="#fffbed" stroke-width="5.5"/>
+            <path d="m184 193 9-4m92 3 10 3" stroke="#ff8c70" stroke-width="7"/>
+          </g>
+          <circle cx="179" cy="260" r="8" fill="#a2da63" stroke-width="3.8"/>
+          <path d="M251 257h62v6h-62Z" fill="#141921" stroke-width="3"/>
+          <path d="M246 275h15m7 0h4" stroke-width="3"/>
+          <!-- Baseball cap -->
+          <path fill="#2953ff" d="M178 86C192-4 343-4 359 99l-12 20Q267 96 178 86Z"/>
+          <path fill="#2953ff" d="M251 23c-1-11 22-13 22-1"/>
+          <path d="M255 23Q310 40 300 97m-47-73q-39 18-40 56" stroke-width="3"/>
+          <path fill="#2953ff" d="M344 111q-73-46-197-27q-57 12-14 27q34 11 79-1q55-17 132 1Z"/>
+          <path fill="#162862" stroke-width="3" d="M154 114q64-34 156-12q-63-6-95 8q-34 10-61 4Z"/>
+          <path d="m243 48-8 11 11 7m25-19 9 8-8 10m-10-22-8 25" stroke="white" stroke-width="5"/>
+        </g>
+        <g fill="#fffdf4" stroke-width="4">
+          <path d="M362 226q-6-18 2-33q5-8 13-2l15 13q8-7 12 2q5 6 0 13q6 7 0 15q-1 14-16 13l-19-3Z"/>
+          <path d="M373 203q21-10 24 3q3 8-14 10m21 3-13 3m13 12-14 1"/>
+          <path d="M353 208q7-11 16-4q6 4 1 13l-2 14q-1 15-13 10q-10-6-2-33Z"/>
+        </g>
+        <g class="twinkle" stroke-width="3.2" fill="#ffce39">
+          <use href="#spark" x="411" y="68" width="46" height="54"/>
+          <use href="#spark" x="49" y="263" width="36" height="44"/>
+        </g>
+        <path d="M466 144h19m-9-10v20M141 45h14m-7-7v14" stroke-width="4"/>
+        <path d="M425 306q70-11 35-32t-7 22q23 23 78-23" stroke-width="2.7" stroke-dasharray="5 8"/>
+      </svg>
+    </button>
+  </section>
+  <section id="projects">
+    <div class="heading">
+      <h2>On my tailnet<svg viewBox="0 0 44 44" aria-hidden="true"><path d="m6 25 3-19m5 23 17-18m-10 27 19-6"/></svg></h2>
+      <button class="explain" data-open="tailnet">What’s a tailnet?</button>
+    </div>
+    <div class="grid">
+<!-- showcase:start -->
+<article data-project="nineteen" style="--tint:#bce6ff">
+  <button class="cover" data-open="nineteen" aria-haspopup="dialog">
+    <span class="art">
+      <svg viewBox="0 0 370 235" stroke="#151922" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+<circle cx="94" cy="63" r="33" fill="#ffcf3f"/>
+<path fill="white" d="M215 74q0-13 16-13q10-31 40-7q20-2 21 20ZM-25 83q2-16 25-16q17-28 37 1q21-1 23 15Z"/>
+<path fill="#7ac685" d="M-10 128Q61 60 182 121Q305 62 391 117V245H-10Z"/>
+<path fill="#9ad855" d="M-10 117Q109 84 255 142Q302 110 380 112V245H-10Z"/>
+<path fill="#cdef80" d="M-22 175Q126 87 396 154V245H-22Z"/>
+<path fill="#fff3ce" d="M-10 163Q46 130 97 148T23 192L-10 189ZM314 166q28-13 68-8v38q-93-17-68-30Z"/>
+<path fill="#b0e264" stroke="none" d="M52 242q90-93 253 0Z"/>
+<ellipse cx="181" cy="161" rx="24" ry="6" fill="#151922"/>
+<path d="M181 162V26" stroke-width="5"/>
+<path d="M181 31q27-12 48 0t42 0q-2 24-14 50q-23 5-40-3t-36 1Z" fill="#ff6544"/>
+<text x="213" y="64" font-size="31" font-weight="900" fill="#151922" stroke="none" transform="rotate(10 213 64)">19</text>
+<path d="M264 190q-35-8-56-23" stroke-dasharray="4 7" fill="none" stroke-width="2"/>
+<ellipse cx="283" cy="210" rx="28" ry="4" fill="#151922"/>
+<circle cx="277" cy="189" r="21" fill="white"/>
+<path d="M275 201h.1m8-3h.1m5-7h.1m-10 0h.1" stroke-width="4"/>
+<path d="m114 191-3-8m3 8 7-8m204 29-2-8m2 8 6-6m-254-86-4-8m4 8 5-6"/>
+      </svg>
+      <span class="go"><svg aria-hidden="true"><use href="#arrow"/></svg></span>
+    </span>
+    <strong>Nineteen</strong><span class="desc">A clubhouse for my golf simulator, with scorecards, side games, and an AI caddie.</span>
+  </button>
+  <dialog id="nineteen" aria-labelledby="nineteen-title">
+    <h2 id="nineteen-title">Nineteen</h2>
+<p>When three of us tie a hole, I’d rather line up my next shot than do the math. Nineteen keeps track of the side games while we play.</p>
+<div class="demo">
+  <strong>Try a game of skins</strong>
+  <p>A tie on the first hole carries one skin to the next. Your friend takes four shots on the next par four. How many did you take?</p>
+  <button>3</button> <button>4</button> <button>5</button>
+  <output>Two skins up for grabs.</output>
+</div>
+<p>After a round, I can pull up a shot map, look at swing data, or ask the caddie who won.</p>
+<a href="https://github.com/hunbelievable/sim-bay-companions">Meet the open-source companions ↗</a>
+<script>
+{
+  const demo = document.currentScript.parentElement.querySelector('.demo');
+  demo.onclick = e => {
+    if(!e.target.matches('button')) return;
+    demo.querySelector('output').value = {
+      3:'Birdie on a par four! You take both skins.',
+      4:'Another tie. The third hole is now worth three skins.',
+      5:'Your friend takes both skins. Next hole starts fresh.'
+    }[e.target.textContent];
+  };
+}
+</script>
+  </dialog>
+</article>
+<article data-project="minimind" style="--tint:#d8ceff">
+  <button class="cover" data-open="minimind" aria-haspopup="dialog">
+    <span class="art">
+      <svg viewBox="0 0 370 235" stroke="#151922" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+<g transform="rotate(-8 166 109)">
+  <rect x="57" y="49" width="215" height="140" rx="20" fill="#151922"/>
+  <rect x="51" y="42" width="215" height="140" rx="20" fill="#fffdf5"/>
+  <path d="M52 74h212"/>
+  <circle cx="73" cy="58" r="5" fill="#ff7053"/><circle cx="91" cy="58" r="5" fill="#ffc244"/><circle cx="109" cy="58" r="5" fill="#a1d867"/>
+  <path d="M73 96h73M73 118h48M73 140h79M73 162h32" stroke-width="10" stroke="#7658f6"/>
+</g>
+<g transform="rotate(7 227 144)">
+  <path d="M176 91h100q26 0 26 26v43q0 26-26 26h-40l-36 26v-26h-24q-25 0-25-26v-43q0-26 25-26Z" fill="#151922"/>
+  <path d="M170 85h100q26 0 26 26v43q0 26-26 26h-40l-36 26v-26h-24q-25 0-25-26v-43q0-26 25-26Z" fill="#ffcf45"/>
+  <path d="M196 123v12m46-12v12m-34 10q12 16 24 0" stroke-width="7" fill="none"/>
+</g>
+<use href="#spark" x="32" y="141" width="30" height="38" fill="white"/>
+<use href="#spark" x="270" y="26" width="34" height="43" fill="white"/>
+<path d="m306 128 17-7m-16 18 22 1M30 79l-9-6m14-5-5-11"/>
+      </svg>
+      <span class="go"><svg aria-hidden="true"><use href="#arrow"/></svg></span>
+    </span>
+    <strong>MiniMind Lab</strong><span class="desc">A tiny language model you can take apart, one prediction at a time.</span>
+  </button>
+  <dialog id="minimind" aria-labelledby="minimind-title">
+    <h2 id="minimind-title">MiniMind Lab</h2>
+<p>I wanted to see what a language model almost said. So I built a lab where I can pause after each word and inspect the alternatives.</p>
+<div class="demo">
+  <label for="prompt">Try a sentence</label>
+  <select id="prompt">
+    <option>The sky is</option>
+    <option>The golf ball rolled into the</option>
+    <option>Once upon a time</option>
+    <option>The capital of France is</option>
+  </select>
+  <output></output>
+</div>
+<p>These are three of the top predictions I recorded on my home GPU at temperature 1. A token can be a whole word, part of one, or even a space.</p>
+<a href="https://github.com/jingyaogong/minimind">Explore the MiniMind model ↗</a>
+<script>
+{
+  const box = document.currentScript.parentElement;
+  const prompt = box.querySelector('select');
+  const samples = [
+    [['blue',56.64],['a',6.12],['clear',3.99]],
+    [['b',9.57],['g',5.75],['ro',4.53]],
+    [[',',77.78],['in',7.61],['there',3.85]],
+    [['Par',45.44],['Can',3.65],['space',2.94]]
+  ];
+  prompt.onchange = () => {
+    box.querySelector('output').replaceChildren(...samples[prompt.selectedIndex].map(([token,prob])=>{
+      const row = document.createElement('span');
+      const bar = document.createElement('progress');
+      bar.max=100; bar.value=prob; bar.setAttribute('aria-label',token);
+      row.append(token,bar,prob+'%');
+      return row;
+    }));
+  };
+  prompt.onchange();
+}
+</script>
+  </dialog>
+</article>
+<article data-project="cardforge" style="--tint:#ffdb90">
+  <button class="cover" data-open="cardforge" aria-haspopup="dialog">
+    <span class="art">
+      <svg viewBox="0 0 370 235" stroke="#151922" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+<ellipse cx="186" cy="207" rx="136" ry="9" stroke="none" fill="#f1a851"/>
+<path d="M66 181h216l36 18v10H44v-10Z" fill="#fff9e7"/>
+<path d="M47 199h268M75 185V41h16v144m174 0V41h15v144" fill="#818ba6"/>
+<path d="M60 49V30h234v19Z" fill="#fff9e7"/>
+<rect x="75" y="67" width="206" height="14" fill="#fff9e7"/>
+<path d="M182 68C178-1 313-11 308 109" fill="none" stroke-width="5"/>
+<path d="M156 57h52v44h-52Z" fill="#2953ff"/>
+<path d="m170 101 9 14h6l9-14" fill="#fff9e7"/>
+<circle cx="182" cy="79" r="12" fill="#151922"/>
+<path d="M182 75v8m-4-4h8" stroke="white" stroke-width="3"/>
+<path d="M182 115v20h-13" fill="none" stroke="#ff6648" stroke-width="5"/>
+<path d="M138 132h86l19 14v34l-22 11h-84l-18-11v-34Z" fill="#ff7254"/>
+<path d="m119 146 20 12h84l20-12m-124 11 20 12h84l20-12m-124 11 20 12h84l20-12" fill="none"/>
+<path d="m170 147-9-7q5-7 20-2q11-5 20 2l-19 12Z" stroke-width="2.5" fill="#fff9e7"/>
+<use href="#spark" x="25" y="72" width="32" height="42" fill="white"/>
+<use href="#spark" x="301" y="117" width="36" height="46" fill="white"/>
+<path d="M106 112h18m-9-9v18m112-6h18m-9-9v18"/>
+      </svg>
+      <span class="go"><svg aria-hidden="true"><use href="#arrow"/></svg></span>
+    </span>
+    <strong>CardForge</strong><span class="desc">A 3D printing playground that turns letters, numbers, and shapes into game pieces.</span>
+  </button>
+  <dialog id="cardforge" aria-labelledby="cardforge-title">
+    <h2 id="cardforge-title">CardForge</h2>
+<p>“How does it know where to put the plastic?” is easier to answer when you can stop a print halfway. CardForge lets kids rewind a token all the way back to its first layer.</p>
+<div class="demo">
+  <svg viewBox="0 0 250 104" height="110" width="100%" aria-hidden="true"></svg>
+  <label for="layer">Scrub through the print</label>
+  <input id="layer" type="range" min="1" max="16" value="16">
+  <output></output>
+</div>
+<p>Each layer adds 0.2 mm. At layer 13, a filament swap makes the raised mark pop without a multicolor printer.</p>
+<script>
+{
+  const demo = document.currentScript.parentElement.querySelector('.demo');
+  const slider = demo.querySelector('input');
+  const token = demo.querySelector('svg');
+  for(let i=0;i<16;i++){
+    const piece=document.createElementNS('http://www.w3.org/2000/svg','path');
+    piece.setAttribute('d',i<12?'M42 70l40-22h86l40 22-40 22H82Z':'M125 50l10 13 32 1-24 10 8 13-26-7-26 7 8-13-24-10 32-1Z');
+    piece.setAttribute('transform','translate(0 '+(6-i*3)+')');
+    piece.setAttribute('fill',i<12?'#ff755b':'#fffbed');
+    piece.setAttribute('stroke','#181b26');
+    token.append(piece);
+  }
+  slider.oninput = () => {
+    const n = Number(slider.value);
+    [...token.children].forEach((piece,i)=>piece.style.display=i<n?'':'none');
+    demo.querySelector('output').value='Layer '+n+' of 16 · '+(n*.2).toFixed(1)+' mm · '+(n<13?'Base':'Raised star');
+  };
+  slider.oninput();
+}
+</script>
+  </dialog>
+</article>
+<!-- showcase:end -->
+    </div>
+  </section>
+  <section class="bio">
+    <div><h2>Behind the keyboard</h2>
+    <p>I design the software that keeps millions of connected devices talking to the cloud. At home, I’m usually trying to shave a stroke off my game or coax a little more out of the garden.</p></div>
+    <div><a href="resume.pdf" data-resume class="pill dark">Read my résumé <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+  </section>
+  <dialog id="tailnet" aria-labelledby="what">
+    <h2 id="what">One PC, lots of hobbies.</h2>
+    <p>A tailnet is a private network that connects my devices wherever I am. Mine runs on Tailscale. The same PC that runs my golf simulator also hosts a little collection of apps I can reach from my phone.</p>
+    <p>These are small, playable examples. The apps and their real data stay at home.</p>
+    <button class="pill primary" data-close>Got it</button>
+  </dialog>
+  <dialog id="resume" aria-label="Andy Bateman’s résumé">
+    <h2>Andy Bateman</h2>
+    <p>Middleware Architect · Indianapolis, IN</p>
+    <a class="pill primary" href="resume.pdf" download>Download résumé (PDF)</a>
 <section class="summary" aria-label="Summary">
 <p>Middleware architect and developer lead with 14+ years building scalable, secure backend and platform systems. For the past three years, architected middleware for a connected-devices platform serving 10M+ devices across AWS and Azure. Deep experience in API security, observability, CI/CD modernization, and technical mentorship.</p>
 </section>
@@ -126,11 +413,73 @@
 <h2>Interests</h2>
 <p>AI, cloud technologies, golf, gardening</p>
 </section>
+  </dialog>
 </main>
-
-<footer>
-  <p>&copy; 2026 Andy Bateman <a class="social-link" href="/plans/">Friends &amp; family ↗</a></p>
+<footer class="wrap">
+  <span>© 2026 Andy Bateman</span>
+  <div><a href="mailto:andy@sabateman.com">Email</a>
+    <a rel="me" href="https://www.linkedin.com/in/andy-bateman-3b79b222">LinkedIn</a>
+    <a rel="me" href="https://github.com/agolf88">GitHub</a>
+    <a href="https://sabateman.com/plans/">Friends &amp; family ↗</a></div>
 </footer>
+<script>
+const $ = s => document.querySelector(s);
+const motion = matchMedia('(prefers-reduced-motion: reduce)');
+const clock = new Intl.DateTimeFormat('en-US',{timeZone:'America/Indiana/Indianapolis', hour:'numeric',minute:'2-digit'});
+function tick(){ $('time').textContent = clock.format(new Date()); }
+tick();
+setInterval(tick,15000);
 
+const buddy = $('.mascot');
+function wave(){
+  buddy.classList.remove('hello');
+  void buddy.offsetWidth;
+  buddy.classList.add('hello');
+}
+buddy.onclick = wave;
+buddy.onpointerenter = e => { if(e.pointerType === 'mouse') wave(); };
+document.addEventListener('pointermove', e => {
+  if(motion.matches || e.pointerType !== 'mouse') return;
+  const r = buddy.getBoundingClientRect();
+  if(r.bottom < 0) return;
+  const dx = e.clientX - r.left - r.width*.43, dy = e.clientY - r.top - r.height*.4;
+  const d = Math.max(120, Math.hypot(dx,dy));
+  $('#look').setAttribute('transform','translate('+dx/d*9+' '+dy/d*6+')');
+});
+const cards = [...document.querySelectorAll('.grid article')];
+const last = () => document.querySelector('dialog[open]');
+function show(box){
+  if(last()) last().close();
+  box.showModal();
+  box.scrollTop=0;
+}
+for(const box of document.querySelectorAll('dialog')){
+  const close = document.createElement('button');
+  close.className='close';
+  close.setAttribute('aria-label','Close');
+  close.innerHTML='<svg aria-hidden="true"><use href="#close"/></svg>';
+  close.onclick=()=>box.close();
+  box.prepend(close);
+  box.addEventListener('click',e=>{
+    const r = box.getBoundingClientRect();
+    const outside = e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+    if(e.target.closest('[data-close]') || (e.target === box && outside)) box.close();
+  });
+}
+for(const button of document.querySelectorAll('[data-open]')){
+  button.onclick=()=>show(document.getElementById(button.dataset.open));
+}
+for(const link of document.querySelectorAll('[data-resume]')){
+  link.onclick=e=>{e.preventDefault(); show($('#resume'));};
+}
+if(location.hash==='#resume') show($('#resume'));
+let previous;
+$('#random').hidden = !cards.length;
+$('#random').onclick = () => {
+  const options = cards.length>1 ? cards.filter(c=>c!==previous) : cards;
+  previous = options[Math.floor(Math.random()*options.length)];
+  show(previous.querySelector('dialog'));
+};
+</script>
 </body>
 </html>

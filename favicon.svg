@@ -1,6 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="AB">
-  <rect width="64" height="64" rx="12" fill="#2c3e50"/>
-  <text x="32" y="43" text-anchor="middle"
-        font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
-        font-size="30" font-weight="600" fill="#ffffff">AB</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><g transform="rotate(-12 24 24)"><circle cx="24" cy="24" r="23" fill="#254fff"/><g fill="#fffef7"><ellipse cx="18" cy="18" rx="2.3" ry="5"/><ellipse cx="30" cy="18" rx="2.3" ry="5"/></g><path d="M11 27Q24 46 37 27" stroke="#fffef7" fill="none" stroke-width="3.1" stroke-linecap="round"/></g></svg>
