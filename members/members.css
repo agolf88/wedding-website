@@ -1,0 +1,15 @@
+main.wrap{max-width:690px;margin:6vh auto 60px;overflow-wrap:anywhere}
+h1{font-size:clamp(40px,7vw,72px);margin:0 0 12px}
+h2{font-size:32px}h3{font-size:22px;margin-top:28px}
+#account{color:#545864}
+#message,section>p{margin:18px 0}
+section{border-top:1px solid var(--line);margin-top:40px;padding-top:32px}
+form div,li{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+input{padding:13px 17px;border:1px solid #787971;border-radius:14px;background:white;font:inherit;flex:1;min-width:min(220px,100%)}
+label{display:block;margin-bottom:6px;font-weight:700}
+ul{list-style:none;padding:0}
+li{border-top:1px solid var(--line);padding:12px 0}
+li span{flex:1;min-width:min(190px,100%)}
+li .pill{font-size:15px;padding:11px 17px}
+button:disabled{opacity:.55;cursor:wait}
+#result{color:#394797}

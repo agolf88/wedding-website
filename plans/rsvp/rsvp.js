@@ -6,7 +6,12 @@ const when = new Intl.DateTimeFormat('en-US', {
 });
 const date = t => when.format(t * 1000);
 const linkPattern = /#v1\.([a-zA-Z0-9_-]{48,2400})/;
-const encrypted = location.hash.match(linkPattern)?.[1];
+let encrypted = location.hash.match(linkPattern)?.[1];
+try {
+  const saved = sessionStorage.getItem('pending-invite');
+  sessionStorage.removeItem('pending-invite');
+  if (!location.hash && saved && /^[a-zA-Z0-9_-]{48,2400}$/.test(saved)) encrypted = saved;
+} catch { /* The full email can still be pasted. */ }
 if (location.hash) history.replaceState(null, '', location.pathname);
 el('paste').hidden = !!encrypted;
 el('found').hidden = !encrypted;

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self'; script-src 'self'; style-src 'self'; font-src data:; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Member access · Andy Bateman</title>
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="members.css">
+<script defer src="access.js"></script>
+</head>
+<body>
+<header class="wrap"><a class="brand" href="/"><img src="/favicon.svg" width="41" height="41" alt="">Andy Bateman</a><a href="/">Back home</a></header>
+<main class="wrap">
+  <h1 id="heading">Member access</h1>
+  <p id="account"></p>
+  <p id="message" role="status">Checking your sign-in…</p>
+  <button hidden id="request" class="pill primary">Request access</button>
+  <a hidden id="enter" class="pill primary"></a>
+  <section hidden id="manage" aria-labelledby="manage-heading">
+    <h2 id="manage-heading">Manage access</h2>
+    <p>Approve a request or add a Google email ahead of time. Changes can take a minute to reach everyone. No email is sent.</p>
+    <form id="add">
+      <label for="email">Google email</label>
+      <div><input id="email" type="email" required maxlength="254" autocomplete="off">
+      <button class="pill dark">Approve</button></div>
+    </form>
+    <p role="status" id="result"></p>
+    <div id="people"></div>
+  </section>
+  <p><a href="/share/privacy/">Guest privacy ↗</a></p>
+  <noscript>Enable JavaScript to check your access.</noscript>
+</main>
+</body>
+</html>

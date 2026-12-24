@@ -420,10 +420,39 @@
   <div><a href="mailto:andy@sabateman.com">Email</a>
     <a rel="me" href="https://www.linkedin.com/in/andy-bateman-3b79b222">LinkedIn</a>
     <a rel="me" href="https://github.com/agolf88">GitHub</a>
-    <a href="https://sabateman.com/plans/">Friends &amp; family ↗</a></div>
+    <a id="member" href="https://sabateman.com/members/">Sign in with Google</a></div>
 </footer>
 <script>
 const $ = s => document.querySelector(s);
+// Google sign-in is optional. An anonymous visit must never follow a login redirect.
+const member = $('#member');
+let membershipCheck = 0;
+function resetMember() {
+  membershipCheck++;
+  member.href = 'https://sabateman.com/members/';
+  member.textContent = 'Sign in with Google';
+}
+async function refreshMember() {
+  resetMember();
+  if (location.origin !== 'https://sabateman.com') return;
+  const check = membershipCheck;
+  try {
+    const response = await fetch('/members/api/status', {redirect:'manual',cache:'no-store'});
+    if (!response.ok) return;
+    const {access} = await response.json();
+    if (check !== membershipCheck) return;
+    if (access && /^\/[a-z-]+\/$/.test(access.href)) {
+      member.href = access.href;
+      member.textContent = access.title + ' ↗';
+    } else {
+      member.textContent = 'Member access';
+    }
+  } catch { /* Leave the public footer in place when offline. */ }
+}
+addEventListener('pageshow',refreshMember);
+addEventListener('pagehide',resetMember);
+document.addEventListener('visibilitychange',()=>document.hidden ? resetMember() : refreshMember());
+
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 const clock = new Intl.DateTimeFormat('en-US',{timeZone:'America/Indiana/Indianapolis', hour:'numeric',minute:'2-digit'});
 function tick(){ $('time').textContent = clock.format(new Date()); }
