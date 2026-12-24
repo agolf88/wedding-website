@@ -1,0 +1,18 @@
+/* Hallmark · macrostructure: one door · genre: playful · theme: custom, shared with the kids zone · scope: app · tokens in /kids/base.css */
+/* critique: hierarchy 5, execution 4, specificity 4, restraint 5, variety 3 · signature: Digby at the door */
+/* waive 27, 34: the reduced-motion and overflow rules are in /kids/base.css, which this page loads first. */
+body { background: var(--sky); }
+.door { display: grid; align-content: center; justify-items: start; gap: 1.1rem; width: min(100% - 2.5rem, 30rem); min-height: 100svh; margin-inline: auto; padding: 2rem 0; }
+.door > svg { width: 9rem; stroke: var(--ink); stroke-width: 5; stroke-linejoin: round; fill: var(--gold); }
+.door > svg > circle:first-child { fill: var(--skin); }
+.door > svg > ellipse { fill: var(--peach); }
+.door > svg > path { fill: var(--red); }
+.door > svg > g { fill: var(--ink); stroke: none; }
+.door h1 { font-size: clamp(2.6rem, 11vw, 3.8rem); }
+.door p { font-size: 1.25rem; }
+.door form { display: grid; gap: .5rem; width: 100%; justify-items: start; }
+.door label { font-weight: 700; }
+.door input { width: 100%; min-height: 3.5rem; padding: .5rem 1rem; border: 3px solid var(--ink); border-radius: 1.1rem; background: var(--white); }
+.door .go { margin-top: .7rem; }
+.door #trouble { font-size: 1rem; margin-top: .5rem; }
+.door .who { font-size: 1rem; overflow-wrap: anywhere; }

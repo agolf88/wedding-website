@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex">
+<title>Who can play</title>
+<link rel="icon" href="/kids/icon.svg">
+<link rel="stylesheet" href="/kids/base.css">
+<link rel="stylesheet" href="people.css">
+<script src="people.js" type="module"></script>
+</head>
+<body>
+<header class="top"><div class="wide"><a href="/kids/">Back to the kids zone</a><h1>Who can play</h1><p id="about" role="status">Loading your list.</p></div></header>
+<main class="wide" id="main" hidden>
+<p class="trouble" id="trouble" role="alert"></p>
+<div class="split">
+<div>
+<section aria-labelledby="h-ask"><h2 id="h-ask" tabindex="-1">Waiting for you</h2><ul class="people" id="ask"></ul></section>
+<section aria-labelledby="h-yes"><h2 id="h-yes" tabindex="-1">Let in</h2><ul class="people" id="yes"></ul></section>
+<details class="fold" id="fold"><summary id="h-no">Not let in</summary><ul class="people" id="no"></ul></details>
+</div>
+<div>
+<section class="card" aria-labelledby="h-add"><h2 id="h-add">Invite someone</h2>
+<form id="add"><label for="email">Their Google email</label><input id="email" type="email" maxlength="254" autocomplete="off" required><label for="name">Name (optional)</label><input id="name" maxlength="60" autocomplete="off"><button class="go" type="submit">Let them in</button></form>
+<div id="invite" hidden><p id="ready"></p><button class="quiet" id="share" type="button">Copy the link</button></div></section>
+<section aria-labelledby="h-family"><h2 id="h-family">Family</h2><p>Always let in.</p><dl id="family"></dl></section>
+</div>
+</div>
+</main>
+<noscript><p class="wide">This page needs JavaScript.</p></noscript>
+</body>
+</html>

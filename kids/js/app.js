@@ -55,7 +55,8 @@ async function ask(action, body) {
 
 let arrived;
 async function load() {
-  try { me = await ask('me'); } catch { me = null; }
+  // Someone taken off the list goes back to the door. Otherwise a lost connection still lets them play on this device.
+  try { me = await ask('me'); } catch (e) { me = null; if (e.code === 'approval') location.replace('/kids-club/ask/'); }
   arrived = true;
   if (!me) { guest(); show(); return; }
   become(me.player.id, me.player);
@@ -108,7 +109,8 @@ function show() {
   const button = $('me');
   button.querySelector('.head').replaceChildren(head(player.avatar));
   button.querySelector('.who').textContent = player.name || (me ? 'My player' : 'Pick a player');
-  $('sign').hidden = !!me;
+  $('sign').hidden = !!me || !arrived;
+  button.toggleAttribute('data-waiting', !!me?.waiting);
   document.querySelectorAll('.tile').forEach(t => {
     const mask = starsOf(progress.stars, t.dataset.game), n = [1, 2, 4].filter(b => mask & b).length;
     t.querySelectorAll('.digs i').forEach((d, i) => d.classList.toggle('on', !!(mask & 1 << i)));
@@ -360,7 +362,9 @@ function grownup() {
     kid.band === 'big' || kid.math?.length ? el('p.math-note', {}, report(kid.math)) : null))));
   const tools = el('section', {}, spot, note, me.hasPasscode ? el('button.linkish', {onclick: () => passcode(true)}, 'Change the passcode') : null);
   if (!me.hasPasscode) { passcode(false); spot.prepend(el('p', {}, 'Set a passcode first. You’ll type it whenever you hand the game to a child.')); }
-  return [section, tools, el('section', {}, el('h3', {}, 'Dinner'), el('p.small', {}, 'See what they like, plan the week and get a shopping list.'), el('div.row', {}, el('a.go', {href: '/kids-club/dinner/'}, 'Open the dinner plan')))];
+  const door = me.waiting === undefined ? null : el('section', {}, el('h3', {}, 'Who can play'), el('p.small', {}, me.waiting ? `${me.waiting} ${me.waiting === 1 ? 'person is' : 'people are'} waiting for you.` : 'Invite people, or see who’s let in.'),
+    el('div.row', {}, el(me.waiting ? 'a.go' : 'a.quiet', {href: '/kids-club/people/'}, me.waiting ? 'See who’s asking' : 'Manage people')));
+  return [me.waiting && door, section, tools, !me.waiting && door, el('section', {}, el('h3', {}, 'Dinner'), el('p.small', {}, 'See what they like, plan the week and get a shopping list.'), el('div.row', {}, el('a.go', {href: '/kids-club/dinner/'}, 'Open the dinner plan')))];
 }
 function people() {
   const d = $('player'), parts = [];
@@ -372,7 +376,7 @@ function people() {
     parts.push(el('h2', {id: 'player-title'}, `Hi ${player.name}!`), ...looks, el('section', {}, el('button.quiet', {onclick: () => switchTo(null, undefined, note)}, 'Back to grown-up'), note));
   } else if (me) {
     parts.push(el('h2', {id: 'player-title'}, player.name ? `Hi ${player.name}!` : 'You’re signed in'));
-    if (me.grownup) parts.push(...grownup());
+    if (me.grownup) parts.push(...grownup().filter(Boolean));
     parts.push(...looks);
     if (waiting) parts.push(el('section', {}, el('button.quiet', {onclick() {
       join(progress, left);
@@ -388,7 +392,7 @@ function people() {
     parts.push(el('section.row', {}, el('a.linkish', {href: '/cdn-cgi/access/logout'}, 'Sign out'), erase));
   } else {
     parts.push(el('h2', {id: 'player-title'}, 'Who’s playing?'), ...looks,
-      el('section', {}, el('p', {}, 'Your rocks stay on this device. Sign in and they’ll follow you to any device. Ask a grown-up first.'), el('div.row', {}, el('a.go', {href: '/kids-club/'}, 'Sign in with Google'))));
+      el('section', {}, el('p', {}, 'Your player didn’t load, so new rocks stay on this device for now. Ask a grown-up to sign in again.'), el('div.row', {}, el('a.go', {href: '/kids-club/'}, 'Sign in with Google'))));
   }
   d.replaceChildren(closer(d), ...parts);
   if (!d.open) d.showModal();
@@ -512,7 +516,7 @@ $('me').addEventListener('click', () => loading.then(people));
 $('sign').addEventListener('click', () => loading.then(people));
 $('more').addEventListener('click', () => { everything = true; show(); });
 $('dig-in').addEventListener('click', e => { e.preventDefault(); document.querySelector('.meadow').scrollIntoView({behavior: calm.matches ? 'auto' : 'smooth'}); document.querySelector('.tile').focus({preventScroll: true}); });
-$('prize').addEventListener('close', () => { voice.stop(); if (run && !run.token.live && !$('play').hidden) queueMicrotask(() => { if (run && !run.token.live) begin(run.level); }); });
+$('prize').addEventListener('close', () => { voice.stop(); if (run?.token && !run.token.live && !$('play').hidden) queueMicrotask(() => { if (run?.token && !run.token.live) begin(run.level); }); });
 $('rock').addEventListener('close', () => voice.stop());
 document.querySelectorAll('dialog').forEach(d => d.addEventListener('click', e => { if (e.target === d && d.id !== 'prize') d.close(); }));
 new IntersectionObserver(([e], o) => { if (e.isIntersecting) { shelfSeen = true; shelf(); o.disconnect(); } }, {rootMargin: '600px'}).observe($('slots'));

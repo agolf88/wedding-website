@@ -10,6 +10,9 @@
 .me { display: flex; align-items: center; gap: .6rem; min-height: 3.5rem; padding: .2rem 1.2rem .2rem .35rem; border: 3px solid var(--ink); border-radius: 2rem; background: var(--paper); font: 800 1.1rem/1 var(--display); transition: transform .16s var(--out), background-color .16s; }
 .me .head { width: 2.6rem; }
 .me:active { transform: scale(.96); }
+/* Someone is waiting to be let in. The menu says how many. */
+.me { position: relative; }
+.me[data-waiting]::after { content: ''; position: absolute; top: -.35rem; right: -.1rem; width: 1.25rem; height: 1.25rem; border: 3px solid var(--ink); border-radius: 50%; background: var(--red); }
 @media (hover: hover) { .me:hover { background: var(--leaf); } }
 #quiet .off, #quiet[aria-pressed=true] .on { display: none; }
 #quiet[aria-pressed=true] .off { display: inline; }

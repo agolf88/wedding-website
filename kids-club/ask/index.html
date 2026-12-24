@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex">
+<title>Ask to join the kids zone</title>
+<link rel="icon" href="/kids/icon.svg">
+<link rel="stylesheet" href="/kids/base.css">
+<link rel="stylesheet" href="ask.css">
+<script src="ask.js" type="module"></script>
+</head>
+<body>
+<main class="door">
+<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="56" r="36"/><ellipse cx="50" cy="68" rx="20" ry="15"/><path d="M14 42C16 8 84 8 86 42Z"/><circle cx="50" cy="24" r="8"/><g><circle cx="34" cy="52" r="5"/><circle cx="66" cy="52" r="5"/><ellipse cx="50" cy="61" rx="7" ry="5"/></g></svg>
+<h1 id="title" tabindex="-1">One moment</h1>
+<p id="line" role="status">Checking whether you’re on the list.</p>
+<form id="ask" hidden>
+<label for="name">Your name</label>
+<input id="name" name="name" maxlength="60" autocomplete="name" required>
+<button class="go" type="submit">Ask to join</button>
+<p id="trouble" role="alert"></p>
+</form>
+<p class="who" id="who" hidden>Signed in as <strong id="email"></strong>. <a href="/cdn-cgi/access/logout">Sign out</a></p>
+<noscript><p>This page needs JavaScript.</p></noscript>
+</main>
+</body>
+</html>
