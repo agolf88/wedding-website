@@ -514,6 +514,8 @@ body:has(#home:not([hidden])) .heard.idle { display: none; }
   .game-golf .choices, .game-magic .choices { gap: .6rem; }
   .game-golf .choice, .game-magic .choice { min-width: 4.6rem; padding-inline: .6rem; }
   .bell { padding: .15rem; }
+  .purse { gap: .5rem; }
+  .purse .coin { width: min(var(--d), 21vw); height: min(var(--d), 21vw); }
   .hideouts:has(:nth-child(4)) { max-width: 19rem; }
   .till { min-height: 4.6rem; }
   .game-shop .table { gap: .9rem; }
