@@ -41,6 +41,9 @@ const SOUNDS = {
   perk: [ { hz: 330, ms: 360, gain: 0.053, wave: "sine", cut: 560, atk: 90 }, ],
   toss: [ { hz: 1100, to: 520, ms: 170, gain: 0.03, q: 0.8, noise: "bandpass", atk: 40, lin: true }, ],
   boot: [ { hz: 291, ms: 360, gain: 0.043, wave: "sine", cut: 560, atk: 90 }, ],
+  // Bell and coin are not from Bencho.
+  bell: [ { hz: 523, ms: 900, gain: 0.06, wave: "sine", atk: 4 }, { hz: 1046, ms: 500, gain: 0.02, wave: "sine", atk: 3 }, { hz: 1580, ms: 240, gain: 0.008, wave: "sine", atk: 2 }, ],
+  coin: [ { hz: 1480, ms: 90, gain: 0.03, wave: "sine", atk: 2 }, { hz: 1976, ms: 260, gain: 0.028, wave: "sine", atk: 2, at: 55 }, ],
   whisk: [ { hz: 124, to: 65, ms: 130, gain: 0.067, wave: "sine", cut: 560, atk: 50 }, ],
 };
 let ctx, noise;

@@ -10,12 +10,19 @@ import { combine, report } from './games/quick-facts.js';
 import { frames, sprint, tricks } from './games/math.js';
 import { lights, robot } from './games/tech.js';
 import taste from './games/taste.js';
+import bake from './games/bake.js';
+import peek from './games/peek.js';
+import bells from './games/bells.js';
+import magic from './games/magic.js';
+import golf from './games/golf.js';
+import shop from './games/shop.js';
 import tictactoe from './games/tictactoe.js';
 import lastrock from './games/lastrock.js';
 import four from './games/four.js';
 
-const GAMES = [count, shapes, patterns, taste, tictactoe, lastrock, four, quick, frames, tricks, sprint, robot, lights];
-const LAYER = {count: 'meadow', shapes: 'meadow', patterns: 'meadow', taste: 'kitchen', tictactoe: 'clay', lastrock: 'clay', four: 'clay', quick: 'stone', frames: 'stone', tricks: 'stone', sprint: 'stone', robot: 'core', lights: 'core'};
+const GAMES = [count, shapes, patterns, peek, bells, taste, bake, tictactoe, lastrock, four, quick, frames, tricks, sprint, golf, magic, shop, robot, lights];
+const FRESH = ['peek', 'bells', 'bake', 'golf', 'magic', 'shop'];      // wear a sticker until a level is won
+const LAYER = {count: 'meadow', shapes: 'meadow', patterns: 'meadow', peek: 'meadow', bells: 'meadow', taste: 'kitchen', bake: 'kitchen', tictactoe: 'clay', lastrock: 'clay', four: 'clay', quick: 'stone', frames: 'stone', tricks: 'stone', sprint: 'stone', golf: 'stone', magic: 'stone', shop: 'stone', robot: 'core', lights: 'core'};
 const $ = id => document.getElementById(id);
 const API = '/kids-club/api/';
 
@@ -44,9 +51,9 @@ function become(id, details) {
 function guest() { become(GUEST, store.get('kids:v1:guest-look') ?? {}); }
 
 async function ask(action, body) {
-  if (body && me && ['stars', 'tastes', 'profile', 'erase'].includes(action)) body = {...body, forPlayer: player.id};
+  if (body && me && ['stars', 'tastes', 'plays', 'profile', 'erase'].includes(action)) body = {...body, forPlayer: player.id};
   const response = await fetch(API + action, body === undefined ? {redirect: 'manual', cache: 'no-store'}
-    : {method: 'POST', redirect: 'manual', headers: {'Content-Type': 'application/json', 'X-Kids': '1'}, body: JSON.stringify(body)});
+    : {method: 'POST', redirect: 'manual', keepalive: action === 'plays', headers: {'Content-Type': 'application/json', 'X-Kids': '1'}, body: JSON.stringify(body)});
   if (response.type === 'opaqueredirect') throw Object.assign(new Error('signed out'), {code: 'signed-out'});
   const data = await response.json().catch(() => ({}));
   if (!response.ok) throw Object.assign(new Error(data.error), {code: data.error});
@@ -69,10 +76,53 @@ async function load() {
   show();
   if (JSON.stringify([progress.stars, progress.best, progress.math]) !== before) sendStars();
   sendFood();
+  sendPlays();
 }
 async function sendStars() {
   if (!me) return;
   try { await ask('stars', {stars: progress.stars, best: progress.best, math: progress.math}); } catch { /* sent again on the next visit */ }
+}
+/* What the family's own children play, so their grown-ups can see what's too easy, too hard or a favorite: game, level, won or not,
+   seconds with the page open, slips, and the minute it began. Nobody else's games are recorded. */
+const DRAFT = 'kids:v1:playing', playsOf = id => store.get('kids:v1:plays:' + id) ?? [];
+let playing = null, sendingPlays = false, playsLater;
+const seconds = p => Math.min(900, Math.round((p.ms + (p.since ? performance.now() - p.since : 0)) / 1000));
+function keep(who, play) {
+  if (play.w || play.s >= 5) store.set('kids:v1:plays:' + who, [...playsOf(who), play].slice(-100));
+}
+function started(game, level) {
+  finished(0);
+  if (player.managed) playing = {who: player.id, g: game.id, l: level, m: 0, at: Math.floor(Date.now() / 60000), ms: 0, since: document.hidden ? 0 : performance.now()};
+}
+function finished(w) {
+  if (!playing) return;
+  const {who, g, l, m, at} = playing;
+  keep(who, {g, l, w, s: seconds(playing), m: Math.min(m, 99), at});
+  playing = null;
+  store.set(DRAFT, null);
+  clearTimeout(playsLater);
+  playsLater = setTimeout(sendPlays, 4000);
+}
+// A tablet often just goes dark in the middle of a game. The draft counts next time if nobody comes back to it.
+function pausePlay(hidden) {
+  if (!playing) return;
+  if (!hidden) { playing.since = performance.now(); store.set(DRAFT, null); return; }
+  playing.ms = seconds(playing) * 1000;
+  playing.since = 0;
+  const {who, g, l, m, at} = playing;
+  store.set(DRAFT, {who, play: {g, l, w: 0, s: seconds(playing), m: Math.min(m, 99), at}});
+}
+{ const left = store.get(DRAFT); if (left) { keep(left.who, left.play); store.set(DRAFT, null); } }
+async function sendPlays() {
+  clearTimeout(playsLater);
+  if (!me || !player.managed || sendingPlays) return;
+  const who = player.id, sending = playsOf(who).slice(0, 40);
+  if (!sending.length) return;
+  sendingPlays = true;
+  let sent = false;
+  try { await ask('plays', {plays: sending}); sent = true; } catch (e) { sent = e.code === 'bad'; /* anything else waits for the next visit */ }
+  if (sent) store.set('kids:v1:plays:' + who, playsOf(who).slice(sending.length));
+  sendingPlays = false;
 }
 let later;
 async function sendFood() {
@@ -114,6 +164,7 @@ function show() {
   document.querySelectorAll('.tile').forEach(t => {
     const mask = starsOf(progress.stars, t.dataset.game), n = [1, 2, 4].filter(b => mask & b).length;
     t.querySelectorAll('.digs i').forEach((d, i) => d.classList.toggle('on', !!(mask & 1 << i)));
+    t.toggleAttribute('data-new', FRESH.includes(t.dataset.game) && !mask);
     t.setAttribute('aria-description', `${n} of 3 rocks found`);
   });
   if (shelfSeen) shelf();
@@ -165,6 +216,7 @@ function begin(level) {
   sendFood();
   const token = run.token = {live: true};
   run.level = level;
+  started(game, level);
   const root = el(`div.game.game-${game.id}`);
   $('arena').replaceChildren(root);
   $('levels').replaceChildren(...game.levels.map((name, i) => el('button', {'aria-pressed': String(i + 1 === level), 'data-say': `level ${['one', 'two', 'three'][i]}`, onclick: () => begin(i + 1)},
@@ -172,6 +224,7 @@ function begin(level) {
   Promise.resolve(game.start({
     root, level, food, math: progress.math, band: player.band, ears: ears.on,
     live: () => token.live,
+    slip() { if (token.live && playing) playing.m++; },
     want: spec => { if (token.live) hands.want(spec && {...spec, live: () => token.live}); },
     wait: ms => new Promise(done => setTimeout(() => { if (token.live) done(); }, ms)),
     say(text, {show, then} = {}) { if (token.live) speak(then ? `${text} ${then}` : text, show ?? (then ? `${text} ${then}` : text)); },
@@ -185,6 +238,8 @@ function begin(level) {
     win(marks) {
       if (!token.live) return;
       token.live = false;
+      if (game === quick && playing) playing.m = [...marks].filter(c => c === 'h').length;
+      finished(1);
       if (game === quick) {
         const recent = combine(progress.math, read(player.id).math);
         progress.math = combine(recent, [{n: (recent.at(-1)?.n ?? 0) + 1, marks}]);
@@ -272,6 +327,7 @@ function route() {
   }
   if (run) {
     if (run.token) run.token.live = false;
+    finished(0);
     run = null;
     atHome();
     voice.stop();
@@ -325,6 +381,7 @@ async function switchTo(id, passcode, note) {
   try {
     clearTimeout(lookLater);
     await sendFood();
+    await sendPlays();
     await ask('switch', {player: id, passcode});
   } catch (e) { note.textContent = trouble(e); shake(note); return; }
   await load();
@@ -387,7 +444,7 @@ function people() {
     const erase = el('button.linkish', {async onclick() {
       if (erase.dataset.sure !== '1') { erase.dataset.sure = '1'; erase.textContent = 'Tap again to erase your rocks and answers for good'; return; }
       try { await ask('erase', {}); } catch (e) { erase.textContent = trouble(e); return; }
-      store.set('kids:v1:' + player.id, progress = empty()); await load(); people();
+      store.set('kids:v1:' + player.id, progress = empty()); store.set('kids:v1:plays:' + player.id, []); await load(); people();
     }}, 'Erase what I saved');
     parts.push(el('section.row', {}, el('a.linkish', {href: '/cdn-cgi/access/logout'}, 'Sign out'), erase));
   } else {
@@ -399,7 +456,7 @@ function people() {
 }
 
 /* ---- playing without a mouse: the mole listens ---- */
-const CALLED = {count: 'ladybugs', shapes: 'colors and shapes', patterns: 'patterns', taste: 'taste test', tictactoe: 'tic tac toe', lastrock: 'last rock', four: 'four in a row', quick: 'quick math', frames: 'flash frames', tricks: 'math tricks', sprint: 'rocket sums', robot: 'digger bot', lights: 'secret lights'};
+const CALLED = {count: 'ladybugs', shapes: 'colors and shapes', patterns: 'patterns', peek: 'hide and seek', bells: 'rainbow bells', taste: 'taste test', bake: 'cupcake shop', tictactoe: 'tic tac toe', lastrock: 'last rock', four: 'four in a row', quick: 'quick math', frames: 'flash frames', tricks: 'math tricks', sprint: 'rocket sums', golf: 'golf sums', magic: 'mind reader', shop: 'rock shop', robot: 'digger bot', lights: 'secret lights'};
 const layers = () => [...document.querySelectorAll('.layer')].filter(l => l.checkVisibility());
 let touring = 0, stop = 0;
 // Reads out the games in one layer, hopping each as it is named.
@@ -477,7 +534,7 @@ addEventListener('click', e => { if ((ears.state === 'asleep' || ears.wanted && 
 // Keeps the microphone button above an open prize.
 new MutationObserver(() => { if ($('ear-spot').matches(':popover-open')) $('ear-spot').hidePopover(); $('ear-spot').showPopover?.(); })
   .observe(document.body, {subtree: true, attributes: true, attributeFilter: ['open']});
-document.querySelectorAll('.tile').forEach(t => { t.dataset.say = {count: 'ladybugs|lady bugs|the ladybugs|ladybug', shapes: 'colors and shapes|colors|shapes', patterns: 'patterns|pattern|what comes next', taste: 'taste test|food', tictactoe: 'tic tac toe', lastrock: 'last rock', four: 'four in a row', quick: 'quick math|quick|math', frames: 'flash frames|frames', tricks: 'math tricks|tricks', sprint: 'rocket sums|rocket', robot: 'digger bot|robot', lights: 'secret lights|lights'}[t.dataset.game]; });
+document.querySelectorAll('.tile').forEach(t => { t.dataset.say = {count: 'ladybugs|lady bugs|the ladybugs|ladybug', shapes: 'colors and shapes|colors|shapes', patterns: 'patterns|pattern|what comes next', peek: 'hide and seek|hide', bells: 'rainbow bells|bells|music', bake: 'cupcake shop|cupcakes|cupcake', taste: 'taste test|food', tictactoe: 'tic tac toe', lastrock: 'last rock', four: 'four in a row', quick: 'quick math|quick|math', frames: 'flash frames|frames', tricks: 'math tricks|tricks', sprint: 'rocket sums|rocket', golf: 'golf sums|golf', magic: 'mind reader|magic', shop: 'rock shop|shop', robot: 'digger bot|robot', lights: 'secret lights|lights'}[t.dataset.game]; });
 
 /* ---- start ---- */
 guest();
@@ -522,7 +579,7 @@ document.querySelectorAll('dialog').forEach(d => d.addEventListener('click', e =
 new IntersectionObserver(([e], o) => { if (e.isIntersecting) { shelfSeen = true; shelf(); o.disconnect(); } }, {rootMargin: '600px'}).observe($('slots'));
 addEventListener('hashchange', route);
 addEventListener('popstate', route);
-document.addEventListener('visibilitychange', () => { if (document.hidden) { voice.stop(); ears.sleep(); sendFood(); } });
+document.addEventListener('visibilitychange', () => { pausePlay(document.hidden); if (document.hidden) { voice.stop(); ears.sleep(); sendFood(); sendPlays(); } });
 $('ear-spot').showPopover?.();
 ears.onstate();
 if (ears.wanted) { ears.load().catch(() => {}); caption('Tap or press any key, then talk to me!'); }

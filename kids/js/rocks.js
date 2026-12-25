@@ -20,6 +20,18 @@ export const ROCKS = {
     r('halite', 'Halite', 'cube', '#f3c9cf', 'Halite is rock salt. It is the same stuff as the salt on your table.'),
     r('rhodochrosite', 'Rhodochrosite', 'slab', '#ee6f86', 'Rhodochrosite can have pink stripes. Some people say it looks like bacon!'),
     r('carnelian', 'Carnelian', 'gem', '#ef6a2a', 'Carnelian is orange, like a slice of cooked carrot. Iron gives it the color.')],
+  bake: [
+    r('selenite', 'Selenite', 'slab', '#f4f0e4', 'Selenite is so soft that you can scratch it with a fingernail.'),
+    r('lepidolite', 'Lepidolite', 'boulder', '#b58bd0', 'Lepidolite is purple and sparkly. It is made of thin sheets, like the pages of a book.'),
+    r('aventurine', 'Aventurine', 'gem', '#58b27c', 'Aventurine is quartz with tiny sparkles inside.')],
+  peek: [
+    r('mica', 'Mica', 'slab', '#cbb994', 'Mica peels into sheets so thin that you can see through them.'),
+    r('labradorite', 'Labradorite', 'boulder', '#54708a', 'Labradorite looks gray until you tilt it. Then a blue flash comes out of hiding.'),
+    r('thunderegg', 'Thunderegg', 'geode', '#5fa8c9', 'A thunderegg looks plain outside. There can be a pretty surprise hiding in the middle.')],
+  bells: [
+    r('phonolite', 'Phonolite', 'column', '#7d8b86', 'Phonolite can ring like a bell when you tap it. Its name means sounding stone.'),
+    r('jade', 'Jade', 'slab', '#4fa577', 'Long ago in China, people made musical chimes from jade.'),
+    r('lapis', 'Lapis lazuli', 'boulder', '#2747b0', 'Lapis lazuli is deep blue. The gold specks in it are pyrite.')],
   tictactoe: [
     r('pumice', 'Pumice', 'boulder', '#b9b3a8', 'Pumice is full of tiny bubbles. It is a rock that can float!'),
     r('basalt', 'Basalt', 'column', '#4f585e', 'Basalt comes from lava. Most of the ocean floor is made of it.'),
@@ -48,6 +60,18 @@ export const ROCKS = {
     r('moonstone', 'Moonstone', 'gem', '#cfe0f5', 'Moonstone has a soft glow, a bit like the moon.'),
     r('peridot', 'Peridot', 'gem', '#9acb2f', 'Peridot is green. Some has been found inside rocks from space!'),
     r('topaz', 'Topaz', 'gem', '#ff9b3d', 'Topaz is so hard that it can scratch quartz.')],
+  magic: [
+    r('sunstone', 'Sunstone', 'gem', '#f08a4b', 'Sunstone has tiny shiny flakes inside. They glitter when you turn it.'),
+    r('alexandrite', 'Alexandrite', 'gem', '#3f9f8a', 'Alexandrite does a magic trick. It looks green in sunlight and red by candlelight.'),
+    r('meteorite', 'Meteorite', 'boulder', '#5a5250', 'A meteorite is a rock that fell to Earth from space.')],
+  golf: [
+    r('flint', 'Flint', 'shard', '#5d6166', 'Strike flint against steel and you get sparks.'),
+    r('sapphire', 'Sapphire', 'gem', '#2456c8', 'Sapphires come in lots of colors. Blue is the famous one.'),
+    r('tourmaline', 'Tourmaline', 'crystal', '#e0568f', 'One tourmaline crystal can be pink at one end and green at the other.')],
+  shop: [
+    r('silver', 'Silver', 'cluster', '#c9d1d6', 'Silver is a metal from the ground. Dimes used to be made with it.'),
+    r('gold', 'Gold', 'boulder', '#f2b81f', 'Gold is so soft that it can be hammered thinner than paper.'),
+    r('platinum', 'Platinum', 'cube', '#aab4bd', 'A lump of platinum is even heavier than a lump of gold the same size.')],
   robot: [
     r('fluorite', 'Fluorite', 'octa', '#4fc9a4', 'Some fluorite glows under a special lamp.'),
     r('turquoise', 'Turquoise', 'boulder', '#30b8c0', 'People have made jewelry from turquoise for thousands of years.'),

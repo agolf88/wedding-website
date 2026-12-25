@@ -454,3 +454,67 @@ body:has(#home:not([hidden])) .heard.idle { display: none; }
   .game-quick { padding-bottom: 5rem; }
 }
 @media (prefers-reduced-motion: reduce) { .minecart { transition: none; } }
+
+/* Cupcake shop, Hide and seek, Rainbow bells */
+.tile[data-new]::before { content: 'New!'; position: absolute; top: -.9rem; left: -.6rem; z-index: 1; padding: .45rem .9rem .3rem; border: 3px solid var(--ink); border-radius: 1rem; background: var(--red); color: var(--white); font: 800 1.15rem/1 var(--display); rotate: -7deg; }
+.counter { display: flex; align-items: end; justify-content: center; gap: clamp(.8rem, 4vw, 2.4rem); }
+.guest { width: clamp(5.4rem, 18vw, 8rem); }
+.guest canvas { width: 100%; height: auto; }
+.plate, .order { width: clamp(6.4rem, 24vw, 10rem); }
+.plate { border-bottom: 9px solid var(--ink); border-radius: 0 0 40% 40% / 0 0 14px 14px; }
+.order { padding: .6rem; border: 3px solid var(--ink); border-radius: 1.4rem; background: var(--white); }
+.order.hidden { background: var(--sky); }
+.order.hidden svg { visibility: hidden; }
+.game-bake .choices.large .choice { width: clamp(6rem, 22vw, 10rem); padding: .7rem; }
+.game-bake .choice svg { width: 100%; height: clamp(4.4rem, 13svh, 7rem); }
+.hideouts { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem clamp(.6rem, 2.4vw, 2rem); padding-top: 1rem; }
+.hideout { position: relative; width: clamp(6.6rem, 20vw, 12rem); aspect-ratio: 1; padding: 0; border: 0; border-radius: 1.6rem; background: none; overflow: clip; }
+.hideout .cover { position: absolute; inset: auto 0 0; width: 100%; }
+.den { position: absolute; inset: 0 0 5%; overflow: clip; }
+.friend { position: absolute; left: 22%; bottom: 2%; width: 56%; transform: translateY(55%); transition: transform .32s var(--spring); }
+.hideout.up .friend { transform: translateY(-62%); }
+.hideout.ear .friend { transform: translateY(-14%); }
+.bells { display: flex; justify-content: center; gap: clamp(.3rem, 1.6vw, 1.2rem); width: 100%; }
+.bell { flex: 0 1 9.5rem; min-width: 0; padding: .4rem; border: 0; border-radius: 1.6rem; background: none; }
+.bell svg { width: 100%; transform-origin: 50% 6%; }
+.bell.lit { background: var(--white); box-shadow: 0 0 0 5px var(--sky); }
+
+/* Mind reader, Golf sums, Rock shop */
+.top-hat { width: 11rem; }
+.magic-hand { display: flex; flex-wrap: wrap; justify-content: center; gap: .9rem; }
+.magic-card { display: grid; grid-template-columns: repeat(4, 1fr); gap: .1rem .5rem; padding: .9rem 1rem .7rem; border: 3px solid var(--ink); border-radius: 1.2rem; background: var(--white); font: 700 1.7rem/1.35 var(--display); text-align: center; font-variant-numeric: tabular-nums; }
+.table > .magic-card { font-size: 2.6rem; padding: 1.4rem 2rem 1.1rem; }
+.magic-card[data-size='31'] { font-size: 1.25rem; }
+.magic-card span { min-width: 1.4em; border-radius: .5rem; }
+.magic-card.told span:first-child { background: var(--sky); outline: 3px solid var(--ink); }
+.fairway { position: relative; width: 100%; height: 11rem; margin-bottom: 2rem; border: 3px solid var(--ink); border-radius: 1.4rem; background: linear-gradient(var(--lake) 62%, var(--grass) 62%); }
+.fairway small, .fairway .flag, .fairway .ball, .fairway .pond { position: absolute; left: var(--at); }
+.fairway small { top: calc(100% + .3rem); translate: -50% 0; font: 700 1.05rem/1 var(--display); }
+.fairway small::before { content: ''; position: absolute; left: 50%; bottom: calc(100% + .3rem); width: 3px; height: 1rem; background: var(--ink); }
+.ball { bottom: 18%; width: 1.5rem; height: 1.5rem; margin-left: -.75rem; border: 3px solid var(--ink); border-radius: 50%; background: var(--white); z-index: 2; }
+.flag { bottom: 22%; width: 5px; height: 5.6rem; margin-left: -2px; background: var(--ink); }
+.flag span { position: absolute; left: 0; top: 0; padding: .4rem .8rem .2rem .6rem; border: 3px solid var(--ink); background: var(--red); color: var(--white); font: 900 1.35rem/1 var(--display); text-shadow: 0 1px 0 var(--ink); }
+.pond { bottom: 0; width: var(--wide); min-width: 1.2rem; height: 34%; border: 3px solid var(--ink); border-top: 0; border-radius: 0 0 1rem 1rem; background: var(--stone); }
+.game-golf .sum { font-size: 1.9rem; }
+.ticket { display: grid; gap: .4rem; }
+.price { padding: .7rem 1.2rem .5rem; border: 3px solid var(--ink); border-radius: .8rem; background: var(--sky); font: 900 2rem/1 var(--display); }
+.price.paid { background: var(--yes); }
+.till { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .5rem; width: min(100%, 38rem); min-height: 6rem; padding: .6rem; border: 3px dashed var(--ink); border-radius: 1.4rem; background: var(--shine); }
+.purse { display: flex; align-items: center; justify-content: center; gap: clamp(.6rem, 3vw, 1.4rem); }
+.coin { --d: 5.4rem; display: grid; place-items: center; flex: none; width: var(--d); height: var(--d); padding: .2rem 0 0; border: 3px solid var(--ink); border-radius: 50%; background: var(--off); font: 900 1.5rem/1 var(--display); box-shadow: inset 0 0 0 .3rem var(--shine); transition: transform .14s var(--out); }
+.coin:active { transform: scale(.92); }
+.coin[data-coin='10'] { --d: 4rem; font-size: 1.25rem; } .coin[data-coin='5'] { --d: 4.8rem; } .coin[data-coin='1'] { --d: 4.3rem; background: var(--skin); }
+.till .coin { zoom: .8; }
+@media (hover: hover) { .coin:hover, .bell:hover { background-color: var(--white); } }
+@media (max-width: 42rem) {
+  .table > .magic-card { font-size: 2.1rem; padding: 1rem 1.2rem .8rem; }
+  .magic-card { font-size: 1.35rem; padding: .6rem .7rem .4rem; }
+  .magic-card[data-size='31'] { font-size: 1.05rem; gap: 0 .2rem; }
+  .fairway { height: 9rem; }
+  .game-golf .choices, .game-magic .choices { gap: .6rem; }
+  .game-golf .choice, .game-magic .choice { min-width: 4.6rem; padding-inline: .6rem; }
+  .bell { padding: .15rem; }
+  .hideouts:has(:nth-child(4)) { max-width: 19rem; }
+  .till { min-height: 4.6rem; }
+  .game-shop .table { gap: .9rem; }
+}

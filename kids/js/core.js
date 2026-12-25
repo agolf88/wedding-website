@@ -162,7 +162,7 @@ export async function rounds(game, count, ask) {
         i, table,
         async check(right, button, hint) {
           if (over) return;
-          if (!right) { sound('bump'); shake(button); button.classList.add('no'); if (hint) game.say(hint); return; }
+          if (!right) { game.slip(); sound('bump'); shake(button); button.classList.add('no'); if (hint) game.say(hint); return; }
           over = true;
           button?.classList.add('yes');
           pips.children[i].classList.add('on');
